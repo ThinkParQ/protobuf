@@ -357,6 +357,207 @@ func (x UpdateJobsRequest_NewState) Number() protoreflect.EnumNumber {
 	return protoreflect.EnumNumber(x)
 }
 
+type VerifyRSTBackendResponse_Outcome int32
+
+const (
+	VerifyRSTBackendResponse_UNSPECIFIED VerifyRSTBackendResponse_Outcome = 0
+	// The host reached the store, and the store accepted the backend's credentials.
+	VerifyRSTBackendResponse_OK VerifyRSTBackendResponse_Outcome = 1
+	// The host could not reach the store, or the store rejected the credentials.
+	VerifyRSTBackendResponse_FAILED VerifyRSTBackendResponse_Outcome = 2
+	// The worker node is not connected, so it was not asked.
+	VerifyRSTBackendResponse_OFFLINE VerifyRSTBackendResponse_Outcome = 3
+	// The worker node is too old to verify a backend.
+	VerifyRSTBackendResponse_UNSUPPORTED VerifyRSTBackendResponse_Outcome = 4
+)
+
+// Enum value maps for VerifyRSTBackendResponse_Outcome.
+var (
+	VerifyRSTBackendResponse_Outcome_name = map[int32]string{
+		0: "UNSPECIFIED",
+		1: "OK",
+		2: "FAILED",
+		3: "OFFLINE",
+		4: "UNSUPPORTED",
+	}
+	VerifyRSTBackendResponse_Outcome_value = map[string]int32{
+		"UNSPECIFIED": 0,
+		"OK":          1,
+		"FAILED":      2,
+		"OFFLINE":     3,
+		"UNSUPPORTED": 4,
+	}
+)
+
+func (x VerifyRSTBackendResponse_Outcome) Enum() *VerifyRSTBackendResponse_Outcome {
+	p := new(VerifyRSTBackendResponse_Outcome)
+	*p = x
+	return p
+}
+
+func (x VerifyRSTBackendResponse_Outcome) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (VerifyRSTBackendResponse_Outcome) Descriptor() protoreflect.EnumDescriptor {
+	return file_beeremote_proto_enumTypes[5].Descriptor()
+}
+
+func (VerifyRSTBackendResponse_Outcome) Type() protoreflect.EnumType {
+	return &file_beeremote_proto_enumTypes[5]
+}
+
+func (x VerifyRSTBackendResponse_Outcome) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+type BucketChanges_Versioning int32
+
+const (
+	BucketChanges_UNKNOWN BucketChanges_Versioning = 0
+	// Versioning was never enabled.
+	BucketChanges_UNVERSIONED BucketChanges_Versioning = 1
+	BucketChanges_ENABLED     BucketChanges_Versioning = 2
+	// Versioning was enabled once and is now suspended. Old versions are kept.
+	BucketChanges_SUSPENDED BucketChanges_Versioning = 3
+)
+
+// Enum value maps for BucketChanges_Versioning.
+var (
+	BucketChanges_Versioning_name = map[int32]string{
+		0: "UNKNOWN",
+		1: "UNVERSIONED",
+		2: "ENABLED",
+		3: "SUSPENDED",
+	}
+	BucketChanges_Versioning_value = map[string]int32{
+		"UNKNOWN":     0,
+		"UNVERSIONED": 1,
+		"ENABLED":     2,
+		"SUSPENDED":   3,
+	}
+)
+
+func (x BucketChanges_Versioning) Enum() *BucketChanges_Versioning {
+	p := new(BucketChanges_Versioning)
+	*p = x
+	return p
+}
+
+func (x BucketChanges_Versioning) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (BucketChanges_Versioning) Descriptor() protoreflect.EnumDescriptor {
+	return file_beeremote_proto_enumTypes[6].Descriptor()
+}
+
+func (BucketChanges_Versioning) Type() protoreflect.EnumType {
+	return &file_beeremote_proto_enumTypes[6]
+}
+
+func (x BucketChanges_Versioning) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+type BucketResult_Action int32
+
+const (
+	// Nothing was done with the bucket.
+	BucketResult_NONE BucketResult_Action = 0
+	// BeeRemote created the bucket, and applied any BucketChanges to it.
+	BucketResult_CREATED BucketResult_Action = 1
+	// The bucket existed, and BeeRemote checked that it can be reached. Nothing was changed.
+	BucketResult_ADOPTED BucketResult_Action = 2
+)
+
+// Enum value maps for BucketResult_Action.
+var (
+	BucketResult_Action_name = map[int32]string{
+		0: "NONE",
+		1: "CREATED",
+		2: "ADOPTED",
+	}
+	BucketResult_Action_value = map[string]int32{
+		"NONE":    0,
+		"CREATED": 1,
+		"ADOPTED": 2,
+	}
+)
+
+func (x BucketResult_Action) Enum() *BucketResult_Action {
+	p := new(BucketResult_Action)
+	*p = x
+	return p
+}
+
+func (x BucketResult_Action) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (BucketResult_Action) Descriptor() protoreflect.EnumDescriptor {
+	return file_beeremote_proto_enumTypes[7].Descriptor()
+}
+
+func (BucketResult_Action) Type() protoreflect.EnumType {
+	return &file_beeremote_proto_enumTypes[7]
+}
+
+func (x BucketResult_Action) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+type ApplyResult_Outcome int32
+
+const (
+	ApplyResult_UNSPECIFIED ApplyResult_Outcome = 0
+	// The node applied the change.
+	ApplyResult_APPLIED ApplyResult_Outcome = 1
+	// The node refused the change. BeeRemote assigns it no new work and keeps retrying with the
+	// current configuration until the node accepts it.
+	ApplyResult_REJECTED ApplyResult_Outcome = 2
+	// The node is not connected. It receives the current configuration when it reconnects.
+	ApplyResult_OFFLINE ApplyResult_Outcome = 3
+)
+
+// Enum value maps for ApplyResult_Outcome.
+var (
+	ApplyResult_Outcome_name = map[int32]string{
+		0: "UNSPECIFIED",
+		1: "APPLIED",
+		2: "REJECTED",
+		3: "OFFLINE",
+	}
+	ApplyResult_Outcome_value = map[string]int32{
+		"UNSPECIFIED": 0,
+		"APPLIED":     1,
+		"REJECTED":    2,
+		"OFFLINE":     3,
+	}
+)
+
+func (x ApplyResult_Outcome) Enum() *ApplyResult_Outcome {
+	p := new(ApplyResult_Outcome)
+	*p = x
+	return p
+}
+
+func (x ApplyResult_Outcome) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (ApplyResult_Outcome) Descriptor() protoreflect.EnumDescriptor {
+	return file_beeremote_proto_enumTypes[8].Descriptor()
+}
+
+func (ApplyResult_Outcome) Type() protoreflect.EnumType {
+	return &file_beeremote_proto_enumTypes[8]
+}
+
+func (x ApplyResult_Outcome) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
 type SubmitJobRequest struct {
 	state   protoimpl.MessageState `protogen:"hybrid.v1"`
 	Request *JobRequest            `protobuf:"bytes,1,opt,name=request,proto3" json:"request,omitempty"`
@@ -1584,20 +1785,23 @@ type UpdateJobsRequest struct {
 	// The path with the job(s) to update. Ignored when updating multiple paths via
 	// UpdatePathsRequest.
 	Path string `protobuf:"bytes,1,opt,name=path,proto3" json:"path,omitempty"`
-	// Optional: Only update a single job for the specified path. If this job ID is not found for
+	// Only update a single job for the specified path. If this job ID is not found for
 	// the specified path, the response will be !ok.
 	JobId *string `protobuf:"bytes,2,opt,name=job_id,json=jobId,proto3,oneof" json:"job_id,omitempty"`
-	// Optional: Only update job(s) for the specified remote targets. When also filtering by job ID,
+	// Only update job(s) for the specified remote targets. When also filtering by job ID,
 	// if the specified ID is not for any of these remote targets, the response will be !ok.
 	RemoteTargets map[uint32]bool `protobuf:"bytes,3,rep,name=remote_targets,json=remoteTargets,proto3" json:"remote_targets,omitempty" protobuf_key:"varint,1,opt,name=key" protobuf_val:"varint,2,opt,name=value"`
 	// Required: The new state to set the job(s) to.
 	NewState UpdateJobsRequest_NewState `protobuf:"varint,10,opt,name=new_state,json=newState,proto3,enum=beeremote.UpdateJobsRequest_NewState" json:"new_state,omitempty"`
-	// Optional: Normally completed jobs are ignored when making updates so some number of completed
+	// Normally completed jobs are ignored when making updates so some number of completed
 	// jobs can be automatically retained to determine when a path has been successfully
 	// synchronized with an RST. If a user wants to delete a completed job, or perhaps there was
 	// some bug and the user wants to go back through the steps to cancel a job to try and
 	// cleanup/recover, this can be done through a force update.
-	ForceUpdate   bool `protobuf:"varint,4,opt,name=force_update,json=forceUpdate,proto3" json:"force_update,omitempty"`
+	ForceUpdate bool `protobuf:"varint,4,opt,name=force_update,json=forceUpdate,proto3" json:"force_update,omitempty"`
+	// Why the job(s) are being cancelled. It is appended to the message of each job this
+	// update moves to CANCELLED, so users can see why their job ended. Ignored for other states.
+	Reason        *string `protobuf:"bytes,5,opt,name=reason,proto3,oneof" json:"reason,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -1662,6 +1866,13 @@ func (x *UpdateJobsRequest) GetForceUpdate() bool {
 	return false
 }
 
+func (x *UpdateJobsRequest) GetReason() string {
+	if x != nil && x.Reason != nil {
+		return *x.Reason
+	}
+	return ""
+}
+
 func (x *UpdateJobsRequest) SetPath(v string) {
 	x.Path = v
 }
@@ -1682,6 +1893,10 @@ func (x *UpdateJobsRequest) SetForceUpdate(v bool) {
 	x.ForceUpdate = v
 }
 
+func (x *UpdateJobsRequest) SetReason(v string) {
+	x.Reason = &v
+}
+
 func (x *UpdateJobsRequest) HasJobId() bool {
 	if x == nil {
 		return false
@@ -1689,8 +1904,19 @@ func (x *UpdateJobsRequest) HasJobId() bool {
 	return x.JobId != nil
 }
 
+func (x *UpdateJobsRequest) HasReason() bool {
+	if x == nil {
+		return false
+	}
+	return x.Reason != nil
+}
+
 func (x *UpdateJobsRequest) ClearJobId() {
 	x.JobId = nil
+}
+
+func (x *UpdateJobsRequest) ClearReason() {
+	x.Reason = nil
 }
 
 type UpdateJobsRequest_builder struct {
@@ -1699,20 +1925,23 @@ type UpdateJobsRequest_builder struct {
 	// The path with the job(s) to update. Ignored when updating multiple paths via
 	// UpdatePathsRequest.
 	Path string
-	// Optional: Only update a single job for the specified path. If this job ID is not found for
+	// Only update a single job for the specified path. If this job ID is not found for
 	// the specified path, the response will be !ok.
 	JobId *string
-	// Optional: Only update job(s) for the specified remote targets. When also filtering by job ID,
+	// Only update job(s) for the specified remote targets. When also filtering by job ID,
 	// if the specified ID is not for any of these remote targets, the response will be !ok.
 	RemoteTargets map[uint32]bool
 	// Required: The new state to set the job(s) to.
 	NewState UpdateJobsRequest_NewState
-	// Optional: Normally completed jobs are ignored when making updates so some number of completed
+	// Normally completed jobs are ignored when making updates so some number of completed
 	// jobs can be automatically retained to determine when a path has been successfully
 	// synchronized with an RST. If a user wants to delete a completed job, or perhaps there was
 	// some bug and the user wants to go back through the steps to cancel a job to try and
 	// cleanup/recover, this can be done through a force update.
 	ForceUpdate bool
+	// Why the job(s) are being cancelled. It is appended to the message of each job this
+	// update moves to CANCELLED, so users can see why their job ended. Ignored for other states.
+	Reason *string
 }
 
 func (b0 UpdateJobsRequest_builder) Build() *UpdateJobsRequest {
@@ -1724,6 +1953,7 @@ func (b0 UpdateJobsRequest_builder) Build() *UpdateJobsRequest {
 	x.RemoteTargets = b.RemoteTargets
 	x.NewState = b.NewState
 	x.ForceUpdate = b.ForceUpdate
+	x.Reason = b.Reason
 	return m0
 }
 
@@ -2296,9 +2526,14 @@ func (b0 UpdateWorkResponse_builder) Build() *UpdateWorkResponse {
 }
 
 type GetRSTConfigRequest struct {
-	state         protoimpl.MessageState `protogen:"hybrid.v1"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	state protoimpl.MessageState `protogen:"hybrid.v1"`
+	// Also return the remote storage targets that were deleted. They are returned in deleted, never
+	// in rsts, and without their configuration.
+	IncludeDeleted bool `protobuf:"varint,1,opt,name=include_deleted,json=includeDeleted,proto3" json:"include_deleted,omitempty"`
+	// Also return every backend, and every target as stored, with only the values it sets itself.
+	IncludeDefinitions bool `protobuf:"varint,2,opt,name=include_definitions,json=includeDefinitions,proto3" json:"include_definitions,omitempty"`
+	unknownFields      protoimpl.UnknownFields
+	sizeCache          protoimpl.SizeCache
 }
 
 func (x *GetRSTConfigRequest) Reset() {
@@ -2326,21 +2561,60 @@ func (x *GetRSTConfigRequest) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
+func (x *GetRSTConfigRequest) GetIncludeDeleted() bool {
+	if x != nil {
+		return x.IncludeDeleted
+	}
+	return false
+}
+
+func (x *GetRSTConfigRequest) GetIncludeDefinitions() bool {
+	if x != nil {
+		return x.IncludeDefinitions
+	}
+	return false
+}
+
+func (x *GetRSTConfigRequest) SetIncludeDeleted(v bool) {
+	x.IncludeDeleted = v
+}
+
+func (x *GetRSTConfigRequest) SetIncludeDefinitions(v bool) {
+	x.IncludeDefinitions = v
+}
+
 type GetRSTConfigRequest_builder struct {
 	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
 
+	// Also return the remote storage targets that were deleted. They are returned in deleted, never
+	// in rsts, and without their configuration.
+	IncludeDeleted bool
+	// Also return every backend, and every target as stored, with only the values it sets itself.
+	IncludeDefinitions bool
 }
 
 func (b0 GetRSTConfigRequest_builder) Build() *GetRSTConfigRequest {
 	m0 := &GetRSTConfigRequest{}
 	b, x := &b0, m0
 	_, _ = b, x
+	x.IncludeDeleted = b.IncludeDeleted
+	x.IncludeDefinitions = b.IncludeDefinitions
 	return m0
 }
 
 type GetRSTConfigResponse struct {
-	state         protoimpl.MessageState      `protogen:"hybrid.v1"`
-	Rsts          []*flex.RemoteStorageTarget `protobuf:"bytes,1,rep,name=rsts,proto3" json:"rsts,omitempty"`
+	state protoimpl.MessageState `protogen:"hybrid.v1"`
+	// The effective configuration of every target: the values it inherits from its backend are
+	// filled in.
+	Rsts []*flex.RemoteStorageTarget `protobuf:"bytes,1,rep,name=rsts,proto3" json:"rsts,omitempty"`
+	// Set only when include_deleted was requested.
+	Deleted []*DeletedRST `protobuf:"bytes,2,rep,name=deleted,proto3" json:"deleted,omitempty"`
+	// Set only when include_definitions was requested. Every backend as stored.
+	Backends []*flex.RemoteStorageTarget `protobuf:"bytes,3,rep,name=backends,proto3" json:"backends,omitempty"`
+	// Set only when include_definitions was requested. Every target as stored, with only the values
+	// it sets itself. A client that changes a target sends this form, not the effective one, or it
+	// would copy the inherited values into the target.
+	Definitions   []*flex.RemoteStorageTarget `protobuf:"bytes,4,rep,name=definitions,proto3" json:"definitions,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -2377,14 +2651,57 @@ func (x *GetRSTConfigResponse) GetRsts() []*flex.RemoteStorageTarget {
 	return nil
 }
 
+func (x *GetRSTConfigResponse) GetDeleted() []*DeletedRST {
+	if x != nil {
+		return x.Deleted
+	}
+	return nil
+}
+
+func (x *GetRSTConfigResponse) GetBackends() []*flex.RemoteStorageTarget {
+	if x != nil {
+		return x.Backends
+	}
+	return nil
+}
+
+func (x *GetRSTConfigResponse) GetDefinitions() []*flex.RemoteStorageTarget {
+	if x != nil {
+		return x.Definitions
+	}
+	return nil
+}
+
 func (x *GetRSTConfigResponse) SetRsts(v []*flex.RemoteStorageTarget) {
 	x.Rsts = v
+}
+
+func (x *GetRSTConfigResponse) SetDeleted(v []*DeletedRST) {
+	x.Deleted = v
+}
+
+func (x *GetRSTConfigResponse) SetBackends(v []*flex.RemoteStorageTarget) {
+	x.Backends = v
+}
+
+func (x *GetRSTConfigResponse) SetDefinitions(v []*flex.RemoteStorageTarget) {
+	x.Definitions = v
 }
 
 type GetRSTConfigResponse_builder struct {
 	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
 
+	// The effective configuration of every target: the values it inherits from its backend are
+	// filled in.
 	Rsts []*flex.RemoteStorageTarget
+	// Set only when include_deleted was requested.
+	Deleted []*DeletedRST
+	// Set only when include_definitions was requested. Every backend as stored.
+	Backends []*flex.RemoteStorageTarget
+	// Set only when include_definitions was requested. Every target as stored, with only the values
+	// it sets itself. A client that changes a target sends this form, not the effective one, or it
+	// would copy the inherited values into the target.
+	Definitions []*flex.RemoteStorageTarget
 }
 
 func (b0 GetRSTConfigResponse_builder) Build() *GetRSTConfigResponse {
@@ -2392,6 +2709,2122 @@ func (b0 GetRSTConfigResponse_builder) Build() *GetRSTConfigResponse {
 	b, x := &b0, m0
 	_, _ = b, x
 	x.Rsts = b.Rsts
+	x.Deleted = b.Deleted
+	x.Backends = b.Backends
+	x.Definitions = b.Definitions
+	return m0
+}
+
+// DeletedRST describes a remote storage target that was deleted. BeeRemote keeps a record of every
+// deleted target, because stubs and file metadata may still name its ID. The ID is never given to
+// another target, and a request that names it is refused with the reason recorded here.
+type DeletedRST struct {
+	state protoimpl.MessageState `protogen:"hybrid.v1"`
+	Id    uint32                 `protobuf:"varint,1,opt,name=id,proto3" json:"id,omitempty"`
+	Name  string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
+	// The RST type, for example "s3" or "xtreemstore".
+	Type string `protobuf:"bytes,3,opt,name=type,proto3" json:"type,omitempty"`
+	// The reason given when the target was deleted. It may be empty.
+	Reason        string                 `protobuf:"bytes,4,opt,name=reason,proto3" json:"reason,omitempty"`
+	DeletedAt     *timestamppb.Timestamp `protobuf:"bytes,5,opt,name=deleted_at,json=deletedAt,proto3" json:"deleted_at,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DeletedRST) Reset() {
+	*x = DeletedRST{}
+	mi := &file_beeremote_proto_msgTypes[15]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DeletedRST) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DeletedRST) ProtoMessage() {}
+
+func (x *DeletedRST) ProtoReflect() protoreflect.Message {
+	mi := &file_beeremote_proto_msgTypes[15]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *DeletedRST) GetId() uint32 {
+	if x != nil {
+		return x.Id
+	}
+	return 0
+}
+
+func (x *DeletedRST) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *DeletedRST) GetType() string {
+	if x != nil {
+		return x.Type
+	}
+	return ""
+}
+
+func (x *DeletedRST) GetReason() string {
+	if x != nil {
+		return x.Reason
+	}
+	return ""
+}
+
+func (x *DeletedRST) GetDeletedAt() *timestamppb.Timestamp {
+	if x != nil {
+		return x.DeletedAt
+	}
+	return nil
+}
+
+func (x *DeletedRST) SetId(v uint32) {
+	x.Id = v
+}
+
+func (x *DeletedRST) SetName(v string) {
+	x.Name = v
+}
+
+func (x *DeletedRST) SetType(v string) {
+	x.Type = v
+}
+
+func (x *DeletedRST) SetReason(v string) {
+	x.Reason = v
+}
+
+func (x *DeletedRST) SetDeletedAt(v *timestamppb.Timestamp) {
+	x.DeletedAt = v
+}
+
+func (x *DeletedRST) HasDeletedAt() bool {
+	if x == nil {
+		return false
+	}
+	return x.DeletedAt != nil
+}
+
+func (x *DeletedRST) ClearDeletedAt() {
+	x.DeletedAt = nil
+}
+
+type DeletedRST_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	Id   uint32
+	Name string
+	// The RST type, for example "s3" or "xtreemstore".
+	Type string
+	// The reason given when the target was deleted. It may be empty.
+	Reason    string
+	DeletedAt *timestamppb.Timestamp
+}
+
+func (b0 DeletedRST_builder) Build() *DeletedRST {
+	m0 := &DeletedRST{}
+	b, x := &b0, m0
+	_, _ = b, x
+	x.Id = b.Id
+	x.Name = b.Name
+	x.Type = b.Type
+	x.Reason = b.Reason
+	x.DeletedAt = b.DeletedAt
+	return m0
+}
+
+type CreateRSTRequest struct {
+	state protoimpl.MessageState `protogen:"hybrid.v1"`
+	// Required: The configuration of the new target. When rst.id is 0, BeeRemote assigns the next
+	// ID that was never used, counting deleted targets. When rst.name is empty, BeeRemote names the
+	// target "rst-<id>-<ULID>". The name only identifies the target in BeeGFS. The bucket setting
+	// is the bucket's real name in the remote store.
+	Rst *flex.RemoteStorageTarget `protobuf:"bytes,1,opt,name=rst,proto3" json:"rst,omitempty"`
+	// Allow rst.id to be the ID of a deleted target. Without it, BeeRemote refuses that
+	// ID, because stubs, file metadata and jobs may still name it and would then refer to the new
+	// target. With it, the new target replaces the delete record.
+	Force bool `protobuf:"varint,2,opt,name=force,proto3" json:"force,omitempty"`
+	// Use the existing bucket the target names, rather than create it. BeeRemote checks
+	// that the bucket exists and can be reached, and refuses the create with NOT_FOUND when it
+	// does not exist. Without adopt, BeeRemote creates the bucket before it stores the target, and
+	// refuses a bucket that already exists with ALREADY_EXISTS. A type that cannot manage buckets
+	// refuses adopt with INVALID_ARGUMENT. To adopt every unused bucket of a backend, use
+	// AdoptRSTBuckets: CreateRST always needs the bucket.
+	Adopt bool `protobuf:"varint,3,opt,name=adopt,proto3" json:"adopt,omitempty"`
+	// Settings for the bucket BeeRemote creates. Refused with adopt, because adopt never
+	// changes an existing bucket. remove_tags and clear_tags are refused, because a new bucket has
+	// no tags.
+	Bucket *BucketChanges `protobuf:"bytes,4,opt,name=bucket,proto3" json:"bucket,omitempty"`
+	// Store the target marked unavailable when its verify fails, instead of refusing it.
+	// A type whose create needs the store is refused anyway.
+	AllowUnavailable bool `protobuf:"varint,5,opt,name=allow_unavailable,json=allowUnavailable,proto3" json:"allow_unavailable,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
+}
+
+func (x *CreateRSTRequest) Reset() {
+	*x = CreateRSTRequest{}
+	mi := &file_beeremote_proto_msgTypes[16]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CreateRSTRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CreateRSTRequest) ProtoMessage() {}
+
+func (x *CreateRSTRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_beeremote_proto_msgTypes[16]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *CreateRSTRequest) GetRst() *flex.RemoteStorageTarget {
+	if x != nil {
+		return x.Rst
+	}
+	return nil
+}
+
+func (x *CreateRSTRequest) GetForce() bool {
+	if x != nil {
+		return x.Force
+	}
+	return false
+}
+
+func (x *CreateRSTRequest) GetAdopt() bool {
+	if x != nil {
+		return x.Adopt
+	}
+	return false
+}
+
+func (x *CreateRSTRequest) GetBucket() *BucketChanges {
+	if x != nil {
+		return x.Bucket
+	}
+	return nil
+}
+
+func (x *CreateRSTRequest) GetAllowUnavailable() bool {
+	if x != nil {
+		return x.AllowUnavailable
+	}
+	return false
+}
+
+func (x *CreateRSTRequest) SetRst(v *flex.RemoteStorageTarget) {
+	x.Rst = v
+}
+
+func (x *CreateRSTRequest) SetForce(v bool) {
+	x.Force = v
+}
+
+func (x *CreateRSTRequest) SetAdopt(v bool) {
+	x.Adopt = v
+}
+
+func (x *CreateRSTRequest) SetBucket(v *BucketChanges) {
+	x.Bucket = v
+}
+
+func (x *CreateRSTRequest) SetAllowUnavailable(v bool) {
+	x.AllowUnavailable = v
+}
+
+func (x *CreateRSTRequest) HasRst() bool {
+	if x == nil {
+		return false
+	}
+	return x.Rst != nil
+}
+
+func (x *CreateRSTRequest) HasBucket() bool {
+	if x == nil {
+		return false
+	}
+	return x.Bucket != nil
+}
+
+func (x *CreateRSTRequest) ClearRst() {
+	x.Rst = nil
+}
+
+func (x *CreateRSTRequest) ClearBucket() {
+	x.Bucket = nil
+}
+
+type CreateRSTRequest_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	// Required: The configuration of the new target. When rst.id is 0, BeeRemote assigns the next
+	// ID that was never used, counting deleted targets. When rst.name is empty, BeeRemote names the
+	// target "rst-<id>-<ULID>". The name only identifies the target in BeeGFS. The bucket setting
+	// is the bucket's real name in the remote store.
+	Rst *flex.RemoteStorageTarget
+	// Allow rst.id to be the ID of a deleted target. Without it, BeeRemote refuses that
+	// ID, because stubs, file metadata and jobs may still name it and would then refer to the new
+	// target. With it, the new target replaces the delete record.
+	Force bool
+	// Use the existing bucket the target names, rather than create it. BeeRemote checks
+	// that the bucket exists and can be reached, and refuses the create with NOT_FOUND when it
+	// does not exist. Without adopt, BeeRemote creates the bucket before it stores the target, and
+	// refuses a bucket that already exists with ALREADY_EXISTS. A type that cannot manage buckets
+	// refuses adopt with INVALID_ARGUMENT. To adopt every unused bucket of a backend, use
+	// AdoptRSTBuckets: CreateRST always needs the bucket.
+	Adopt bool
+	// Settings for the bucket BeeRemote creates. Refused with adopt, because adopt never
+	// changes an existing bucket. remove_tags and clear_tags are refused, because a new bucket has
+	// no tags.
+	Bucket *BucketChanges
+	// Store the target marked unavailable when its verify fails, instead of refusing it.
+	// A type whose create needs the store is refused anyway.
+	AllowUnavailable bool
+}
+
+func (b0 CreateRSTRequest_builder) Build() *CreateRSTRequest {
+	m0 := &CreateRSTRequest{}
+	b, x := &b0, m0
+	_, _ = b, x
+	x.Rst = b.Rst
+	x.Force = b.Force
+	x.Adopt = b.Adopt
+	x.Bucket = b.Bucket
+	x.AllowUnavailable = b.AllowUnavailable
+	return m0
+}
+
+type CreateRSTResponse struct {
+	state protoimpl.MessageState `protogen:"hybrid.v1"`
+	// The target as BeeRemote stored it, including the assigned ID.
+	Rst   *flex.RemoteStorageTarget `protobuf:"bytes,1,opt,name=rst,proto3" json:"rst,omitempty"`
+	Apply *ApplyResult              `protobuf:"bytes,2,opt,name=apply,proto3" json:"apply,omitempty"`
+	// The number of unfinished jobs of the deleted target whose ID was reused. They are no longer
+	// cancelled, and continue on the new target. Zero unless force reused an ID.
+	ReusedUnfinishedJobs int64 `protobuf:"varint,3,opt,name=reused_unfinished_jobs,json=reusedUnfinishedJobs,proto3" json:"reused_unfinished_jobs,omitempty"`
+	// The target with the values it inherits from its backend filled in. Equal to rst for a target
+	// without a backend.
+	Effective *flex.RemoteStorageTarget `protobuf:"bytes,4,opt,name=effective,proto3" json:"effective,omitempty"`
+	// What BeeRemote did with the target's bucket. Not set for a type that cannot manage buckets.
+	Bucket *BucketResult `protobuf:"bytes,5,opt,name=bucket,proto3" json:"bucket,omitempty"`
+	// A note from a verify that passed, or empty.
+	VerifyNote string `protobuf:"bytes,6,opt,name=verify_note,json=verifyNote,proto3" json:"verify_note,omitempty"`
+	// Why the verify failed, when allow_unavailable stored the target anyway, or empty.
+	VerifyError   string `protobuf:"bytes,7,opt,name=verify_error,json=verifyError,proto3" json:"verify_error,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CreateRSTResponse) Reset() {
+	*x = CreateRSTResponse{}
+	mi := &file_beeremote_proto_msgTypes[17]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CreateRSTResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CreateRSTResponse) ProtoMessage() {}
+
+func (x *CreateRSTResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_beeremote_proto_msgTypes[17]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *CreateRSTResponse) GetRst() *flex.RemoteStorageTarget {
+	if x != nil {
+		return x.Rst
+	}
+	return nil
+}
+
+func (x *CreateRSTResponse) GetApply() *ApplyResult {
+	if x != nil {
+		return x.Apply
+	}
+	return nil
+}
+
+func (x *CreateRSTResponse) GetReusedUnfinishedJobs() int64 {
+	if x != nil {
+		return x.ReusedUnfinishedJobs
+	}
+	return 0
+}
+
+func (x *CreateRSTResponse) GetEffective() *flex.RemoteStorageTarget {
+	if x != nil {
+		return x.Effective
+	}
+	return nil
+}
+
+func (x *CreateRSTResponse) GetBucket() *BucketResult {
+	if x != nil {
+		return x.Bucket
+	}
+	return nil
+}
+
+func (x *CreateRSTResponse) GetVerifyNote() string {
+	if x != nil {
+		return x.VerifyNote
+	}
+	return ""
+}
+
+func (x *CreateRSTResponse) GetVerifyError() string {
+	if x != nil {
+		return x.VerifyError
+	}
+	return ""
+}
+
+func (x *CreateRSTResponse) SetRst(v *flex.RemoteStorageTarget) {
+	x.Rst = v
+}
+
+func (x *CreateRSTResponse) SetApply(v *ApplyResult) {
+	x.Apply = v
+}
+
+func (x *CreateRSTResponse) SetReusedUnfinishedJobs(v int64) {
+	x.ReusedUnfinishedJobs = v
+}
+
+func (x *CreateRSTResponse) SetEffective(v *flex.RemoteStorageTarget) {
+	x.Effective = v
+}
+
+func (x *CreateRSTResponse) SetBucket(v *BucketResult) {
+	x.Bucket = v
+}
+
+func (x *CreateRSTResponse) SetVerifyNote(v string) {
+	x.VerifyNote = v
+}
+
+func (x *CreateRSTResponse) SetVerifyError(v string) {
+	x.VerifyError = v
+}
+
+func (x *CreateRSTResponse) HasRst() bool {
+	if x == nil {
+		return false
+	}
+	return x.Rst != nil
+}
+
+func (x *CreateRSTResponse) HasApply() bool {
+	if x == nil {
+		return false
+	}
+	return x.Apply != nil
+}
+
+func (x *CreateRSTResponse) HasEffective() bool {
+	if x == nil {
+		return false
+	}
+	return x.Effective != nil
+}
+
+func (x *CreateRSTResponse) HasBucket() bool {
+	if x == nil {
+		return false
+	}
+	return x.Bucket != nil
+}
+
+func (x *CreateRSTResponse) ClearRst() {
+	x.Rst = nil
+}
+
+func (x *CreateRSTResponse) ClearApply() {
+	x.Apply = nil
+}
+
+func (x *CreateRSTResponse) ClearEffective() {
+	x.Effective = nil
+}
+
+func (x *CreateRSTResponse) ClearBucket() {
+	x.Bucket = nil
+}
+
+type CreateRSTResponse_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	// The target as BeeRemote stored it, including the assigned ID.
+	Rst   *flex.RemoteStorageTarget
+	Apply *ApplyResult
+	// The number of unfinished jobs of the deleted target whose ID was reused. They are no longer
+	// cancelled, and continue on the new target. Zero unless force reused an ID.
+	ReusedUnfinishedJobs int64
+	// The target with the values it inherits from its backend filled in. Equal to rst for a target
+	// without a backend.
+	Effective *flex.RemoteStorageTarget
+	// What BeeRemote did with the target's bucket. Not set for a type that cannot manage buckets.
+	Bucket *BucketResult
+	// A note from a verify that passed, or empty.
+	VerifyNote string
+	// Why the verify failed, when allow_unavailable stored the target anyway, or empty.
+	VerifyError string
+}
+
+func (b0 CreateRSTResponse_builder) Build() *CreateRSTResponse {
+	m0 := &CreateRSTResponse{}
+	b, x := &b0, m0
+	_, _ = b, x
+	x.Rst = b.Rst
+	x.Apply = b.Apply
+	x.ReusedUnfinishedJobs = b.ReusedUnfinishedJobs
+	x.Effective = b.Effective
+	x.Bucket = b.Bucket
+	x.VerifyNote = b.VerifyNote
+	x.VerifyError = b.VerifyError
+	return m0
+}
+
+type UpdateRSTRequest struct {
+	state protoimpl.MessageState `protogen:"hybrid.v1"`
+	// Required: The full new configuration of the target that rst.id names, as stored: only the
+	// values the target sets itself, not what it inherits from its backend. The type cannot change.
+	Rst *flex.RemoteStorageTarget `protobuf:"bytes,1,opt,name=rst,proto3" json:"rst,omitempty"`
+	// Required: The stored configuration the caller read before it made its change. BeeRemote refuses the
+	// update with ABORTED when the stored configuration no longer equals this, because someone else
+	// changed the target in between. The caller reads the target again and retries.
+	Expected *flex.RemoteStorageTarget `protobuf:"bytes,2,opt,name=expected,proto3" json:"expected,omitempty"`
+	// Apply a change to the target's endpoint, bucket, region or partition even while
+	// unfinished jobs use the target. Without it such a change is refused with FAILED_PRECONDITION,
+	// because those jobs may refer to remote paths that the change moves somewhere else.
+	Force bool `protobuf:"varint,3,opt,name=force,proto3" json:"force,omitempty"`
+	// Store the change marked unavailable when its verify fails, instead of refusing it.
+	// Marking a target unavailable is never verified.
+	AllowUnavailable bool `protobuf:"varint,4,opt,name=allow_unavailable,json=allowUnavailable,proto3" json:"allow_unavailable,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
+}
+
+func (x *UpdateRSTRequest) Reset() {
+	*x = UpdateRSTRequest{}
+	mi := &file_beeremote_proto_msgTypes[18]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *UpdateRSTRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*UpdateRSTRequest) ProtoMessage() {}
+
+func (x *UpdateRSTRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_beeremote_proto_msgTypes[18]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *UpdateRSTRequest) GetRst() *flex.RemoteStorageTarget {
+	if x != nil {
+		return x.Rst
+	}
+	return nil
+}
+
+func (x *UpdateRSTRequest) GetExpected() *flex.RemoteStorageTarget {
+	if x != nil {
+		return x.Expected
+	}
+	return nil
+}
+
+func (x *UpdateRSTRequest) GetForce() bool {
+	if x != nil {
+		return x.Force
+	}
+	return false
+}
+
+func (x *UpdateRSTRequest) GetAllowUnavailable() bool {
+	if x != nil {
+		return x.AllowUnavailable
+	}
+	return false
+}
+
+func (x *UpdateRSTRequest) SetRst(v *flex.RemoteStorageTarget) {
+	x.Rst = v
+}
+
+func (x *UpdateRSTRequest) SetExpected(v *flex.RemoteStorageTarget) {
+	x.Expected = v
+}
+
+func (x *UpdateRSTRequest) SetForce(v bool) {
+	x.Force = v
+}
+
+func (x *UpdateRSTRequest) SetAllowUnavailable(v bool) {
+	x.AllowUnavailable = v
+}
+
+func (x *UpdateRSTRequest) HasRst() bool {
+	if x == nil {
+		return false
+	}
+	return x.Rst != nil
+}
+
+func (x *UpdateRSTRequest) HasExpected() bool {
+	if x == nil {
+		return false
+	}
+	return x.Expected != nil
+}
+
+func (x *UpdateRSTRequest) ClearRst() {
+	x.Rst = nil
+}
+
+func (x *UpdateRSTRequest) ClearExpected() {
+	x.Expected = nil
+}
+
+type UpdateRSTRequest_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	// Required: The full new configuration of the target that rst.id names, as stored: only the
+	// values the target sets itself, not what it inherits from its backend. The type cannot change.
+	Rst *flex.RemoteStorageTarget
+	// Required: The stored configuration the caller read before it made its change. BeeRemote refuses the
+	// update with ABORTED when the stored configuration no longer equals this, because someone else
+	// changed the target in between. The caller reads the target again and retries.
+	Expected *flex.RemoteStorageTarget
+	// Apply a change to the target's endpoint, bucket, region or partition even while
+	// unfinished jobs use the target. Without it such a change is refused with FAILED_PRECONDITION,
+	// because those jobs may refer to remote paths that the change moves somewhere else.
+	Force bool
+	// Store the change marked unavailable when its verify fails, instead of refusing it.
+	// Marking a target unavailable is never verified.
+	AllowUnavailable bool
+}
+
+func (b0 UpdateRSTRequest_builder) Build() *UpdateRSTRequest {
+	m0 := &UpdateRSTRequest{}
+	b, x := &b0, m0
+	_, _ = b, x
+	x.Rst = b.Rst
+	x.Expected = b.Expected
+	x.Force = b.Force
+	x.AllowUnavailable = b.AllowUnavailable
+	return m0
+}
+
+type UpdateRSTResponse struct {
+	state protoimpl.MessageState `protogen:"hybrid.v1"`
+	Apply *ApplyResult           `protobuf:"bytes,1,opt,name=apply,proto3" json:"apply,omitempty"`
+	// The target with the values it inherits from its backend filled in.
+	Effective *flex.RemoteStorageTarget `protobuf:"bytes,2,opt,name=effective,proto3" json:"effective,omitempty"`
+	// A note from a verify that passed, or empty.
+	VerifyNote string `protobuf:"bytes,3,opt,name=verify_note,json=verifyNote,proto3" json:"verify_note,omitempty"`
+	// Why the verify failed, when allow_unavailable stored the change anyway, or empty.
+	VerifyError   string `protobuf:"bytes,4,opt,name=verify_error,json=verifyError,proto3" json:"verify_error,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *UpdateRSTResponse) Reset() {
+	*x = UpdateRSTResponse{}
+	mi := &file_beeremote_proto_msgTypes[19]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *UpdateRSTResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*UpdateRSTResponse) ProtoMessage() {}
+
+func (x *UpdateRSTResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_beeremote_proto_msgTypes[19]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *UpdateRSTResponse) GetApply() *ApplyResult {
+	if x != nil {
+		return x.Apply
+	}
+	return nil
+}
+
+func (x *UpdateRSTResponse) GetEffective() *flex.RemoteStorageTarget {
+	if x != nil {
+		return x.Effective
+	}
+	return nil
+}
+
+func (x *UpdateRSTResponse) GetVerifyNote() string {
+	if x != nil {
+		return x.VerifyNote
+	}
+	return ""
+}
+
+func (x *UpdateRSTResponse) GetVerifyError() string {
+	if x != nil {
+		return x.VerifyError
+	}
+	return ""
+}
+
+func (x *UpdateRSTResponse) SetApply(v *ApplyResult) {
+	x.Apply = v
+}
+
+func (x *UpdateRSTResponse) SetEffective(v *flex.RemoteStorageTarget) {
+	x.Effective = v
+}
+
+func (x *UpdateRSTResponse) SetVerifyNote(v string) {
+	x.VerifyNote = v
+}
+
+func (x *UpdateRSTResponse) SetVerifyError(v string) {
+	x.VerifyError = v
+}
+
+func (x *UpdateRSTResponse) HasApply() bool {
+	if x == nil {
+		return false
+	}
+	return x.Apply != nil
+}
+
+func (x *UpdateRSTResponse) HasEffective() bool {
+	if x == nil {
+		return false
+	}
+	return x.Effective != nil
+}
+
+func (x *UpdateRSTResponse) ClearApply() {
+	x.Apply = nil
+}
+
+func (x *UpdateRSTResponse) ClearEffective() {
+	x.Effective = nil
+}
+
+type UpdateRSTResponse_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	Apply *ApplyResult
+	// The target with the values it inherits from its backend filled in.
+	Effective *flex.RemoteStorageTarget
+	// A note from a verify that passed, or empty.
+	VerifyNote string
+	// Why the verify failed, when allow_unavailable stored the change anyway, or empty.
+	VerifyError string
+}
+
+func (b0 UpdateRSTResponse_builder) Build() *UpdateRSTResponse {
+	m0 := &UpdateRSTResponse{}
+	b, x := &b0, m0
+	_, _ = b, x
+	x.Apply = b.Apply
+	x.Effective = b.Effective
+	x.VerifyNote = b.VerifyNote
+	x.VerifyError = b.VerifyError
+	return m0
+}
+
+type DeleteRSTRequest struct {
+	state protoimpl.MessageState `protogen:"hybrid.v1"`
+	// Required: The ID of the target to delete.
+	Id uint32 `protobuf:"varint,1,opt,name=id,proto3" json:"id,omitempty"`
+	// Why the target is deleted. BeeRemote records it, appends it to the message of every
+	// job it cancels because of the delete, and returns it when a new request names the target.
+	Reason *string `protobuf:"bytes,2,opt,name=reason,proto3,oneof" json:"reason,omitempty"`
+	// Only count the target's unfinished jobs, and change nothing.
+	DryRun        bool `protobuf:"varint,3,opt,name=dry_run,json=dryRun,proto3" json:"dry_run,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DeleteRSTRequest) Reset() {
+	*x = DeleteRSTRequest{}
+	mi := &file_beeremote_proto_msgTypes[20]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DeleteRSTRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DeleteRSTRequest) ProtoMessage() {}
+
+func (x *DeleteRSTRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_beeremote_proto_msgTypes[20]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *DeleteRSTRequest) GetId() uint32 {
+	if x != nil {
+		return x.Id
+	}
+	return 0
+}
+
+func (x *DeleteRSTRequest) GetReason() string {
+	if x != nil && x.Reason != nil {
+		return *x.Reason
+	}
+	return ""
+}
+
+func (x *DeleteRSTRequest) GetDryRun() bool {
+	if x != nil {
+		return x.DryRun
+	}
+	return false
+}
+
+func (x *DeleteRSTRequest) SetId(v uint32) {
+	x.Id = v
+}
+
+func (x *DeleteRSTRequest) SetReason(v string) {
+	x.Reason = &v
+}
+
+func (x *DeleteRSTRequest) SetDryRun(v bool) {
+	x.DryRun = v
+}
+
+func (x *DeleteRSTRequest) HasReason() bool {
+	if x == nil {
+		return false
+	}
+	return x.Reason != nil
+}
+
+func (x *DeleteRSTRequest) ClearReason() {
+	x.Reason = nil
+}
+
+type DeleteRSTRequest_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	// Required: The ID of the target to delete.
+	Id uint32
+	// Why the target is deleted. BeeRemote records it, appends it to the message of every
+	// job it cancels because of the delete, and returns it when a new request names the target.
+	Reason *string
+	// Only count the target's unfinished jobs, and change nothing.
+	DryRun bool
+}
+
+func (b0 DeleteRSTRequest_builder) Build() *DeleteRSTRequest {
+	m0 := &DeleteRSTRequest{}
+	b, x := &b0, m0
+	_, _ = b, x
+	x.Id = b.Id
+	x.Reason = b.Reason
+	x.DryRun = b.DryRun
+	return m0
+}
+
+type DeleteRSTResponse struct {
+	state protoimpl.MessageState `protogen:"hybrid.v1"`
+	// The number of unfinished jobs that use the target. BeeRemote does not cancel them during the
+	// delete. Each one is cancelled the next time BeeRemote or a worker node would use the target
+	// for it.
+	UnfinishedJobs int64 `protobuf:"varint,1,opt,name=unfinished_jobs,json=unfinishedJobs,proto3" json:"unfinished_jobs,omitempty"`
+	// Not set for a dry run.
+	Apply         *ApplyResult `protobuf:"bytes,2,opt,name=apply,proto3" json:"apply,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DeleteRSTResponse) Reset() {
+	*x = DeleteRSTResponse{}
+	mi := &file_beeremote_proto_msgTypes[21]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DeleteRSTResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DeleteRSTResponse) ProtoMessage() {}
+
+func (x *DeleteRSTResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_beeremote_proto_msgTypes[21]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *DeleteRSTResponse) GetUnfinishedJobs() int64 {
+	if x != nil {
+		return x.UnfinishedJobs
+	}
+	return 0
+}
+
+func (x *DeleteRSTResponse) GetApply() *ApplyResult {
+	if x != nil {
+		return x.Apply
+	}
+	return nil
+}
+
+func (x *DeleteRSTResponse) SetUnfinishedJobs(v int64) {
+	x.UnfinishedJobs = v
+}
+
+func (x *DeleteRSTResponse) SetApply(v *ApplyResult) {
+	x.Apply = v
+}
+
+func (x *DeleteRSTResponse) HasApply() bool {
+	if x == nil {
+		return false
+	}
+	return x.Apply != nil
+}
+
+func (x *DeleteRSTResponse) ClearApply() {
+	x.Apply = nil
+}
+
+type DeleteRSTResponse_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	// The number of unfinished jobs that use the target. BeeRemote does not cancel them during the
+	// delete. Each one is cancelled the next time BeeRemote or a worker node would use the target
+	// for it.
+	UnfinishedJobs int64
+	// Not set for a dry run.
+	Apply *ApplyResult
+}
+
+func (b0 DeleteRSTResponse_builder) Build() *DeleteRSTResponse {
+	m0 := &DeleteRSTResponse{}
+	b, x := &b0, m0
+	_, _ = b, x
+	x.UnfinishedJobs = b.UnfinishedJobs
+	x.Apply = b.Apply
+	return m0
+}
+
+type CreateRSTBackendRequest struct {
+	state protoimpl.MessageState `protogen:"hybrid.v1"`
+	// Required: The new backend. Its name is required and must not belong to another backend. Its
+	// id must be 0. It must not name a backend: a target names a backend, a backend names none. It
+	// must set every setting its type requires of a backend, and none its type forbids.
+	Backend *flex.RemoteStorageTarget `protobuf:"bytes,1,opt,name=backend,proto3" json:"backend,omitempty"`
+	// Store the backend marked unavailable when its verify fails, instead of refusing it.
+	AllowUnavailable bool `protobuf:"varint,2,opt,name=allow_unavailable,json=allowUnavailable,proto3" json:"allow_unavailable,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
+}
+
+func (x *CreateRSTBackendRequest) Reset() {
+	*x = CreateRSTBackendRequest{}
+	mi := &file_beeremote_proto_msgTypes[22]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CreateRSTBackendRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CreateRSTBackendRequest) ProtoMessage() {}
+
+func (x *CreateRSTBackendRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_beeremote_proto_msgTypes[22]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *CreateRSTBackendRequest) GetBackend() *flex.RemoteStorageTarget {
+	if x != nil {
+		return x.Backend
+	}
+	return nil
+}
+
+func (x *CreateRSTBackendRequest) GetAllowUnavailable() bool {
+	if x != nil {
+		return x.AllowUnavailable
+	}
+	return false
+}
+
+func (x *CreateRSTBackendRequest) SetBackend(v *flex.RemoteStorageTarget) {
+	x.Backend = v
+}
+
+func (x *CreateRSTBackendRequest) SetAllowUnavailable(v bool) {
+	x.AllowUnavailable = v
+}
+
+func (x *CreateRSTBackendRequest) HasBackend() bool {
+	if x == nil {
+		return false
+	}
+	return x.Backend != nil
+}
+
+func (x *CreateRSTBackendRequest) ClearBackend() {
+	x.Backend = nil
+}
+
+type CreateRSTBackendRequest_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	// Required: The new backend. Its name is required and must not belong to another backend. Its
+	// id must be 0. It must not name a backend: a target names a backend, a backend names none. It
+	// must set every setting its type requires of a backend, and none its type forbids.
+	Backend *flex.RemoteStorageTarget
+	// Store the backend marked unavailable when its verify fails, instead of refusing it.
+	AllowUnavailable bool
+}
+
+func (b0 CreateRSTBackendRequest_builder) Build() *CreateRSTBackendRequest {
+	m0 := &CreateRSTBackendRequest{}
+	b, x := &b0, m0
+	_, _ = b, x
+	x.Backend = b.Backend
+	x.AllowUnavailable = b.AllowUnavailable
+	return m0
+}
+
+type CreateRSTBackendResponse struct {
+	state protoimpl.MessageState `protogen:"hybrid.v1"`
+	// The backend as BeeRemote stored it. A new backend has no targets, so nothing is applied.
+	Backend *flex.RemoteStorageTarget `protobuf:"bytes,1,opt,name=backend,proto3" json:"backend,omitempty"`
+	// A note from a verify that passed, or empty.
+	VerifyNote string `protobuf:"bytes,2,opt,name=verify_note,json=verifyNote,proto3" json:"verify_note,omitempty"`
+	// Why the verify failed, when allow_unavailable stored the backend anyway, or empty.
+	VerifyError   string `protobuf:"bytes,3,opt,name=verify_error,json=verifyError,proto3" json:"verify_error,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CreateRSTBackendResponse) Reset() {
+	*x = CreateRSTBackendResponse{}
+	mi := &file_beeremote_proto_msgTypes[23]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CreateRSTBackendResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CreateRSTBackendResponse) ProtoMessage() {}
+
+func (x *CreateRSTBackendResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_beeremote_proto_msgTypes[23]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *CreateRSTBackendResponse) GetBackend() *flex.RemoteStorageTarget {
+	if x != nil {
+		return x.Backend
+	}
+	return nil
+}
+
+func (x *CreateRSTBackendResponse) GetVerifyNote() string {
+	if x != nil {
+		return x.VerifyNote
+	}
+	return ""
+}
+
+func (x *CreateRSTBackendResponse) GetVerifyError() string {
+	if x != nil {
+		return x.VerifyError
+	}
+	return ""
+}
+
+func (x *CreateRSTBackendResponse) SetBackend(v *flex.RemoteStorageTarget) {
+	x.Backend = v
+}
+
+func (x *CreateRSTBackendResponse) SetVerifyNote(v string) {
+	x.VerifyNote = v
+}
+
+func (x *CreateRSTBackendResponse) SetVerifyError(v string) {
+	x.VerifyError = v
+}
+
+func (x *CreateRSTBackendResponse) HasBackend() bool {
+	if x == nil {
+		return false
+	}
+	return x.Backend != nil
+}
+
+func (x *CreateRSTBackendResponse) ClearBackend() {
+	x.Backend = nil
+}
+
+type CreateRSTBackendResponse_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	// The backend as BeeRemote stored it. A new backend has no targets, so nothing is applied.
+	Backend *flex.RemoteStorageTarget
+	// A note from a verify that passed, or empty.
+	VerifyNote string
+	// Why the verify failed, when allow_unavailable stored the backend anyway, or empty.
+	VerifyError string
+}
+
+func (b0 CreateRSTBackendResponse_builder) Build() *CreateRSTBackendResponse {
+	m0 := &CreateRSTBackendResponse{}
+	b, x := &b0, m0
+	_, _ = b, x
+	x.Backend = b.Backend
+	x.VerifyNote = b.VerifyNote
+	x.VerifyError = b.VerifyError
+	return m0
+}
+
+type UpdateRSTBackendRequest struct {
+	state protoimpl.MessageState `protogen:"hybrid.v1"`
+	// Required: The current name of the backend to update.
+	Name string `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
+	// Required: The full new configuration of the backend. A new name renames the backend, and
+	// BeeRemote changes every target that names it in the same update. The type cannot change. The
+	// rules of CreateRSTBackendRequest.backend apply.
+	Backend *flex.RemoteStorageTarget `protobuf:"bytes,2,opt,name=backend,proto3" json:"backend,omitempty"`
+	// Required: The configuration the caller read before it made its change. BeeRemote refuses the
+	// update with ABORTED when the stored configuration no longer equals this.
+	Expected *flex.RemoteStorageTarget `protobuf:"bytes,3,opt,name=expected,proto3" json:"expected,omitempty"`
+	// Apply the change even when it moves where a target that names the backend keeps
+	// its objects while unfinished jobs use that target. Without it such a change is refused.
+	Force bool `protobuf:"varint,4,opt,name=force,proto3" json:"force,omitempty"`
+	// Store the change marked unavailable when its verify fails, instead of refusing it.
+	// Marking a backend unavailable is never verified.
+	AllowUnavailable bool `protobuf:"varint,5,opt,name=allow_unavailable,json=allowUnavailable,proto3" json:"allow_unavailable,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
+}
+
+func (x *UpdateRSTBackendRequest) Reset() {
+	*x = UpdateRSTBackendRequest{}
+	mi := &file_beeremote_proto_msgTypes[24]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *UpdateRSTBackendRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*UpdateRSTBackendRequest) ProtoMessage() {}
+
+func (x *UpdateRSTBackendRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_beeremote_proto_msgTypes[24]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *UpdateRSTBackendRequest) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *UpdateRSTBackendRequest) GetBackend() *flex.RemoteStorageTarget {
+	if x != nil {
+		return x.Backend
+	}
+	return nil
+}
+
+func (x *UpdateRSTBackendRequest) GetExpected() *flex.RemoteStorageTarget {
+	if x != nil {
+		return x.Expected
+	}
+	return nil
+}
+
+func (x *UpdateRSTBackendRequest) GetForce() bool {
+	if x != nil {
+		return x.Force
+	}
+	return false
+}
+
+func (x *UpdateRSTBackendRequest) GetAllowUnavailable() bool {
+	if x != nil {
+		return x.AllowUnavailable
+	}
+	return false
+}
+
+func (x *UpdateRSTBackendRequest) SetName(v string) {
+	x.Name = v
+}
+
+func (x *UpdateRSTBackendRequest) SetBackend(v *flex.RemoteStorageTarget) {
+	x.Backend = v
+}
+
+func (x *UpdateRSTBackendRequest) SetExpected(v *flex.RemoteStorageTarget) {
+	x.Expected = v
+}
+
+func (x *UpdateRSTBackendRequest) SetForce(v bool) {
+	x.Force = v
+}
+
+func (x *UpdateRSTBackendRequest) SetAllowUnavailable(v bool) {
+	x.AllowUnavailable = v
+}
+
+func (x *UpdateRSTBackendRequest) HasBackend() bool {
+	if x == nil {
+		return false
+	}
+	return x.Backend != nil
+}
+
+func (x *UpdateRSTBackendRequest) HasExpected() bool {
+	if x == nil {
+		return false
+	}
+	return x.Expected != nil
+}
+
+func (x *UpdateRSTBackendRequest) ClearBackend() {
+	x.Backend = nil
+}
+
+func (x *UpdateRSTBackendRequest) ClearExpected() {
+	x.Expected = nil
+}
+
+type UpdateRSTBackendRequest_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	// Required: The current name of the backend to update.
+	Name string
+	// Required: The full new configuration of the backend. A new name renames the backend, and
+	// BeeRemote changes every target that names it in the same update. The type cannot change. The
+	// rules of CreateRSTBackendRequest.backend apply.
+	Backend *flex.RemoteStorageTarget
+	// Required: The configuration the caller read before it made its change. BeeRemote refuses the
+	// update with ABORTED when the stored configuration no longer equals this.
+	Expected *flex.RemoteStorageTarget
+	// Apply the change even when it moves where a target that names the backend keeps
+	// its objects while unfinished jobs use that target. Without it such a change is refused.
+	Force bool
+	// Store the change marked unavailable when its verify fails, instead of refusing it.
+	// Marking a backend unavailable is never verified.
+	AllowUnavailable bool
+}
+
+func (b0 UpdateRSTBackendRequest_builder) Build() *UpdateRSTBackendRequest {
+	m0 := &UpdateRSTBackendRequest{}
+	b, x := &b0, m0
+	_, _ = b, x
+	x.Name = b.Name
+	x.Backend = b.Backend
+	x.Expected = b.Expected
+	x.Force = b.Force
+	x.AllowUnavailable = b.AllowUnavailable
+	return m0
+}
+
+type UpdateRSTBackendResponse struct {
+	state protoimpl.MessageState `protogen:"hybrid.v1"`
+	Apply *ApplyResult           `protobuf:"bytes,1,opt,name=apply,proto3" json:"apply,omitempty"`
+	// The IDs of the targets whose effective configuration the update changed.
+	AffectedTargets []uint32 `protobuf:"varint,2,rep,packed,name=affected_targets,json=affectedTargets,proto3" json:"affected_targets,omitempty"`
+	// A note from a verify that passed, or empty.
+	VerifyNote string `protobuf:"bytes,3,opt,name=verify_note,json=verifyNote,proto3" json:"verify_note,omitempty"`
+	// Why the verify failed, when allow_unavailable stored the change anyway, or empty.
+	VerifyError   string `protobuf:"bytes,4,opt,name=verify_error,json=verifyError,proto3" json:"verify_error,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *UpdateRSTBackendResponse) Reset() {
+	*x = UpdateRSTBackendResponse{}
+	mi := &file_beeremote_proto_msgTypes[25]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *UpdateRSTBackendResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*UpdateRSTBackendResponse) ProtoMessage() {}
+
+func (x *UpdateRSTBackendResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_beeremote_proto_msgTypes[25]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *UpdateRSTBackendResponse) GetApply() *ApplyResult {
+	if x != nil {
+		return x.Apply
+	}
+	return nil
+}
+
+func (x *UpdateRSTBackendResponse) GetAffectedTargets() []uint32 {
+	if x != nil {
+		return x.AffectedTargets
+	}
+	return nil
+}
+
+func (x *UpdateRSTBackendResponse) GetVerifyNote() string {
+	if x != nil {
+		return x.VerifyNote
+	}
+	return ""
+}
+
+func (x *UpdateRSTBackendResponse) GetVerifyError() string {
+	if x != nil {
+		return x.VerifyError
+	}
+	return ""
+}
+
+func (x *UpdateRSTBackendResponse) SetApply(v *ApplyResult) {
+	x.Apply = v
+}
+
+func (x *UpdateRSTBackendResponse) SetAffectedTargets(v []uint32) {
+	x.AffectedTargets = v
+}
+
+func (x *UpdateRSTBackendResponse) SetVerifyNote(v string) {
+	x.VerifyNote = v
+}
+
+func (x *UpdateRSTBackendResponse) SetVerifyError(v string) {
+	x.VerifyError = v
+}
+
+func (x *UpdateRSTBackendResponse) HasApply() bool {
+	if x == nil {
+		return false
+	}
+	return x.Apply != nil
+}
+
+func (x *UpdateRSTBackendResponse) ClearApply() {
+	x.Apply = nil
+}
+
+type UpdateRSTBackendResponse_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	Apply *ApplyResult
+	// The IDs of the targets whose effective configuration the update changed.
+	AffectedTargets []uint32
+	// A note from a verify that passed, or empty.
+	VerifyNote string
+	// Why the verify failed, when allow_unavailable stored the change anyway, or empty.
+	VerifyError string
+}
+
+func (b0 UpdateRSTBackendResponse_builder) Build() *UpdateRSTBackendResponse {
+	m0 := &UpdateRSTBackendResponse{}
+	b, x := &b0, m0
+	_, _ = b, x
+	x.Apply = b.Apply
+	x.AffectedTargets = b.AffectedTargets
+	x.VerifyNote = b.VerifyNote
+	x.VerifyError = b.VerifyError
+	return m0
+}
+
+type DeleteRSTBackendRequest struct {
+	state protoimpl.MessageState `protogen:"hybrid.v1"`
+	// Required: The name of the backend to delete. BeeRemote refuses the delete with
+	// FAILED_PRECONDITION while any target names the backend, and the message lists those targets.
+	// So a delete never changes a target.
+	Name          string `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DeleteRSTBackendRequest) Reset() {
+	*x = DeleteRSTBackendRequest{}
+	mi := &file_beeremote_proto_msgTypes[26]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DeleteRSTBackendRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DeleteRSTBackendRequest) ProtoMessage() {}
+
+func (x *DeleteRSTBackendRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_beeremote_proto_msgTypes[26]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *DeleteRSTBackendRequest) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *DeleteRSTBackendRequest) SetName(v string) {
+	x.Name = v
+}
+
+type DeleteRSTBackendRequest_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	// Required: The name of the backend to delete. BeeRemote refuses the delete with
+	// FAILED_PRECONDITION while any target names the backend, and the message lists those targets.
+	// So a delete never changes a target.
+	Name string
+}
+
+func (b0 DeleteRSTBackendRequest_builder) Build() *DeleteRSTBackendRequest {
+	m0 := &DeleteRSTBackendRequest{}
+	b, x := &b0, m0
+	_, _ = b, x
+	x.Name = b.Name
+	return m0
+}
+
+// DeleteRSTBackendResponse is empty. A delete never changes a target, so there is nothing to apply
+// to the worker nodes.
+type DeleteRSTBackendResponse struct {
+	state         protoimpl.MessageState `protogen:"hybrid.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DeleteRSTBackendResponse) Reset() {
+	*x = DeleteRSTBackendResponse{}
+	mi := &file_beeremote_proto_msgTypes[27]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DeleteRSTBackendResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DeleteRSTBackendResponse) ProtoMessage() {}
+
+func (x *DeleteRSTBackendResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_beeremote_proto_msgTypes[27]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+type DeleteRSTBackendResponse_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+}
+
+func (b0 DeleteRSTBackendResponse_builder) Build() *DeleteRSTBackendResponse {
+	m0 := &DeleteRSTBackendResponse{}
+	b, x := &b0, m0
+	_, _ = b, x
+	return m0
+}
+
+type VerifyRSTBackendRequest struct {
+	state protoimpl.MessageState `protogen:"hybrid.v1"`
+	// Required: The name of the stored backend to verify. To check a backend before it is stored,
+	// use the verify field of CreateRSTBackendRequest or UpdateRSTBackendRequest.
+	Name string `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
+	// How long each host may take, in milliseconds. 0 means BeeRemote's default.
+	TimeoutMs     uint32 `protobuf:"varint,3,opt,name=timeout_ms,json=timeoutMs,proto3" json:"timeout_ms,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *VerifyRSTBackendRequest) Reset() {
+	*x = VerifyRSTBackendRequest{}
+	mi := &file_beeremote_proto_msgTypes[28]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *VerifyRSTBackendRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*VerifyRSTBackendRequest) ProtoMessage() {}
+
+func (x *VerifyRSTBackendRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_beeremote_proto_msgTypes[28]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *VerifyRSTBackendRequest) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *VerifyRSTBackendRequest) GetTimeoutMs() uint32 {
+	if x != nil {
+		return x.TimeoutMs
+	}
+	return 0
+}
+
+func (x *VerifyRSTBackendRequest) SetName(v string) {
+	x.Name = v
+}
+
+func (x *VerifyRSTBackendRequest) SetTimeoutMs(v uint32) {
+	x.TimeoutMs = v
+}
+
+type VerifyRSTBackendRequest_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	// Required: The name of the stored backend to verify. To check a backend before it is stored,
+	// use the verify field of CreateRSTBackendRequest or UpdateRSTBackendRequest.
+	Name string
+	// How long each host may take, in milliseconds. 0 means BeeRemote's default.
+	TimeoutMs uint32
+}
+
+func (b0 VerifyRSTBackendRequest_builder) Build() *VerifyRSTBackendRequest {
+	m0 := &VerifyRSTBackendRequest{}
+	b, x := &b0, m0
+	_, _ = b, x
+	x.Name = b.Name
+	x.TimeoutMs = b.TimeoutMs
+	return m0
+}
+
+type VerifyRSTBackendResponse struct {
+	state protoimpl.MessageState `protogen:"hybrid.v1"`
+	// One result for BeeRemote, then one for each worker node.
+	Hosts         []*VerifyRSTBackendResponse_HostResult `protobuf:"bytes,1,rep,name=hosts,proto3" json:"hosts,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *VerifyRSTBackendResponse) Reset() {
+	*x = VerifyRSTBackendResponse{}
+	mi := &file_beeremote_proto_msgTypes[29]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *VerifyRSTBackendResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*VerifyRSTBackendResponse) ProtoMessage() {}
+
+func (x *VerifyRSTBackendResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_beeremote_proto_msgTypes[29]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *VerifyRSTBackendResponse) GetHosts() []*VerifyRSTBackendResponse_HostResult {
+	if x != nil {
+		return x.Hosts
+	}
+	return nil
+}
+
+func (x *VerifyRSTBackendResponse) SetHosts(v []*VerifyRSTBackendResponse_HostResult) {
+	x.Hosts = v
+}
+
+type VerifyRSTBackendResponse_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	// One result for BeeRemote, then one for each worker node.
+	Hosts []*VerifyRSTBackendResponse_HostResult
+}
+
+func (b0 VerifyRSTBackendResponse_builder) Build() *VerifyRSTBackendResponse {
+	m0 := &VerifyRSTBackendResponse{}
+	b, x := &b0, m0
+	_, _ = b, x
+	x.Hosts = b.Hosts
+	return m0
+}
+
+// BucketChanges is a change to the settings of a bucket in a remote store. A field left at its zero
+// value changes nothing. Each request that carries it says which fields it accepts.
+type BucketChanges struct {
+	state protoimpl.MessageState `protogen:"hybrid.v1"`
+	// ENABLED or SUSPENDED changes the bucket's versioning. UNKNOWN leaves it. UNVERSIONED is
+	// refused, because a store cannot turn versioning off once it was enabled.
+	Versioning BucketChanges_Versioning `protobuf:"varint,1,opt,name=versioning,proto3,enum=beeremote.BucketChanges_Versioning" json:"versioning,omitempty"`
+	// Tags to add, or to change the value of.
+	SetTags map[string]string `protobuf:"bytes,2,rep,name=set_tags,json=setTags,proto3" json:"set_tags,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
+	// Keys of the tags to remove. A key that is not set is ignored.
+	RemoveTags []string `protobuf:"bytes,3,rep,name=remove_tags,json=removeTags,proto3" json:"remove_tags,omitempty"`
+	// Remove every tag before set_tags is applied.
+	ClearTags     bool `protobuf:"varint,4,opt,name=clear_tags,json=clearTags,proto3" json:"clear_tags,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *BucketChanges) Reset() {
+	*x = BucketChanges{}
+	mi := &file_beeremote_proto_msgTypes[30]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *BucketChanges) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*BucketChanges) ProtoMessage() {}
+
+func (x *BucketChanges) ProtoReflect() protoreflect.Message {
+	mi := &file_beeremote_proto_msgTypes[30]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *BucketChanges) GetVersioning() BucketChanges_Versioning {
+	if x != nil {
+		return x.Versioning
+	}
+	return BucketChanges_UNKNOWN
+}
+
+func (x *BucketChanges) GetSetTags() map[string]string {
+	if x != nil {
+		return x.SetTags
+	}
+	return nil
+}
+
+func (x *BucketChanges) GetRemoveTags() []string {
+	if x != nil {
+		return x.RemoveTags
+	}
+	return nil
+}
+
+func (x *BucketChanges) GetClearTags() bool {
+	if x != nil {
+		return x.ClearTags
+	}
+	return false
+}
+
+func (x *BucketChanges) SetVersioning(v BucketChanges_Versioning) {
+	x.Versioning = v
+}
+
+func (x *BucketChanges) SetSetTags(v map[string]string) {
+	x.SetTags = v
+}
+
+func (x *BucketChanges) SetRemoveTags(v []string) {
+	x.RemoveTags = v
+}
+
+func (x *BucketChanges) SetClearTags(v bool) {
+	x.ClearTags = v
+}
+
+type BucketChanges_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	// ENABLED or SUSPENDED changes the bucket's versioning. UNKNOWN leaves it. UNVERSIONED is
+	// refused, because a store cannot turn versioning off once it was enabled.
+	Versioning BucketChanges_Versioning
+	// Tags to add, or to change the value of.
+	SetTags map[string]string
+	// Keys of the tags to remove. A key that is not set is ignored.
+	RemoveTags []string
+	// Remove every tag before set_tags is applied.
+	ClearTags bool
+}
+
+func (b0 BucketChanges_builder) Build() *BucketChanges {
+	m0 := &BucketChanges{}
+	b, x := &b0, m0
+	_, _ = b, x
+	x.Versioning = b.Versioning
+	x.SetTags = b.SetTags
+	x.RemoveTags = b.RemoveTags
+	x.ClearTags = b.ClearTags
+	return m0
+}
+
+// BucketResult reports what a request did with the bucket of a remote storage target.
+type BucketResult struct {
+	state protoimpl.MessageState `protogen:"hybrid.v1"`
+	// The bucket's real name in the remote store.
+	Name          string              `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
+	Action        BucketResult_Action `protobuf:"varint,2,opt,name=action,proto3,enum=beeremote.BucketResult_Action" json:"action,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *BucketResult) Reset() {
+	*x = BucketResult{}
+	mi := &file_beeremote_proto_msgTypes[31]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *BucketResult) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*BucketResult) ProtoMessage() {}
+
+func (x *BucketResult) ProtoReflect() protoreflect.Message {
+	mi := &file_beeremote_proto_msgTypes[31]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *BucketResult) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *BucketResult) GetAction() BucketResult_Action {
+	if x != nil {
+		return x.Action
+	}
+	return BucketResult_NONE
+}
+
+func (x *BucketResult) SetName(v string) {
+	x.Name = v
+}
+
+func (x *BucketResult) SetAction(v BucketResult_Action) {
+	x.Action = v
+}
+
+type BucketResult_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	// The bucket's real name in the remote store.
+	Name   string
+	Action BucketResult_Action
+}
+
+func (b0 BucketResult_builder) Build() *BucketResult {
+	m0 := &BucketResult{}
+	b, x := &b0, m0
+	_, _ = b, x
+	x.Name = b.Name
+	x.Action = b.Action
+	return m0
+}
+
+type AdoptRSTBucketsRequest struct {
+	state protoimpl.MessageState `protogen:"hybrid.v1"`
+	// Required: The configuration every new target starts from. It must name a backend whose type
+	// can manage buckets. It must not set an ID, a name or a bucket, because each new target gets
+	// its own: the next free ID, the name "rst-<id>-<ULID>", and one bucket. Every other value it
+	// sets, such as policies, applies to every new target.
+	Template *flex.RemoteStorageTarget `protobuf:"bytes,1,opt,name=template,proto3" json:"template,omitempty"`
+	// Only report which buckets would be adopted and which are skipped. Nothing is
+	// stored.
+	DryRun        bool `protobuf:"varint,2,opt,name=dry_run,json=dryRun,proto3" json:"dry_run,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AdoptRSTBucketsRequest) Reset() {
+	*x = AdoptRSTBucketsRequest{}
+	mi := &file_beeremote_proto_msgTypes[32]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AdoptRSTBucketsRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AdoptRSTBucketsRequest) ProtoMessage() {}
+
+func (x *AdoptRSTBucketsRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_beeremote_proto_msgTypes[32]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *AdoptRSTBucketsRequest) GetTemplate() *flex.RemoteStorageTarget {
+	if x != nil {
+		return x.Template
+	}
+	return nil
+}
+
+func (x *AdoptRSTBucketsRequest) GetDryRun() bool {
+	if x != nil {
+		return x.DryRun
+	}
+	return false
+}
+
+func (x *AdoptRSTBucketsRequest) SetTemplate(v *flex.RemoteStorageTarget) {
+	x.Template = v
+}
+
+func (x *AdoptRSTBucketsRequest) SetDryRun(v bool) {
+	x.DryRun = v
+}
+
+func (x *AdoptRSTBucketsRequest) HasTemplate() bool {
+	if x == nil {
+		return false
+	}
+	return x.Template != nil
+}
+
+func (x *AdoptRSTBucketsRequest) ClearTemplate() {
+	x.Template = nil
+}
+
+type AdoptRSTBucketsRequest_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	// Required: The configuration every new target starts from. It must name a backend whose type
+	// can manage buckets. It must not set an ID, a name or a bucket, because each new target gets
+	// its own: the next free ID, the name "rst-<id>-<ULID>", and one bucket. Every other value it
+	// sets, such as policies, applies to every new target.
+	Template *flex.RemoteStorageTarget
+	// Only report which buckets would be adopted and which are skipped. Nothing is
+	// stored.
+	DryRun bool
+}
+
+func (b0 AdoptRSTBucketsRequest_builder) Build() *AdoptRSTBucketsRequest {
+	m0 := &AdoptRSTBucketsRequest{}
+	b, x := &b0, m0
+	_, _ = b, x
+	x.Template = b.Template
+	x.DryRun = b.DryRun
+	return m0
+}
+
+type AdoptRSTBucketsResponse struct {
+	state protoimpl.MessageState `protogen:"hybrid.v1"`
+	// One entry per adopted bucket, sorted by bucket name. Each has the ID and name the target got,
+	// or would get in a dry run.
+	Adopted []*AdoptRSTBucketsResponse_Adopted `protobuf:"bytes,1,rep,name=adopted,proto3" json:"adopted,omitempty"`
+	// The buckets that were not adopted, because a target already uses them. Sorted by bucket name.
+	Skipped []*AdoptRSTBucketsResponse_Skipped `protobuf:"bytes,2,rep,name=skipped,proto3" json:"skipped,omitempty"`
+	// Not set for a dry run.
+	Apply         *ApplyResult `protobuf:"bytes,3,opt,name=apply,proto3" json:"apply,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AdoptRSTBucketsResponse) Reset() {
+	*x = AdoptRSTBucketsResponse{}
+	mi := &file_beeremote_proto_msgTypes[33]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AdoptRSTBucketsResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AdoptRSTBucketsResponse) ProtoMessage() {}
+
+func (x *AdoptRSTBucketsResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_beeremote_proto_msgTypes[33]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *AdoptRSTBucketsResponse) GetAdopted() []*AdoptRSTBucketsResponse_Adopted {
+	if x != nil {
+		return x.Adopted
+	}
+	return nil
+}
+
+func (x *AdoptRSTBucketsResponse) GetSkipped() []*AdoptRSTBucketsResponse_Skipped {
+	if x != nil {
+		return x.Skipped
+	}
+	return nil
+}
+
+func (x *AdoptRSTBucketsResponse) GetApply() *ApplyResult {
+	if x != nil {
+		return x.Apply
+	}
+	return nil
+}
+
+func (x *AdoptRSTBucketsResponse) SetAdopted(v []*AdoptRSTBucketsResponse_Adopted) {
+	x.Adopted = v
+}
+
+func (x *AdoptRSTBucketsResponse) SetSkipped(v []*AdoptRSTBucketsResponse_Skipped) {
+	x.Skipped = v
+}
+
+func (x *AdoptRSTBucketsResponse) SetApply(v *ApplyResult) {
+	x.Apply = v
+}
+
+func (x *AdoptRSTBucketsResponse) HasApply() bool {
+	if x == nil {
+		return false
+	}
+	return x.Apply != nil
+}
+
+func (x *AdoptRSTBucketsResponse) ClearApply() {
+	x.Apply = nil
+}
+
+type AdoptRSTBucketsResponse_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	// One entry per adopted bucket, sorted by bucket name. Each has the ID and name the target got,
+	// or would get in a dry run.
+	Adopted []*AdoptRSTBucketsResponse_Adopted
+	// The buckets that were not adopted, because a target already uses them. Sorted by bucket name.
+	Skipped []*AdoptRSTBucketsResponse_Skipped
+	// Not set for a dry run.
+	Apply *ApplyResult
+}
+
+func (b0 AdoptRSTBucketsResponse_builder) Build() *AdoptRSTBucketsResponse {
+	m0 := &AdoptRSTBucketsResponse{}
+	b, x := &b0, m0
+	_, _ = b, x
+	x.Adopted = b.Adopted
+	x.Skipped = b.Skipped
+	x.Apply = b.Apply
+	return m0
+}
+
+// ApplyResult reports how a change to the remote storage targets reached the worker nodes.
+type ApplyResult struct {
+	state         protoimpl.MessageState    `protogen:"hybrid.v1"`
+	Nodes         []*ApplyResult_NodeResult `protobuf:"bytes,1,rep,name=nodes,proto3" json:"nodes,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ApplyResult) Reset() {
+	*x = ApplyResult{}
+	mi := &file_beeremote_proto_msgTypes[34]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ApplyResult) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ApplyResult) ProtoMessage() {}
+
+func (x *ApplyResult) ProtoReflect() protoreflect.Message {
+	mi := &file_beeremote_proto_msgTypes[34]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *ApplyResult) GetNodes() []*ApplyResult_NodeResult {
+	if x != nil {
+		return x.Nodes
+	}
+	return nil
+}
+
+func (x *ApplyResult) SetNodes(v []*ApplyResult_NodeResult) {
+	x.Nodes = v
+}
+
+type ApplyResult_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	Nodes []*ApplyResult_NodeResult
+}
+
+func (b0 ApplyResult_builder) Build() *ApplyResult {
+	m0 := &ApplyResult{}
+	b, x := &b0, m0
+	_, _ = b, x
+	x.Nodes = b.Nodes
 	return m0
 }
 
@@ -2404,7 +4837,7 @@ type GetStubContentsRequest struct {
 
 func (x *GetStubContentsRequest) Reset() {
 	*x = GetStubContentsRequest{}
-	mi := &file_beeremote_proto_msgTypes[15]
+	mi := &file_beeremote_proto_msgTypes[35]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2416,7 +4849,7 @@ func (x *GetStubContentsRequest) String() string {
 func (*GetStubContentsRequest) ProtoMessage() {}
 
 func (x *GetStubContentsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_beeremote_proto_msgTypes[15]
+	mi := &file_beeremote_proto_msgTypes[35]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2462,7 +4895,7 @@ type GetStubContentsResponse struct {
 
 func (x *GetStubContentsResponse) Reset() {
 	*x = GetStubContentsResponse{}
-	mi := &file_beeremote_proto_msgTypes[16]
+	mi := &file_beeremote_proto_msgTypes[36]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2474,7 +4907,7 @@ func (x *GetStubContentsResponse) String() string {
 func (*GetStubContentsResponse) ProtoMessage() {}
 
 func (x *GetStubContentsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_beeremote_proto_msgTypes[16]
+	mi := &file_beeremote_proto_msgTypes[36]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2555,7 +4988,7 @@ type JobRequest_GenerationStatus struct {
 
 func (x *JobRequest_GenerationStatus) Reset() {
 	*x = JobRequest_GenerationStatus{}
-	mi := &file_beeremote_proto_msgTypes[17]
+	mi := &file_beeremote_proto_msgTypes[37]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2567,7 +5000,7 @@ func (x *JobRequest_GenerationStatus) String() string {
 func (*JobRequest_GenerationStatus) ProtoMessage() {}
 
 func (x *JobRequest_GenerationStatus) ProtoReflect() protoreflect.Message {
-	mi := &file_beeremote_proto_msgTypes[17]
+	mi := &file_beeremote_proto_msgTypes[37]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2638,7 +5071,7 @@ type Job_Status struct {
 
 func (x *Job_Status) Reset() {
 	*x = Job_Status{}
-	mi := &file_beeremote_proto_msgTypes[18]
+	mi := &file_beeremote_proto_msgTypes[38]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2650,7 +5083,7 @@ func (x *Job_Status) String() string {
 func (*Job_Status) ProtoMessage() {}
 
 func (x *Job_Status) ProtoReflect() protoreflect.Message {
-	mi := &file_beeremote_proto_msgTypes[18]
+	mi := &file_beeremote_proto_msgTypes[38]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2745,7 +5178,7 @@ type JobResult_WorkResult struct {
 
 func (x *JobResult_WorkResult) Reset() {
 	*x = JobResult_WorkResult{}
-	mi := &file_beeremote_proto_msgTypes[19]
+	mi := &file_beeremote_proto_msgTypes[39]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2757,7 +5190,7 @@ func (x *JobResult_WorkResult) String() string {
 func (*JobResult_WorkResult) ProtoMessage() {}
 
 func (x *JobResult_WorkResult) ProtoReflect() protoreflect.Message {
-	mi := &file_beeremote_proto_msgTypes[19]
+	mi := &file_beeremote_proto_msgTypes[39]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2840,7 +5273,7 @@ type GetJobsRequest_QueryIdAndPath struct {
 
 func (x *GetJobsRequest_QueryIdAndPath) Reset() {
 	*x = GetJobsRequest_QueryIdAndPath{}
-	mi := &file_beeremote_proto_msgTypes[21]
+	mi := &file_beeremote_proto_msgTypes[41]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2852,7 +5285,7 @@ func (x *GetJobsRequest_QueryIdAndPath) String() string {
 func (*GetJobsRequest_QueryIdAndPath) ProtoMessage() {}
 
 func (x *GetJobsRequest_QueryIdAndPath) ProtoReflect() protoreflect.Message {
-	mi := &file_beeremote_proto_msgTypes[21]
+	mi := &file_beeremote_proto_msgTypes[41]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2898,6 +5331,372 @@ func (b0 GetJobsRequest_QueryIdAndPath_builder) Build() *GetJobsRequest_QueryIdA
 	_, _ = b, x
 	x.JobId = b.JobId
 	x.Path = b.Path
+	return m0
+}
+
+type VerifyRSTBackendResponse_HostResult struct {
+	state protoimpl.MessageState `protogen:"hybrid.v1"`
+	// "remote" for BeeRemote, or the ID of a worker node.
+	Host    string                           `protobuf:"bytes,1,opt,name=host,proto3" json:"host,omitempty"`
+	Outcome VerifyRSTBackendResponse_Outcome `protobuf:"varint,2,opt,name=outcome,proto3,enum=beeremote.VerifyRSTBackendResponse_Outcome" json:"outcome,omitempty"`
+	// Why the check failed, or a note about a check that passed.
+	Message       string `protobuf:"bytes,3,opt,name=message,proto3" json:"message,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *VerifyRSTBackendResponse_HostResult) Reset() {
+	*x = VerifyRSTBackendResponse_HostResult{}
+	mi := &file_beeremote_proto_msgTypes[42]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *VerifyRSTBackendResponse_HostResult) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*VerifyRSTBackendResponse_HostResult) ProtoMessage() {}
+
+func (x *VerifyRSTBackendResponse_HostResult) ProtoReflect() protoreflect.Message {
+	mi := &file_beeremote_proto_msgTypes[42]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *VerifyRSTBackendResponse_HostResult) GetHost() string {
+	if x != nil {
+		return x.Host
+	}
+	return ""
+}
+
+func (x *VerifyRSTBackendResponse_HostResult) GetOutcome() VerifyRSTBackendResponse_Outcome {
+	if x != nil {
+		return x.Outcome
+	}
+	return VerifyRSTBackendResponse_UNSPECIFIED
+}
+
+func (x *VerifyRSTBackendResponse_HostResult) GetMessage() string {
+	if x != nil {
+		return x.Message
+	}
+	return ""
+}
+
+func (x *VerifyRSTBackendResponse_HostResult) SetHost(v string) {
+	x.Host = v
+}
+
+func (x *VerifyRSTBackendResponse_HostResult) SetOutcome(v VerifyRSTBackendResponse_Outcome) {
+	x.Outcome = v
+}
+
+func (x *VerifyRSTBackendResponse_HostResult) SetMessage(v string) {
+	x.Message = v
+}
+
+type VerifyRSTBackendResponse_HostResult_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	// "remote" for BeeRemote, or the ID of a worker node.
+	Host    string
+	Outcome VerifyRSTBackendResponse_Outcome
+	// Why the check failed, or a note about a check that passed.
+	Message string
+}
+
+func (b0 VerifyRSTBackendResponse_HostResult_builder) Build() *VerifyRSTBackendResponse_HostResult {
+	m0 := &VerifyRSTBackendResponse_HostResult{}
+	b, x := &b0, m0
+	_, _ = b, x
+	x.Host = b.Host
+	x.Outcome = b.Outcome
+	x.Message = b.Message
+	return m0
+}
+
+type AdoptRSTBucketsResponse_Adopted struct {
+	state protoimpl.MessageState `protogen:"hybrid.v1"`
+	// The new target as stored, with only the values it sets itself.
+	Rst *flex.RemoteStorageTarget `protobuf:"bytes,1,opt,name=rst,proto3" json:"rst,omitempty"`
+	// The new target with the values it inherits from its backend filled in.
+	Effective     *flex.RemoteStorageTarget `protobuf:"bytes,2,opt,name=effective,proto3" json:"effective,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AdoptRSTBucketsResponse_Adopted) Reset() {
+	*x = AdoptRSTBucketsResponse_Adopted{}
+	mi := &file_beeremote_proto_msgTypes[44]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AdoptRSTBucketsResponse_Adopted) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AdoptRSTBucketsResponse_Adopted) ProtoMessage() {}
+
+func (x *AdoptRSTBucketsResponse_Adopted) ProtoReflect() protoreflect.Message {
+	mi := &file_beeremote_proto_msgTypes[44]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *AdoptRSTBucketsResponse_Adopted) GetRst() *flex.RemoteStorageTarget {
+	if x != nil {
+		return x.Rst
+	}
+	return nil
+}
+
+func (x *AdoptRSTBucketsResponse_Adopted) GetEffective() *flex.RemoteStorageTarget {
+	if x != nil {
+		return x.Effective
+	}
+	return nil
+}
+
+func (x *AdoptRSTBucketsResponse_Adopted) SetRst(v *flex.RemoteStorageTarget) {
+	x.Rst = v
+}
+
+func (x *AdoptRSTBucketsResponse_Adopted) SetEffective(v *flex.RemoteStorageTarget) {
+	x.Effective = v
+}
+
+func (x *AdoptRSTBucketsResponse_Adopted) HasRst() bool {
+	if x == nil {
+		return false
+	}
+	return x.Rst != nil
+}
+
+func (x *AdoptRSTBucketsResponse_Adopted) HasEffective() bool {
+	if x == nil {
+		return false
+	}
+	return x.Effective != nil
+}
+
+func (x *AdoptRSTBucketsResponse_Adopted) ClearRst() {
+	x.Rst = nil
+}
+
+func (x *AdoptRSTBucketsResponse_Adopted) ClearEffective() {
+	x.Effective = nil
+}
+
+type AdoptRSTBucketsResponse_Adopted_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	// The new target as stored, with only the values it sets itself.
+	Rst *flex.RemoteStorageTarget
+	// The new target with the values it inherits from its backend filled in.
+	Effective *flex.RemoteStorageTarget
+}
+
+func (b0 AdoptRSTBucketsResponse_Adopted_builder) Build() *AdoptRSTBucketsResponse_Adopted {
+	m0 := &AdoptRSTBucketsResponse_Adopted{}
+	b, x := &b0, m0
+	_, _ = b, x
+	x.Rst = b.Rst
+	x.Effective = b.Effective
+	return m0
+}
+
+type AdoptRSTBucketsResponse_Skipped struct {
+	state protoimpl.MessageState `protogen:"hybrid.v1"`
+	// The bucket's real name in the remote store.
+	Bucket string `protobuf:"bytes,1,opt,name=bucket,proto3" json:"bucket,omitempty"`
+	// The live targets whose effective configuration uses the bucket.
+	LiveTargets []uint32 `protobuf:"varint,2,rep,packed,name=live_targets,json=liveTargets,proto3" json:"live_targets,omitempty"`
+	// The deleted targets that used the bucket. Their stubs may still name it. To bring one
+	// back, create a target with its ID, force and adopt.
+	DeletedTargets []uint32 `protobuf:"varint,3,rep,packed,name=deleted_targets,json=deletedTargets,proto3" json:"deleted_targets,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *AdoptRSTBucketsResponse_Skipped) Reset() {
+	*x = AdoptRSTBucketsResponse_Skipped{}
+	mi := &file_beeremote_proto_msgTypes[45]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AdoptRSTBucketsResponse_Skipped) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AdoptRSTBucketsResponse_Skipped) ProtoMessage() {}
+
+func (x *AdoptRSTBucketsResponse_Skipped) ProtoReflect() protoreflect.Message {
+	mi := &file_beeremote_proto_msgTypes[45]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *AdoptRSTBucketsResponse_Skipped) GetBucket() string {
+	if x != nil {
+		return x.Bucket
+	}
+	return ""
+}
+
+func (x *AdoptRSTBucketsResponse_Skipped) GetLiveTargets() []uint32 {
+	if x != nil {
+		return x.LiveTargets
+	}
+	return nil
+}
+
+func (x *AdoptRSTBucketsResponse_Skipped) GetDeletedTargets() []uint32 {
+	if x != nil {
+		return x.DeletedTargets
+	}
+	return nil
+}
+
+func (x *AdoptRSTBucketsResponse_Skipped) SetBucket(v string) {
+	x.Bucket = v
+}
+
+func (x *AdoptRSTBucketsResponse_Skipped) SetLiveTargets(v []uint32) {
+	x.LiveTargets = v
+}
+
+func (x *AdoptRSTBucketsResponse_Skipped) SetDeletedTargets(v []uint32) {
+	x.DeletedTargets = v
+}
+
+type AdoptRSTBucketsResponse_Skipped_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	// The bucket's real name in the remote store.
+	Bucket string
+	// The live targets whose effective configuration uses the bucket.
+	LiveTargets []uint32
+	// The deleted targets that used the bucket. Their stubs may still name it. To bring one
+	// back, create a target with its ID, force and adopt.
+	DeletedTargets []uint32
+}
+
+func (b0 AdoptRSTBucketsResponse_Skipped_builder) Build() *AdoptRSTBucketsResponse_Skipped {
+	m0 := &AdoptRSTBucketsResponse_Skipped{}
+	b, x := &b0, m0
+	_, _ = b, x
+	x.Bucket = b.Bucket
+	x.LiveTargets = b.LiveTargets
+	x.DeletedTargets = b.DeletedTargets
+	return m0
+}
+
+type ApplyResult_NodeResult struct {
+	state   protoimpl.MessageState `protogen:"hybrid.v1"`
+	NodeId  string                 `protobuf:"bytes,1,opt,name=node_id,json=nodeId,proto3" json:"node_id,omitempty"`
+	Outcome ApplyResult_Outcome    `protobuf:"varint,2,opt,name=outcome,proto3,enum=beeremote.ApplyResult_Outcome" json:"outcome,omitempty"`
+	// Why the node rejected the change, or any other detail about the outcome.
+	Message       string `protobuf:"bytes,3,opt,name=message,proto3" json:"message,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ApplyResult_NodeResult) Reset() {
+	*x = ApplyResult_NodeResult{}
+	mi := &file_beeremote_proto_msgTypes[46]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ApplyResult_NodeResult) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ApplyResult_NodeResult) ProtoMessage() {}
+
+func (x *ApplyResult_NodeResult) ProtoReflect() protoreflect.Message {
+	mi := &file_beeremote_proto_msgTypes[46]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *ApplyResult_NodeResult) GetNodeId() string {
+	if x != nil {
+		return x.NodeId
+	}
+	return ""
+}
+
+func (x *ApplyResult_NodeResult) GetOutcome() ApplyResult_Outcome {
+	if x != nil {
+		return x.Outcome
+	}
+	return ApplyResult_UNSPECIFIED
+}
+
+func (x *ApplyResult_NodeResult) GetMessage() string {
+	if x != nil {
+		return x.Message
+	}
+	return ""
+}
+
+func (x *ApplyResult_NodeResult) SetNodeId(v string) {
+	x.NodeId = v
+}
+
+func (x *ApplyResult_NodeResult) SetOutcome(v ApplyResult_Outcome) {
+	x.Outcome = v
+}
+
+func (x *ApplyResult_NodeResult) SetMessage(v string) {
+	x.Message = v
+}
+
+type ApplyResult_NodeResult_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	NodeId  string
+	Outcome ApplyResult_Outcome
+	// Why the node rejected the change, or any other detail about the outcome.
+	Message string
+}
+
+func (b0 ApplyResult_NodeResult_builder) Build() *ApplyResult_NodeResult {
+	m0 := &ApplyResult_NodeResult{}
+	b, x := &b0, m0
+	_, _ = b, x
+	x.NodeId = b.NodeId
+	x.Outcome = b.Outcome
+	x.Message = b.Message
 	return m0
 }
 
@@ -3083,7 +5882,7 @@ var file_beeremote_proto_rawDesc = []byte{
 	0x65, 0x5f, 0x72, 0x65, 0x73, 0x75, 0x6c, 0x74, 0x18, 0x02, 0x20, 0x01, 0x28, 0x0b, 0x32, 0x1d,
 	0x2e, 0x62, 0x65, 0x65, 0x72, 0x65, 0x6d, 0x6f, 0x74, 0x65, 0x2e, 0x55, 0x70, 0x64, 0x61, 0x74,
 	0x65, 0x4a, 0x6f, 0x62, 0x73, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x52, 0x0c, 0x75,
-	0x70, 0x64, 0x61, 0x74, 0x65, 0x52, 0x65, 0x73, 0x75, 0x6c, 0x74, 0x22, 0x88, 0x03, 0x0a, 0x11,
+	0x70, 0x64, 0x61, 0x74, 0x65, 0x52, 0x65, 0x73, 0x75, 0x6c, 0x74, 0x22, 0xb0, 0x03, 0x0a, 0x11,
 	0x55, 0x70, 0x64, 0x61, 0x74, 0x65, 0x4a, 0x6f, 0x62, 0x73, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73,
 	0x74, 0x12, 0x12, 0x0a, 0x04, 0x70, 0x61, 0x74, 0x68, 0x18, 0x01, 0x20, 0x01, 0x28, 0x09, 0x52,
 	0x04, 0x70, 0x61, 0x74, 0x68, 0x12, 0x1a, 0x0a, 0x06, 0x6a, 0x6f, 0x62, 0x5f, 0x69, 0x64, 0x18,
@@ -3100,213 +5899,586 @@ var file_beeremote_proto_rawDesc = []byte{
 	0x61, 0x74, 0x65, 0x52, 0x08, 0x6e, 0x65, 0x77, 0x53, 0x74, 0x61, 0x74, 0x65, 0x12, 0x21, 0x0a,
 	0x0c, 0x66, 0x6f, 0x72, 0x63, 0x65, 0x5f, 0x75, 0x70, 0x64, 0x61, 0x74, 0x65, 0x18, 0x04, 0x20,
 	0x01, 0x28, 0x08, 0x52, 0x0b, 0x66, 0x6f, 0x72, 0x63, 0x65, 0x55, 0x70, 0x64, 0x61, 0x74, 0x65,
-	0x1a, 0x40, 0x0a, 0x12, 0x52, 0x65, 0x6d, 0x6f, 0x74, 0x65, 0x54, 0x61, 0x72, 0x67, 0x65, 0x74,
+	0x12, 0x1b, 0x0a, 0x06, 0x72, 0x65, 0x61, 0x73, 0x6f, 0x6e, 0x18, 0x05, 0x20, 0x01, 0x28, 0x09,
+	0x48, 0x01, 0x52, 0x06, 0x72, 0x65, 0x61, 0x73, 0x6f, 0x6e, 0x88, 0x01, 0x01, 0x1a, 0x40, 0x0a,
+	0x12, 0x52, 0x65, 0x6d, 0x6f, 0x74, 0x65, 0x54, 0x61, 0x72, 0x67, 0x65, 0x74, 0x73, 0x45, 0x6e,
+	0x74, 0x72, 0x79, 0x12, 0x10, 0x0a, 0x03, 0x6b, 0x65, 0x79, 0x18, 0x01, 0x20, 0x01, 0x28, 0x0d,
+	0x52, 0x03, 0x6b, 0x65, 0x79, 0x12, 0x14, 0x0a, 0x05, 0x76, 0x61, 0x6c, 0x75, 0x65, 0x18, 0x02,
+	0x20, 0x01, 0x28, 0x08, 0x52, 0x05, 0x76, 0x61, 0x6c, 0x75, 0x65, 0x3a, 0x02, 0x38, 0x01, 0x22,
+	0x37, 0x0a, 0x08, 0x4e, 0x65, 0x77, 0x53, 0x74, 0x61, 0x74, 0x65, 0x12, 0x0f, 0x0a, 0x0b, 0x55,
+	0x4e, 0x53, 0x50, 0x45, 0x43, 0x49, 0x46, 0x49, 0x45, 0x44, 0x10, 0x00, 0x12, 0x0d, 0x0a, 0x09,
+	0x43, 0x41, 0x4e, 0x43, 0x45, 0x4c, 0x4c, 0x45, 0x44, 0x10, 0x01, 0x12, 0x0b, 0x0a, 0x07, 0x44,
+	0x45, 0x4c, 0x45, 0x54, 0x45, 0x44, 0x10, 0x02, 0x42, 0x09, 0x0a, 0x07, 0x5f, 0x6a, 0x6f, 0x62,
+	0x5f, 0x69, 0x64, 0x42, 0x09, 0x0a, 0x07, 0x5f, 0x72, 0x65, 0x61, 0x73, 0x6f, 0x6e, 0x22, 0x6e,
+	0x0a, 0x12, 0x55, 0x70, 0x64, 0x61, 0x74, 0x65, 0x4a, 0x6f, 0x62, 0x73, 0x52, 0x65, 0x73, 0x70,
+	0x6f, 0x6e, 0x73, 0x65, 0x12, 0x0e, 0x0a, 0x02, 0x6f, 0x6b, 0x18, 0x01, 0x20, 0x01, 0x28, 0x08,
+	0x52, 0x02, 0x6f, 0x6b, 0x12, 0x18, 0x0a, 0x07, 0x6d, 0x65, 0x73, 0x73, 0x61, 0x67, 0x65, 0x18,
+	0x02, 0x20, 0x01, 0x28, 0x09, 0x52, 0x07, 0x6d, 0x65, 0x73, 0x73, 0x61, 0x67, 0x65, 0x12, 0x2e,
+	0x0a, 0x07, 0x72, 0x65, 0x73, 0x75, 0x6c, 0x74, 0x73, 0x18, 0x03, 0x20, 0x03, 0x28, 0x0b, 0x32,
+	0x14, 0x2e, 0x62, 0x65, 0x65, 0x72, 0x65, 0x6d, 0x6f, 0x74, 0x65, 0x2e, 0x4a, 0x6f, 0x62, 0x52,
+	0x65, 0x73, 0x75, 0x6c, 0x74, 0x52, 0x07, 0x72, 0x65, 0x73, 0x75, 0x6c, 0x74, 0x73, 0x22, 0x92,
+	0x03, 0x0a, 0x0e, 0x47, 0x65, 0x74, 0x4a, 0x6f, 0x62, 0x73, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73,
+	0x74, 0x12, 0x56, 0x0a, 0x12, 0x62, 0x79, 0x5f, 0x6a, 0x6f, 0x62, 0x5f, 0x69, 0x64, 0x5f, 0x61,
+	0x6e, 0x64, 0x5f, 0x70, 0x61, 0x74, 0x68, 0x18, 0x01, 0x20, 0x01, 0x28, 0x0b, 0x32, 0x28, 0x2e,
+	0x62, 0x65, 0x65, 0x72, 0x65, 0x6d, 0x6f, 0x74, 0x65, 0x2e, 0x47, 0x65, 0x74, 0x4a, 0x6f, 0x62,
+	0x73, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x2e, 0x51, 0x75, 0x65, 0x72, 0x79, 0x49, 0x64,
+	0x41, 0x6e, 0x64, 0x50, 0x61, 0x74, 0x68, 0x48, 0x00, 0x52, 0x0e, 0x62, 0x79, 0x4a, 0x6f, 0x62,
+	0x49, 0x64, 0x41, 0x6e, 0x64, 0x50, 0x61, 0x74, 0x68, 0x12, 0x24, 0x0a, 0x0d, 0x62, 0x79, 0x5f,
+	0x65, 0x78, 0x61, 0x63, 0x74, 0x5f, 0x70, 0x61, 0x74, 0x68, 0x18, 0x02, 0x20, 0x01, 0x28, 0x09,
+	0x48, 0x00, 0x52, 0x0b, 0x62, 0x79, 0x45, 0x78, 0x61, 0x63, 0x74, 0x50, 0x61, 0x74, 0x68, 0x12,
+	0x26, 0x0a, 0x0e, 0x62, 0x79, 0x5f, 0x70, 0x61, 0x74, 0x68, 0x5f, 0x70, 0x72, 0x65, 0x66, 0x69,
+	0x78, 0x18, 0x03, 0x20, 0x01, 0x28, 0x09, 0x48, 0x00, 0x52, 0x0c, 0x62, 0x79, 0x50, 0x61, 0x74,
+	0x68, 0x50, 0x72, 0x65, 0x66, 0x69, 0x78, 0x12, 0x32, 0x0a, 0x15, 0x69, 0x6e, 0x63, 0x6c, 0x75,
+	0x64, 0x65, 0x5f, 0x77, 0x6f, 0x72, 0x6b, 0x5f, 0x72, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x73,
+	0x18, 0x04, 0x20, 0x01, 0x28, 0x08, 0x52, 0x13, 0x69, 0x6e, 0x63, 0x6c, 0x75, 0x64, 0x65, 0x57,
+	0x6f, 0x72, 0x6b, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x73, 0x12, 0x30, 0x0a, 0x14, 0x69,
+	0x6e, 0x63, 0x6c, 0x75, 0x64, 0x65, 0x5f, 0x77, 0x6f, 0x72, 0x6b, 0x5f, 0x72, 0x65, 0x73, 0x75,
+	0x6c, 0x74, 0x73, 0x18, 0x05, 0x20, 0x01, 0x28, 0x08, 0x52, 0x12, 0x69, 0x6e, 0x63, 0x6c, 0x75,
+	0x64, 0x65, 0x57, 0x6f, 0x72, 0x6b, 0x52, 0x65, 0x73, 0x75, 0x6c, 0x74, 0x73, 0x12, 0x2e, 0x0a,
+	0x13, 0x75, 0x70, 0x64, 0x61, 0x74, 0x65, 0x5f, 0x77, 0x6f, 0x72, 0x6b, 0x5f, 0x72, 0x65, 0x73,
+	0x75, 0x6c, 0x74, 0x73, 0x18, 0x06, 0x20, 0x01, 0x28, 0x08, 0x52, 0x11, 0x75, 0x70, 0x64, 0x61,
+	0x74, 0x65, 0x57, 0x6f, 0x72, 0x6b, 0x52, 0x65, 0x73, 0x75, 0x6c, 0x74, 0x73, 0x1a, 0x3b, 0x0a,
+	0x0e, 0x51, 0x75, 0x65, 0x72, 0x79, 0x49, 0x64, 0x41, 0x6e, 0x64, 0x50, 0x61, 0x74, 0x68, 0x12,
+	0x15, 0x0a, 0x06, 0x6a, 0x6f, 0x62, 0x5f, 0x69, 0x64, 0x18, 0x01, 0x20, 0x01, 0x28, 0x09, 0x52,
+	0x05, 0x6a, 0x6f, 0x62, 0x49, 0x64, 0x12, 0x12, 0x0a, 0x04, 0x70, 0x61, 0x74, 0x68, 0x18, 0x02,
+	0x20, 0x01, 0x28, 0x09, 0x52, 0x04, 0x70, 0x61, 0x74, 0x68, 0x42, 0x07, 0x0a, 0x05, 0x71, 0x75,
+	0x65, 0x72, 0x79, 0x22, 0x55, 0x0a, 0x0f, 0x47, 0x65, 0x74, 0x4a, 0x6f, 0x62, 0x73, 0x52, 0x65,
+	0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x12, 0x0a, 0x04, 0x70, 0x61, 0x74, 0x68, 0x18, 0x01,
+	0x20, 0x01, 0x28, 0x09, 0x52, 0x04, 0x70, 0x61, 0x74, 0x68, 0x12, 0x2e, 0x0a, 0x07, 0x72, 0x65,
+	0x73, 0x75, 0x6c, 0x74, 0x73, 0x18, 0x02, 0x20, 0x03, 0x28, 0x0b, 0x32, 0x14, 0x2e, 0x62, 0x65,
+	0x65, 0x72, 0x65, 0x6d, 0x6f, 0x74, 0x65, 0x2e, 0x4a, 0x6f, 0x62, 0x52, 0x65, 0x73, 0x75, 0x6c,
+	0x74, 0x52, 0x07, 0x72, 0x65, 0x73, 0x75, 0x6c, 0x74, 0x73, 0x22, 0x33, 0x0a, 0x11, 0x55, 0x70,
+	0x64, 0x61, 0x74, 0x65, 0x57, 0x6f, 0x72, 0x6b, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x12,
+	0x1e, 0x0a, 0x04, 0x77, 0x6f, 0x72, 0x6b, 0x18, 0x01, 0x20, 0x01, 0x28, 0x0b, 0x32, 0x0a, 0x2e,
+	0x66, 0x6c, 0x65, 0x78, 0x2e, 0x57, 0x6f, 0x72, 0x6b, 0x52, 0x04, 0x77, 0x6f, 0x72, 0x6b, 0x22,
+	0x14, 0x0a, 0x12, 0x55, 0x70, 0x64, 0x61, 0x74, 0x65, 0x57, 0x6f, 0x72, 0x6b, 0x52, 0x65, 0x73,
+	0x70, 0x6f, 0x6e, 0x73, 0x65, 0x22, 0x6f, 0x0a, 0x13, 0x47, 0x65, 0x74, 0x52, 0x53, 0x54, 0x43,
+	0x6f, 0x6e, 0x66, 0x69, 0x67, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x12, 0x27, 0x0a, 0x0f,
+	0x69, 0x6e, 0x63, 0x6c, 0x75, 0x64, 0x65, 0x5f, 0x64, 0x65, 0x6c, 0x65, 0x74, 0x65, 0x64, 0x18,
+	0x01, 0x20, 0x01, 0x28, 0x08, 0x52, 0x0e, 0x69, 0x6e, 0x63, 0x6c, 0x75, 0x64, 0x65, 0x44, 0x65,
+	0x6c, 0x65, 0x74, 0x65, 0x64, 0x12, 0x2f, 0x0a, 0x13, 0x69, 0x6e, 0x63, 0x6c, 0x75, 0x64, 0x65,
+	0x5f, 0x64, 0x65, 0x66, 0x69, 0x6e, 0x69, 0x74, 0x69, 0x6f, 0x6e, 0x73, 0x18, 0x02, 0x20, 0x01,
+	0x28, 0x08, 0x52, 0x12, 0x69, 0x6e, 0x63, 0x6c, 0x75, 0x64, 0x65, 0x44, 0x65, 0x66, 0x69, 0x6e,
+	0x69, 0x74, 0x69, 0x6f, 0x6e, 0x73, 0x22, 0xea, 0x01, 0x0a, 0x14, 0x47, 0x65, 0x74, 0x52, 0x53,
+	0x54, 0x43, 0x6f, 0x6e, 0x66, 0x69, 0x67, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12,
+	0x2d, 0x0a, 0x04, 0x72, 0x73, 0x74, 0x73, 0x18, 0x01, 0x20, 0x03, 0x28, 0x0b, 0x32, 0x19, 0x2e,
+	0x66, 0x6c, 0x65, 0x78, 0x2e, 0x52, 0x65, 0x6d, 0x6f, 0x74, 0x65, 0x53, 0x74, 0x6f, 0x72, 0x61,
+	0x67, 0x65, 0x54, 0x61, 0x72, 0x67, 0x65, 0x74, 0x52, 0x04, 0x72, 0x73, 0x74, 0x73, 0x12, 0x2f,
+	0x0a, 0x07, 0x64, 0x65, 0x6c, 0x65, 0x74, 0x65, 0x64, 0x18, 0x02, 0x20, 0x03, 0x28, 0x0b, 0x32,
+	0x15, 0x2e, 0x62, 0x65, 0x65, 0x72, 0x65, 0x6d, 0x6f, 0x74, 0x65, 0x2e, 0x44, 0x65, 0x6c, 0x65,
+	0x74, 0x65, 0x64, 0x52, 0x53, 0x54, 0x52, 0x07, 0x64, 0x65, 0x6c, 0x65, 0x74, 0x65, 0x64, 0x12,
+	0x35, 0x0a, 0x08, 0x62, 0x61, 0x63, 0x6b, 0x65, 0x6e, 0x64, 0x73, 0x18, 0x03, 0x20, 0x03, 0x28,
+	0x0b, 0x32, 0x19, 0x2e, 0x66, 0x6c, 0x65, 0x78, 0x2e, 0x52, 0x65, 0x6d, 0x6f, 0x74, 0x65, 0x53,
+	0x74, 0x6f, 0x72, 0x61, 0x67, 0x65, 0x54, 0x61, 0x72, 0x67, 0x65, 0x74, 0x52, 0x08, 0x62, 0x61,
+	0x63, 0x6b, 0x65, 0x6e, 0x64, 0x73, 0x12, 0x3b, 0x0a, 0x0b, 0x64, 0x65, 0x66, 0x69, 0x6e, 0x69,
+	0x74, 0x69, 0x6f, 0x6e, 0x73, 0x18, 0x04, 0x20, 0x03, 0x28, 0x0b, 0x32, 0x19, 0x2e, 0x66, 0x6c,
+	0x65, 0x78, 0x2e, 0x52, 0x65, 0x6d, 0x6f, 0x74, 0x65, 0x53, 0x74, 0x6f, 0x72, 0x61, 0x67, 0x65,
+	0x54, 0x61, 0x72, 0x67, 0x65, 0x74, 0x52, 0x0b, 0x64, 0x65, 0x66, 0x69, 0x6e, 0x69, 0x74, 0x69,
+	0x6f, 0x6e, 0x73, 0x22, 0x97, 0x01, 0x0a, 0x0a, 0x44, 0x65, 0x6c, 0x65, 0x74, 0x65, 0x64, 0x52,
+	0x53, 0x54, 0x12, 0x0e, 0x0a, 0x02, 0x69, 0x64, 0x18, 0x01, 0x20, 0x01, 0x28, 0x0d, 0x52, 0x02,
+	0x69, 0x64, 0x12, 0x12, 0x0a, 0x04, 0x6e, 0x61, 0x6d, 0x65, 0x18, 0x02, 0x20, 0x01, 0x28, 0x09,
+	0x52, 0x04, 0x6e, 0x61, 0x6d, 0x65, 0x12, 0x12, 0x0a, 0x04, 0x74, 0x79, 0x70, 0x65, 0x18, 0x03,
+	0x20, 0x01, 0x28, 0x09, 0x52, 0x04, 0x74, 0x79, 0x70, 0x65, 0x12, 0x16, 0x0a, 0x06, 0x72, 0x65,
+	0x61, 0x73, 0x6f, 0x6e, 0x18, 0x04, 0x20, 0x01, 0x28, 0x09, 0x52, 0x06, 0x72, 0x65, 0x61, 0x73,
+	0x6f, 0x6e, 0x12, 0x39, 0x0a, 0x0a, 0x64, 0x65, 0x6c, 0x65, 0x74, 0x65, 0x64, 0x5f, 0x61, 0x74,
+	0x18, 0x05, 0x20, 0x01, 0x28, 0x0b, 0x32, 0x1a, 0x2e, 0x67, 0x6f, 0x6f, 0x67, 0x6c, 0x65, 0x2e,
+	0x70, 0x72, 0x6f, 0x74, 0x6f, 0x62, 0x75, 0x66, 0x2e, 0x54, 0x69, 0x6d, 0x65, 0x73, 0x74, 0x61,
+	0x6d, 0x70, 0x52, 0x09, 0x64, 0x65, 0x6c, 0x65, 0x74, 0x65, 0x64, 0x41, 0x74, 0x22, 0xca, 0x01,
+	0x0a, 0x10, 0x43, 0x72, 0x65, 0x61, 0x74, 0x65, 0x52, 0x53, 0x54, 0x52, 0x65, 0x71, 0x75, 0x65,
+	0x73, 0x74, 0x12, 0x2b, 0x0a, 0x03, 0x72, 0x73, 0x74, 0x18, 0x01, 0x20, 0x01, 0x28, 0x0b, 0x32,
+	0x19, 0x2e, 0x66, 0x6c, 0x65, 0x78, 0x2e, 0x52, 0x65, 0x6d, 0x6f, 0x74, 0x65, 0x53, 0x74, 0x6f,
+	0x72, 0x61, 0x67, 0x65, 0x54, 0x61, 0x72, 0x67, 0x65, 0x74, 0x52, 0x03, 0x72, 0x73, 0x74, 0x12,
+	0x14, 0x0a, 0x05, 0x66, 0x6f, 0x72, 0x63, 0x65, 0x18, 0x02, 0x20, 0x01, 0x28, 0x08, 0x52, 0x05,
+	0x66, 0x6f, 0x72, 0x63, 0x65, 0x12, 0x14, 0x0a, 0x05, 0x61, 0x64, 0x6f, 0x70, 0x74, 0x18, 0x03,
+	0x20, 0x01, 0x28, 0x08, 0x52, 0x05, 0x61, 0x64, 0x6f, 0x70, 0x74, 0x12, 0x30, 0x0a, 0x06, 0x62,
+	0x75, 0x63, 0x6b, 0x65, 0x74, 0x18, 0x04, 0x20, 0x01, 0x28, 0x0b, 0x32, 0x18, 0x2e, 0x62, 0x65,
+	0x65, 0x72, 0x65, 0x6d, 0x6f, 0x74, 0x65, 0x2e, 0x42, 0x75, 0x63, 0x6b, 0x65, 0x74, 0x43, 0x68,
+	0x61, 0x6e, 0x67, 0x65, 0x73, 0x52, 0x06, 0x62, 0x75, 0x63, 0x6b, 0x65, 0x74, 0x12, 0x2b, 0x0a,
+	0x11, 0x61, 0x6c, 0x6c, 0x6f, 0x77, 0x5f, 0x75, 0x6e, 0x61, 0x76, 0x61, 0x69, 0x6c, 0x61, 0x62,
+	0x6c, 0x65, 0x18, 0x05, 0x20, 0x01, 0x28, 0x08, 0x52, 0x10, 0x61, 0x6c, 0x6c, 0x6f, 0x77, 0x55,
+	0x6e, 0x61, 0x76, 0x61, 0x69, 0x6c, 0x61, 0x62, 0x6c, 0x65, 0x22, 0xd2, 0x02, 0x0a, 0x11, 0x43,
+	0x72, 0x65, 0x61, 0x74, 0x65, 0x52, 0x53, 0x54, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65,
+	0x12, 0x2b, 0x0a, 0x03, 0x72, 0x73, 0x74, 0x18, 0x01, 0x20, 0x01, 0x28, 0x0b, 0x32, 0x19, 0x2e,
+	0x66, 0x6c, 0x65, 0x78, 0x2e, 0x52, 0x65, 0x6d, 0x6f, 0x74, 0x65, 0x53, 0x74, 0x6f, 0x72, 0x61,
+	0x67, 0x65, 0x54, 0x61, 0x72, 0x67, 0x65, 0x74, 0x52, 0x03, 0x72, 0x73, 0x74, 0x12, 0x2c, 0x0a,
+	0x05, 0x61, 0x70, 0x70, 0x6c, 0x79, 0x18, 0x02, 0x20, 0x01, 0x28, 0x0b, 0x32, 0x16, 0x2e, 0x62,
+	0x65, 0x65, 0x72, 0x65, 0x6d, 0x6f, 0x74, 0x65, 0x2e, 0x41, 0x70, 0x70, 0x6c, 0x79, 0x52, 0x65,
+	0x73, 0x75, 0x6c, 0x74, 0x52, 0x05, 0x61, 0x70, 0x70, 0x6c, 0x79, 0x12, 0x34, 0x0a, 0x16, 0x72,
+	0x65, 0x75, 0x73, 0x65, 0x64, 0x5f, 0x75, 0x6e, 0x66, 0x69, 0x6e, 0x69, 0x73, 0x68, 0x65, 0x64,
+	0x5f, 0x6a, 0x6f, 0x62, 0x73, 0x18, 0x03, 0x20, 0x01, 0x28, 0x03, 0x52, 0x14, 0x72, 0x65, 0x75,
+	0x73, 0x65, 0x64, 0x55, 0x6e, 0x66, 0x69, 0x6e, 0x69, 0x73, 0x68, 0x65, 0x64, 0x4a, 0x6f, 0x62,
+	0x73, 0x12, 0x37, 0x0a, 0x09, 0x65, 0x66, 0x66, 0x65, 0x63, 0x74, 0x69, 0x76, 0x65, 0x18, 0x04,
+	0x20, 0x01, 0x28, 0x0b, 0x32, 0x19, 0x2e, 0x66, 0x6c, 0x65, 0x78, 0x2e, 0x52, 0x65, 0x6d, 0x6f,
+	0x74, 0x65, 0x53, 0x74, 0x6f, 0x72, 0x61, 0x67, 0x65, 0x54, 0x61, 0x72, 0x67, 0x65, 0x74, 0x52,
+	0x09, 0x65, 0x66, 0x66, 0x65, 0x63, 0x74, 0x69, 0x76, 0x65, 0x12, 0x2f, 0x0a, 0x06, 0x62, 0x75,
+	0x63, 0x6b, 0x65, 0x74, 0x18, 0x05, 0x20, 0x01, 0x28, 0x0b, 0x32, 0x17, 0x2e, 0x62, 0x65, 0x65,
+	0x72, 0x65, 0x6d, 0x6f, 0x74, 0x65, 0x2e, 0x42, 0x75, 0x63, 0x6b, 0x65, 0x74, 0x52, 0x65, 0x73,
+	0x75, 0x6c, 0x74, 0x52, 0x06, 0x62, 0x75, 0x63, 0x6b, 0x65, 0x74, 0x12, 0x1f, 0x0a, 0x0b, 0x76,
+	0x65, 0x72, 0x69, 0x66, 0x79, 0x5f, 0x6e, 0x6f, 0x74, 0x65, 0x18, 0x06, 0x20, 0x01, 0x28, 0x09,
+	0x52, 0x0a, 0x76, 0x65, 0x72, 0x69, 0x66, 0x79, 0x4e, 0x6f, 0x74, 0x65, 0x12, 0x21, 0x0a, 0x0c,
+	0x76, 0x65, 0x72, 0x69, 0x66, 0x79, 0x5f, 0x65, 0x72, 0x72, 0x6f, 0x72, 0x18, 0x07, 0x20, 0x01,
+	0x28, 0x09, 0x52, 0x0b, 0x76, 0x65, 0x72, 0x69, 0x66, 0x79, 0x45, 0x72, 0x72, 0x6f, 0x72, 0x22,
+	0xb9, 0x01, 0x0a, 0x10, 0x55, 0x70, 0x64, 0x61, 0x74, 0x65, 0x52, 0x53, 0x54, 0x52, 0x65, 0x71,
+	0x75, 0x65, 0x73, 0x74, 0x12, 0x2b, 0x0a, 0x03, 0x72, 0x73, 0x74, 0x18, 0x01, 0x20, 0x01, 0x28,
+	0x0b, 0x32, 0x19, 0x2e, 0x66, 0x6c, 0x65, 0x78, 0x2e, 0x52, 0x65, 0x6d, 0x6f, 0x74, 0x65, 0x53,
+	0x74, 0x6f, 0x72, 0x61, 0x67, 0x65, 0x54, 0x61, 0x72, 0x67, 0x65, 0x74, 0x52, 0x03, 0x72, 0x73,
+	0x74, 0x12, 0x35, 0x0a, 0x08, 0x65, 0x78, 0x70, 0x65, 0x63, 0x74, 0x65, 0x64, 0x18, 0x02, 0x20,
+	0x01, 0x28, 0x0b, 0x32, 0x19, 0x2e, 0x66, 0x6c, 0x65, 0x78, 0x2e, 0x52, 0x65, 0x6d, 0x6f, 0x74,
+	0x65, 0x53, 0x74, 0x6f, 0x72, 0x61, 0x67, 0x65, 0x54, 0x61, 0x72, 0x67, 0x65, 0x74, 0x52, 0x08,
+	0x65, 0x78, 0x70, 0x65, 0x63, 0x74, 0x65, 0x64, 0x12, 0x14, 0x0a, 0x05, 0x66, 0x6f, 0x72, 0x63,
+	0x65, 0x18, 0x03, 0x20, 0x01, 0x28, 0x08, 0x52, 0x05, 0x66, 0x6f, 0x72, 0x63, 0x65, 0x12, 0x2b,
+	0x0a, 0x11, 0x61, 0x6c, 0x6c, 0x6f, 0x77, 0x5f, 0x75, 0x6e, 0x61, 0x76, 0x61, 0x69, 0x6c, 0x61,
+	0x62, 0x6c, 0x65, 0x18, 0x04, 0x20, 0x01, 0x28, 0x08, 0x52, 0x10, 0x61, 0x6c, 0x6c, 0x6f, 0x77,
+	0x55, 0x6e, 0x61, 0x76, 0x61, 0x69, 0x6c, 0x61, 0x62, 0x6c, 0x65, 0x22, 0xbe, 0x01, 0x0a, 0x11,
+	0x55, 0x70, 0x64, 0x61, 0x74, 0x65, 0x52, 0x53, 0x54, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73,
+	0x65, 0x12, 0x2c, 0x0a, 0x05, 0x61, 0x70, 0x70, 0x6c, 0x79, 0x18, 0x01, 0x20, 0x01, 0x28, 0x0b,
+	0x32, 0x16, 0x2e, 0x62, 0x65, 0x65, 0x72, 0x65, 0x6d, 0x6f, 0x74, 0x65, 0x2e, 0x41, 0x70, 0x70,
+	0x6c, 0x79, 0x52, 0x65, 0x73, 0x75, 0x6c, 0x74, 0x52, 0x05, 0x61, 0x70, 0x70, 0x6c, 0x79, 0x12,
+	0x37, 0x0a, 0x09, 0x65, 0x66, 0x66, 0x65, 0x63, 0x74, 0x69, 0x76, 0x65, 0x18, 0x02, 0x20, 0x01,
+	0x28, 0x0b, 0x32, 0x19, 0x2e, 0x66, 0x6c, 0x65, 0x78, 0x2e, 0x52, 0x65, 0x6d, 0x6f, 0x74, 0x65,
+	0x53, 0x74, 0x6f, 0x72, 0x61, 0x67, 0x65, 0x54, 0x61, 0x72, 0x67, 0x65, 0x74, 0x52, 0x09, 0x65,
+	0x66, 0x66, 0x65, 0x63, 0x74, 0x69, 0x76, 0x65, 0x12, 0x1f, 0x0a, 0x0b, 0x76, 0x65, 0x72, 0x69,
+	0x66, 0x79, 0x5f, 0x6e, 0x6f, 0x74, 0x65, 0x18, 0x03, 0x20, 0x01, 0x28, 0x09, 0x52, 0x0a, 0x76,
+	0x65, 0x72, 0x69, 0x66, 0x79, 0x4e, 0x6f, 0x74, 0x65, 0x12, 0x21, 0x0a, 0x0c, 0x76, 0x65, 0x72,
+	0x69, 0x66, 0x79, 0x5f, 0x65, 0x72, 0x72, 0x6f, 0x72, 0x18, 0x04, 0x20, 0x01, 0x28, 0x09, 0x52,
+	0x0b, 0x76, 0x65, 0x72, 0x69, 0x66, 0x79, 0x45, 0x72, 0x72, 0x6f, 0x72, 0x22, 0x63, 0x0a, 0x10,
+	0x44, 0x65, 0x6c, 0x65, 0x74, 0x65, 0x52, 0x53, 0x54, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74,
+	0x12, 0x0e, 0x0a, 0x02, 0x69, 0x64, 0x18, 0x01, 0x20, 0x01, 0x28, 0x0d, 0x52, 0x02, 0x69, 0x64,
+	0x12, 0x1b, 0x0a, 0x06, 0x72, 0x65, 0x61, 0x73, 0x6f, 0x6e, 0x18, 0x02, 0x20, 0x01, 0x28, 0x09,
+	0x48, 0x00, 0x52, 0x06, 0x72, 0x65, 0x61, 0x73, 0x6f, 0x6e, 0x88, 0x01, 0x01, 0x12, 0x17, 0x0a,
+	0x07, 0x64, 0x72, 0x79, 0x5f, 0x72, 0x75, 0x6e, 0x18, 0x03, 0x20, 0x01, 0x28, 0x08, 0x52, 0x06,
+	0x64, 0x72, 0x79, 0x52, 0x75, 0x6e, 0x42, 0x09, 0x0a, 0x07, 0x5f, 0x72, 0x65, 0x61, 0x73, 0x6f,
+	0x6e, 0x22, 0x6a, 0x0a, 0x11, 0x44, 0x65, 0x6c, 0x65, 0x74, 0x65, 0x52, 0x53, 0x54, 0x52, 0x65,
+	0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x27, 0x0a, 0x0f, 0x75, 0x6e, 0x66, 0x69, 0x6e, 0x69,
+	0x73, 0x68, 0x65, 0x64, 0x5f, 0x6a, 0x6f, 0x62, 0x73, 0x18, 0x01, 0x20, 0x01, 0x28, 0x03, 0x52,
+	0x0e, 0x75, 0x6e, 0x66, 0x69, 0x6e, 0x69, 0x73, 0x68, 0x65, 0x64, 0x4a, 0x6f, 0x62, 0x73, 0x12,
+	0x2c, 0x0a, 0x05, 0x61, 0x70, 0x70, 0x6c, 0x79, 0x18, 0x02, 0x20, 0x01, 0x28, 0x0b, 0x32, 0x16,
+	0x2e, 0x62, 0x65, 0x65, 0x72, 0x65, 0x6d, 0x6f, 0x74, 0x65, 0x2e, 0x41, 0x70, 0x70, 0x6c, 0x79,
+	0x52, 0x65, 0x73, 0x75, 0x6c, 0x74, 0x52, 0x05, 0x61, 0x70, 0x70, 0x6c, 0x79, 0x22, 0x7b, 0x0a,
+	0x17, 0x43, 0x72, 0x65, 0x61, 0x74, 0x65, 0x52, 0x53, 0x54, 0x42, 0x61, 0x63, 0x6b, 0x65, 0x6e,
+	0x64, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x12, 0x33, 0x0a, 0x07, 0x62, 0x61, 0x63, 0x6b,
+	0x65, 0x6e, 0x64, 0x18, 0x01, 0x20, 0x01, 0x28, 0x0b, 0x32, 0x19, 0x2e, 0x66, 0x6c, 0x65, 0x78,
+	0x2e, 0x52, 0x65, 0x6d, 0x6f, 0x74, 0x65, 0x53, 0x74, 0x6f, 0x72, 0x61, 0x67, 0x65, 0x54, 0x61,
+	0x72, 0x67, 0x65, 0x74, 0x52, 0x07, 0x62, 0x61, 0x63, 0x6b, 0x65, 0x6e, 0x64, 0x12, 0x2b, 0x0a,
+	0x11, 0x61, 0x6c, 0x6c, 0x6f, 0x77, 0x5f, 0x75, 0x6e, 0x61, 0x76, 0x61, 0x69, 0x6c, 0x61, 0x62,
+	0x6c, 0x65, 0x18, 0x02, 0x20, 0x01, 0x28, 0x08, 0x52, 0x10, 0x61, 0x6c, 0x6c, 0x6f, 0x77, 0x55,
+	0x6e, 0x61, 0x76, 0x61, 0x69, 0x6c, 0x61, 0x62, 0x6c, 0x65, 0x22, 0x93, 0x01, 0x0a, 0x18, 0x43,
+	0x72, 0x65, 0x61, 0x74, 0x65, 0x52, 0x53, 0x54, 0x42, 0x61, 0x63, 0x6b, 0x65, 0x6e, 0x64, 0x52,
+	0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x33, 0x0a, 0x07, 0x62, 0x61, 0x63, 0x6b, 0x65,
+	0x6e, 0x64, 0x18, 0x01, 0x20, 0x01, 0x28, 0x0b, 0x32, 0x19, 0x2e, 0x66, 0x6c, 0x65, 0x78, 0x2e,
+	0x52, 0x65, 0x6d, 0x6f, 0x74, 0x65, 0x53, 0x74, 0x6f, 0x72, 0x61, 0x67, 0x65, 0x54, 0x61, 0x72,
+	0x67, 0x65, 0x74, 0x52, 0x07, 0x62, 0x61, 0x63, 0x6b, 0x65, 0x6e, 0x64, 0x12, 0x1f, 0x0a, 0x0b,
+	0x76, 0x65, 0x72, 0x69, 0x66, 0x79, 0x5f, 0x6e, 0x6f, 0x74, 0x65, 0x18, 0x02, 0x20, 0x01, 0x28,
+	0x09, 0x52, 0x0a, 0x76, 0x65, 0x72, 0x69, 0x66, 0x79, 0x4e, 0x6f, 0x74, 0x65, 0x12, 0x21, 0x0a,
+	0x0c, 0x76, 0x65, 0x72, 0x69, 0x66, 0x79, 0x5f, 0x65, 0x72, 0x72, 0x6f, 0x72, 0x18, 0x03, 0x20,
+	0x01, 0x28, 0x09, 0x52, 0x0b, 0x76, 0x65, 0x72, 0x69, 0x66, 0x79, 0x45, 0x72, 0x72, 0x6f, 0x72,
+	0x22, 0xdc, 0x01, 0x0a, 0x17, 0x55, 0x70, 0x64, 0x61, 0x74, 0x65, 0x52, 0x53, 0x54, 0x42, 0x61,
+	0x63, 0x6b, 0x65, 0x6e, 0x64, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x12, 0x12, 0x0a, 0x04,
+	0x6e, 0x61, 0x6d, 0x65, 0x18, 0x01, 0x20, 0x01, 0x28, 0x09, 0x52, 0x04, 0x6e, 0x61, 0x6d, 0x65,
+	0x12, 0x33, 0x0a, 0x07, 0x62, 0x61, 0x63, 0x6b, 0x65, 0x6e, 0x64, 0x18, 0x02, 0x20, 0x01, 0x28,
+	0x0b, 0x32, 0x19, 0x2e, 0x66, 0x6c, 0x65, 0x78, 0x2e, 0x52, 0x65, 0x6d, 0x6f, 0x74, 0x65, 0x53,
+	0x74, 0x6f, 0x72, 0x61, 0x67, 0x65, 0x54, 0x61, 0x72, 0x67, 0x65, 0x74, 0x52, 0x07, 0x62, 0x61,
+	0x63, 0x6b, 0x65, 0x6e, 0x64, 0x12, 0x35, 0x0a, 0x08, 0x65, 0x78, 0x70, 0x65, 0x63, 0x74, 0x65,
+	0x64, 0x18, 0x03, 0x20, 0x01, 0x28, 0x0b, 0x32, 0x19, 0x2e, 0x66, 0x6c, 0x65, 0x78, 0x2e, 0x52,
+	0x65, 0x6d, 0x6f, 0x74, 0x65, 0x53, 0x74, 0x6f, 0x72, 0x61, 0x67, 0x65, 0x54, 0x61, 0x72, 0x67,
+	0x65, 0x74, 0x52, 0x08, 0x65, 0x78, 0x70, 0x65, 0x63, 0x74, 0x65, 0x64, 0x12, 0x14, 0x0a, 0x05,
+	0x66, 0x6f, 0x72, 0x63, 0x65, 0x18, 0x04, 0x20, 0x01, 0x28, 0x08, 0x52, 0x05, 0x66, 0x6f, 0x72,
+	0x63, 0x65, 0x12, 0x2b, 0x0a, 0x11, 0x61, 0x6c, 0x6c, 0x6f, 0x77, 0x5f, 0x75, 0x6e, 0x61, 0x76,
+	0x61, 0x69, 0x6c, 0x61, 0x62, 0x6c, 0x65, 0x18, 0x05, 0x20, 0x01, 0x28, 0x08, 0x52, 0x10, 0x61,
+	0x6c, 0x6c, 0x6f, 0x77, 0x55, 0x6e, 0x61, 0x76, 0x61, 0x69, 0x6c, 0x61, 0x62, 0x6c, 0x65, 0x22,
+	0xb7, 0x01, 0x0a, 0x18, 0x55, 0x70, 0x64, 0x61, 0x74, 0x65, 0x52, 0x53, 0x54, 0x42, 0x61, 0x63,
+	0x6b, 0x65, 0x6e, 0x64, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x2c, 0x0a, 0x05,
+	0x61, 0x70, 0x70, 0x6c, 0x79, 0x18, 0x01, 0x20, 0x01, 0x28, 0x0b, 0x32, 0x16, 0x2e, 0x62, 0x65,
+	0x65, 0x72, 0x65, 0x6d, 0x6f, 0x74, 0x65, 0x2e, 0x41, 0x70, 0x70, 0x6c, 0x79, 0x52, 0x65, 0x73,
+	0x75, 0x6c, 0x74, 0x52, 0x05, 0x61, 0x70, 0x70, 0x6c, 0x79, 0x12, 0x29, 0x0a, 0x10, 0x61, 0x66,
+	0x66, 0x65, 0x63, 0x74, 0x65, 0x64, 0x5f, 0x74, 0x61, 0x72, 0x67, 0x65, 0x74, 0x73, 0x18, 0x02,
+	0x20, 0x03, 0x28, 0x0d, 0x52, 0x0f, 0x61, 0x66, 0x66, 0x65, 0x63, 0x74, 0x65, 0x64, 0x54, 0x61,
+	0x72, 0x67, 0x65, 0x74, 0x73, 0x12, 0x1f, 0x0a, 0x0b, 0x76, 0x65, 0x72, 0x69, 0x66, 0x79, 0x5f,
+	0x6e, 0x6f, 0x74, 0x65, 0x18, 0x03, 0x20, 0x01, 0x28, 0x09, 0x52, 0x0a, 0x76, 0x65, 0x72, 0x69,
+	0x66, 0x79, 0x4e, 0x6f, 0x74, 0x65, 0x12, 0x21, 0x0a, 0x0c, 0x76, 0x65, 0x72, 0x69, 0x66, 0x79,
+	0x5f, 0x65, 0x72, 0x72, 0x6f, 0x72, 0x18, 0x04, 0x20, 0x01, 0x28, 0x09, 0x52, 0x0b, 0x76, 0x65,
+	0x72, 0x69, 0x66, 0x79, 0x45, 0x72, 0x72, 0x6f, 0x72, 0x22, 0x2d, 0x0a, 0x17, 0x44, 0x65, 0x6c,
+	0x65, 0x74, 0x65, 0x52, 0x53, 0x54, 0x42, 0x61, 0x63, 0x6b, 0x65, 0x6e, 0x64, 0x52, 0x65, 0x71,
+	0x75, 0x65, 0x73, 0x74, 0x12, 0x12, 0x0a, 0x04, 0x6e, 0x61, 0x6d, 0x65, 0x18, 0x01, 0x20, 0x01,
+	0x28, 0x09, 0x52, 0x04, 0x6e, 0x61, 0x6d, 0x65, 0x22, 0x1a, 0x0a, 0x18, 0x44, 0x65, 0x6c, 0x65,
+	0x74, 0x65, 0x52, 0x53, 0x54, 0x42, 0x61, 0x63, 0x6b, 0x65, 0x6e, 0x64, 0x52, 0x65, 0x73, 0x70,
+	0x6f, 0x6e, 0x73, 0x65, 0x22, 0x52, 0x0a, 0x17, 0x56, 0x65, 0x72, 0x69, 0x66, 0x79, 0x52, 0x53,
+	0x54, 0x42, 0x61, 0x63, 0x6b, 0x65, 0x6e, 0x64, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x12,
+	0x12, 0x0a, 0x04, 0x6e, 0x61, 0x6d, 0x65, 0x18, 0x01, 0x20, 0x01, 0x28, 0x09, 0x52, 0x04, 0x6e,
+	0x61, 0x6d, 0x65, 0x12, 0x1d, 0x0a, 0x0a, 0x74, 0x69, 0x6d, 0x65, 0x6f, 0x75, 0x74, 0x5f, 0x6d,
+	0x73, 0x18, 0x03, 0x20, 0x01, 0x28, 0x0d, 0x52, 0x09, 0x74, 0x69, 0x6d, 0x65, 0x6f, 0x75, 0x74,
+	0x4d, 0x73, 0x4a, 0x04, 0x08, 0x02, 0x10, 0x03, 0x22, 0xb2, 0x02, 0x0a, 0x18, 0x56, 0x65, 0x72,
+	0x69, 0x66, 0x79, 0x52, 0x53, 0x54, 0x42, 0x61, 0x63, 0x6b, 0x65, 0x6e, 0x64, 0x52, 0x65, 0x73,
+	0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x44, 0x0a, 0x05, 0x68, 0x6f, 0x73, 0x74, 0x73, 0x18, 0x01,
+	0x20, 0x03, 0x28, 0x0b, 0x32, 0x2e, 0x2e, 0x62, 0x65, 0x65, 0x72, 0x65, 0x6d, 0x6f, 0x74, 0x65,
+	0x2e, 0x56, 0x65, 0x72, 0x69, 0x66, 0x79, 0x52, 0x53, 0x54, 0x42, 0x61, 0x63, 0x6b, 0x65, 0x6e,
+	0x64, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x2e, 0x48, 0x6f, 0x73, 0x74, 0x52, 0x65,
+	0x73, 0x75, 0x6c, 0x74, 0x52, 0x05, 0x68, 0x6f, 0x73, 0x74, 0x73, 0x1a, 0x81, 0x01, 0x0a, 0x0a,
+	0x48, 0x6f, 0x73, 0x74, 0x52, 0x65, 0x73, 0x75, 0x6c, 0x74, 0x12, 0x12, 0x0a, 0x04, 0x68, 0x6f,
+	0x73, 0x74, 0x18, 0x01, 0x20, 0x01, 0x28, 0x09, 0x52, 0x04, 0x68, 0x6f, 0x73, 0x74, 0x12, 0x45,
+	0x0a, 0x07, 0x6f, 0x75, 0x74, 0x63, 0x6f, 0x6d, 0x65, 0x18, 0x02, 0x20, 0x01, 0x28, 0x0e, 0x32,
+	0x2b, 0x2e, 0x62, 0x65, 0x65, 0x72, 0x65, 0x6d, 0x6f, 0x74, 0x65, 0x2e, 0x56, 0x65, 0x72, 0x69,
+	0x66, 0x79, 0x52, 0x53, 0x54, 0x42, 0x61, 0x63, 0x6b, 0x65, 0x6e, 0x64, 0x52, 0x65, 0x73, 0x70,
+	0x6f, 0x6e, 0x73, 0x65, 0x2e, 0x4f, 0x75, 0x74, 0x63, 0x6f, 0x6d, 0x65, 0x52, 0x07, 0x6f, 0x75,
+	0x74, 0x63, 0x6f, 0x6d, 0x65, 0x12, 0x18, 0x0a, 0x07, 0x6d, 0x65, 0x73, 0x73, 0x61, 0x67, 0x65,
+	0x18, 0x03, 0x20, 0x01, 0x28, 0x09, 0x52, 0x07, 0x6d, 0x65, 0x73, 0x73, 0x61, 0x67, 0x65, 0x22,
+	0x4c, 0x0a, 0x07, 0x4f, 0x75, 0x74, 0x63, 0x6f, 0x6d, 0x65, 0x12, 0x0f, 0x0a, 0x0b, 0x55, 0x4e,
+	0x53, 0x50, 0x45, 0x43, 0x49, 0x46, 0x49, 0x45, 0x44, 0x10, 0x00, 0x12, 0x06, 0x0a, 0x02, 0x4f,
+	0x4b, 0x10, 0x01, 0x12, 0x0a, 0x0a, 0x06, 0x46, 0x41, 0x49, 0x4c, 0x45, 0x44, 0x10, 0x02, 0x12,
+	0x0b, 0x0a, 0x07, 0x4f, 0x46, 0x46, 0x4c, 0x49, 0x4e, 0x45, 0x10, 0x03, 0x12, 0x0f, 0x0a, 0x0b,
+	0x55, 0x4e, 0x53, 0x55, 0x50, 0x50, 0x4f, 0x52, 0x54, 0x45, 0x44, 0x10, 0x04, 0x22, 0xda, 0x02,
+	0x0a, 0x0d, 0x42, 0x75, 0x63, 0x6b, 0x65, 0x74, 0x43, 0x68, 0x61, 0x6e, 0x67, 0x65, 0x73, 0x12,
+	0x43, 0x0a, 0x0a, 0x76, 0x65, 0x72, 0x73, 0x69, 0x6f, 0x6e, 0x69, 0x6e, 0x67, 0x18, 0x01, 0x20,
+	0x01, 0x28, 0x0e, 0x32, 0x23, 0x2e, 0x62, 0x65, 0x65, 0x72, 0x65, 0x6d, 0x6f, 0x74, 0x65, 0x2e,
+	0x42, 0x75, 0x63, 0x6b, 0x65, 0x74, 0x43, 0x68, 0x61, 0x6e, 0x67, 0x65, 0x73, 0x2e, 0x56, 0x65,
+	0x72, 0x73, 0x69, 0x6f, 0x6e, 0x69, 0x6e, 0x67, 0x52, 0x0a, 0x76, 0x65, 0x72, 0x73, 0x69, 0x6f,
+	0x6e, 0x69, 0x6e, 0x67, 0x12, 0x40, 0x0a, 0x08, 0x73, 0x65, 0x74, 0x5f, 0x74, 0x61, 0x67, 0x73,
+	0x18, 0x02, 0x20, 0x03, 0x28, 0x0b, 0x32, 0x25, 0x2e, 0x62, 0x65, 0x65, 0x72, 0x65, 0x6d, 0x6f,
+	0x74, 0x65, 0x2e, 0x42, 0x75, 0x63, 0x6b, 0x65, 0x74, 0x43, 0x68, 0x61, 0x6e, 0x67, 0x65, 0x73,
+	0x2e, 0x53, 0x65, 0x74, 0x54, 0x61, 0x67, 0x73, 0x45, 0x6e, 0x74, 0x72, 0x79, 0x52, 0x07, 0x73,
+	0x65, 0x74, 0x54, 0x61, 0x67, 0x73, 0x12, 0x1f, 0x0a, 0x0b, 0x72, 0x65, 0x6d, 0x6f, 0x76, 0x65,
+	0x5f, 0x74, 0x61, 0x67, 0x73, 0x18, 0x03, 0x20, 0x03, 0x28, 0x09, 0x52, 0x0a, 0x72, 0x65, 0x6d,
+	0x6f, 0x76, 0x65, 0x54, 0x61, 0x67, 0x73, 0x12, 0x1d, 0x0a, 0x0a, 0x63, 0x6c, 0x65, 0x61, 0x72,
+	0x5f, 0x74, 0x61, 0x67, 0x73, 0x18, 0x04, 0x20, 0x01, 0x28, 0x08, 0x52, 0x09, 0x63, 0x6c, 0x65,
+	0x61, 0x72, 0x54, 0x61, 0x67, 0x73, 0x1a, 0x3a, 0x0a, 0x0c, 0x53, 0x65, 0x74, 0x54, 0x61, 0x67,
 	0x73, 0x45, 0x6e, 0x74, 0x72, 0x79, 0x12, 0x10, 0x0a, 0x03, 0x6b, 0x65, 0x79, 0x18, 0x01, 0x20,
-	0x01, 0x28, 0x0d, 0x52, 0x03, 0x6b, 0x65, 0x79, 0x12, 0x14, 0x0a, 0x05, 0x76, 0x61, 0x6c, 0x75,
-	0x65, 0x18, 0x02, 0x20, 0x01, 0x28, 0x08, 0x52, 0x05, 0x76, 0x61, 0x6c, 0x75, 0x65, 0x3a, 0x02,
-	0x38, 0x01, 0x22, 0x37, 0x0a, 0x08, 0x4e, 0x65, 0x77, 0x53, 0x74, 0x61, 0x74, 0x65, 0x12, 0x0f,
-	0x0a, 0x0b, 0x55, 0x4e, 0x53, 0x50, 0x45, 0x43, 0x49, 0x46, 0x49, 0x45, 0x44, 0x10, 0x00, 0x12,
-	0x0d, 0x0a, 0x09, 0x43, 0x41, 0x4e, 0x43, 0x45, 0x4c, 0x4c, 0x45, 0x44, 0x10, 0x01, 0x12, 0x0b,
-	0x0a, 0x07, 0x44, 0x45, 0x4c, 0x45, 0x54, 0x45, 0x44, 0x10, 0x02, 0x42, 0x09, 0x0a, 0x07, 0x5f,
-	0x6a, 0x6f, 0x62, 0x5f, 0x69, 0x64, 0x22, 0x6e, 0x0a, 0x12, 0x55, 0x70, 0x64, 0x61, 0x74, 0x65,
-	0x4a, 0x6f, 0x62, 0x73, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x0e, 0x0a, 0x02,
-	0x6f, 0x6b, 0x18, 0x01, 0x20, 0x01, 0x28, 0x08, 0x52, 0x02, 0x6f, 0x6b, 0x12, 0x18, 0x0a, 0x07,
-	0x6d, 0x65, 0x73, 0x73, 0x61, 0x67, 0x65, 0x18, 0x02, 0x20, 0x01, 0x28, 0x09, 0x52, 0x07, 0x6d,
-	0x65, 0x73, 0x73, 0x61, 0x67, 0x65, 0x12, 0x2e, 0x0a, 0x07, 0x72, 0x65, 0x73, 0x75, 0x6c, 0x74,
-	0x73, 0x18, 0x03, 0x20, 0x03, 0x28, 0x0b, 0x32, 0x14, 0x2e, 0x62, 0x65, 0x65, 0x72, 0x65, 0x6d,
-	0x6f, 0x74, 0x65, 0x2e, 0x4a, 0x6f, 0x62, 0x52, 0x65, 0x73, 0x75, 0x6c, 0x74, 0x52, 0x07, 0x72,
-	0x65, 0x73, 0x75, 0x6c, 0x74, 0x73, 0x22, 0x92, 0x03, 0x0a, 0x0e, 0x47, 0x65, 0x74, 0x4a, 0x6f,
-	0x62, 0x73, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x12, 0x56, 0x0a, 0x12, 0x62, 0x79, 0x5f,
-	0x6a, 0x6f, 0x62, 0x5f, 0x69, 0x64, 0x5f, 0x61, 0x6e, 0x64, 0x5f, 0x70, 0x61, 0x74, 0x68, 0x18,
-	0x01, 0x20, 0x01, 0x28, 0x0b, 0x32, 0x28, 0x2e, 0x62, 0x65, 0x65, 0x72, 0x65, 0x6d, 0x6f, 0x74,
-	0x65, 0x2e, 0x47, 0x65, 0x74, 0x4a, 0x6f, 0x62, 0x73, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74,
-	0x2e, 0x51, 0x75, 0x65, 0x72, 0x79, 0x49, 0x64, 0x41, 0x6e, 0x64, 0x50, 0x61, 0x74, 0x68, 0x48,
-	0x00, 0x52, 0x0e, 0x62, 0x79, 0x4a, 0x6f, 0x62, 0x49, 0x64, 0x41, 0x6e, 0x64, 0x50, 0x61, 0x74,
-	0x68, 0x12, 0x24, 0x0a, 0x0d, 0x62, 0x79, 0x5f, 0x65, 0x78, 0x61, 0x63, 0x74, 0x5f, 0x70, 0x61,
-	0x74, 0x68, 0x18, 0x02, 0x20, 0x01, 0x28, 0x09, 0x48, 0x00, 0x52, 0x0b, 0x62, 0x79, 0x45, 0x78,
-	0x61, 0x63, 0x74, 0x50, 0x61, 0x74, 0x68, 0x12, 0x26, 0x0a, 0x0e, 0x62, 0x79, 0x5f, 0x70, 0x61,
-	0x74, 0x68, 0x5f, 0x70, 0x72, 0x65, 0x66, 0x69, 0x78, 0x18, 0x03, 0x20, 0x01, 0x28, 0x09, 0x48,
-	0x00, 0x52, 0x0c, 0x62, 0x79, 0x50, 0x61, 0x74, 0x68, 0x50, 0x72, 0x65, 0x66, 0x69, 0x78, 0x12,
-	0x32, 0x0a, 0x15, 0x69, 0x6e, 0x63, 0x6c, 0x75, 0x64, 0x65, 0x5f, 0x77, 0x6f, 0x72, 0x6b, 0x5f,
-	0x72, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x73, 0x18, 0x04, 0x20, 0x01, 0x28, 0x08, 0x52, 0x13,
-	0x69, 0x6e, 0x63, 0x6c, 0x75, 0x64, 0x65, 0x57, 0x6f, 0x72, 0x6b, 0x52, 0x65, 0x71, 0x75, 0x65,
-	0x73, 0x74, 0x73, 0x12, 0x30, 0x0a, 0x14, 0x69, 0x6e, 0x63, 0x6c, 0x75, 0x64, 0x65, 0x5f, 0x77,
-	0x6f, 0x72, 0x6b, 0x5f, 0x72, 0x65, 0x73, 0x75, 0x6c, 0x74, 0x73, 0x18, 0x05, 0x20, 0x01, 0x28,
-	0x08, 0x52, 0x12, 0x69, 0x6e, 0x63, 0x6c, 0x75, 0x64, 0x65, 0x57, 0x6f, 0x72, 0x6b, 0x52, 0x65,
-	0x73, 0x75, 0x6c, 0x74, 0x73, 0x12, 0x2e, 0x0a, 0x13, 0x75, 0x70, 0x64, 0x61, 0x74, 0x65, 0x5f,
-	0x77, 0x6f, 0x72, 0x6b, 0x5f, 0x72, 0x65, 0x73, 0x75, 0x6c, 0x74, 0x73, 0x18, 0x06, 0x20, 0x01,
-	0x28, 0x08, 0x52, 0x11, 0x75, 0x70, 0x64, 0x61, 0x74, 0x65, 0x57, 0x6f, 0x72, 0x6b, 0x52, 0x65,
-	0x73, 0x75, 0x6c, 0x74, 0x73, 0x1a, 0x3b, 0x0a, 0x0e, 0x51, 0x75, 0x65, 0x72, 0x79, 0x49, 0x64,
-	0x41, 0x6e, 0x64, 0x50, 0x61, 0x74, 0x68, 0x12, 0x15, 0x0a, 0x06, 0x6a, 0x6f, 0x62, 0x5f, 0x69,
-	0x64, 0x18, 0x01, 0x20, 0x01, 0x28, 0x09, 0x52, 0x05, 0x6a, 0x6f, 0x62, 0x49, 0x64, 0x12, 0x12,
-	0x0a, 0x04, 0x70, 0x61, 0x74, 0x68, 0x18, 0x02, 0x20, 0x01, 0x28, 0x09, 0x52, 0x04, 0x70, 0x61,
-	0x74, 0x68, 0x42, 0x07, 0x0a, 0x05, 0x71, 0x75, 0x65, 0x72, 0x79, 0x22, 0x55, 0x0a, 0x0f, 0x47,
-	0x65, 0x74, 0x4a, 0x6f, 0x62, 0x73, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x12,
-	0x0a, 0x04, 0x70, 0x61, 0x74, 0x68, 0x18, 0x01, 0x20, 0x01, 0x28, 0x09, 0x52, 0x04, 0x70, 0x61,
-	0x74, 0x68, 0x12, 0x2e, 0x0a, 0x07, 0x72, 0x65, 0x73, 0x75, 0x6c, 0x74, 0x73, 0x18, 0x02, 0x20,
-	0x03, 0x28, 0x0b, 0x32, 0x14, 0x2e, 0x62, 0x65, 0x65, 0x72, 0x65, 0x6d, 0x6f, 0x74, 0x65, 0x2e,
-	0x4a, 0x6f, 0x62, 0x52, 0x65, 0x73, 0x75, 0x6c, 0x74, 0x52, 0x07, 0x72, 0x65, 0x73, 0x75, 0x6c,
-	0x74, 0x73, 0x22, 0x33, 0x0a, 0x11, 0x55, 0x70, 0x64, 0x61, 0x74, 0x65, 0x57, 0x6f, 0x72, 0x6b,
-	0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x12, 0x1e, 0x0a, 0x04, 0x77, 0x6f, 0x72, 0x6b, 0x18,
-	0x01, 0x20, 0x01, 0x28, 0x0b, 0x32, 0x0a, 0x2e, 0x66, 0x6c, 0x65, 0x78, 0x2e, 0x57, 0x6f, 0x72,
-	0x6b, 0x52, 0x04, 0x77, 0x6f, 0x72, 0x6b, 0x22, 0x14, 0x0a, 0x12, 0x55, 0x70, 0x64, 0x61, 0x74,
-	0x65, 0x57, 0x6f, 0x72, 0x6b, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x22, 0x15, 0x0a,
-	0x13, 0x47, 0x65, 0x74, 0x52, 0x53, 0x54, 0x43, 0x6f, 0x6e, 0x66, 0x69, 0x67, 0x52, 0x65, 0x71,
-	0x75, 0x65, 0x73, 0x74, 0x22, 0x45, 0x0a, 0x14, 0x47, 0x65, 0x74, 0x52, 0x53, 0x54, 0x43, 0x6f,
-	0x6e, 0x66, 0x69, 0x67, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x2d, 0x0a, 0x04,
-	0x72, 0x73, 0x74, 0x73, 0x18, 0x01, 0x20, 0x03, 0x28, 0x0b, 0x32, 0x19, 0x2e, 0x66, 0x6c, 0x65,
-	0x78, 0x2e, 0x52, 0x65, 0x6d, 0x6f, 0x74, 0x65, 0x53, 0x74, 0x6f, 0x72, 0x61, 0x67, 0x65, 0x54,
-	0x61, 0x72, 0x67, 0x65, 0x74, 0x52, 0x04, 0x72, 0x73, 0x74, 0x73, 0x22, 0x2c, 0x0a, 0x16, 0x47,
+	0x01, 0x28, 0x09, 0x52, 0x03, 0x6b, 0x65, 0x79, 0x12, 0x14, 0x0a, 0x05, 0x76, 0x61, 0x6c, 0x75,
+	0x65, 0x18, 0x02, 0x20, 0x01, 0x28, 0x09, 0x52, 0x05, 0x76, 0x61, 0x6c, 0x75, 0x65, 0x3a, 0x02,
+	0x38, 0x01, 0x22, 0x46, 0x0a, 0x0a, 0x56, 0x65, 0x72, 0x73, 0x69, 0x6f, 0x6e, 0x69, 0x6e, 0x67,
+	0x12, 0x0b, 0x0a, 0x07, 0x55, 0x4e, 0x4b, 0x4e, 0x4f, 0x57, 0x4e, 0x10, 0x00, 0x12, 0x0f, 0x0a,
+	0x0b, 0x55, 0x4e, 0x56, 0x45, 0x52, 0x53, 0x49, 0x4f, 0x4e, 0x45, 0x44, 0x10, 0x01, 0x12, 0x0b,
+	0x0a, 0x07, 0x45, 0x4e, 0x41, 0x42, 0x4c, 0x45, 0x44, 0x10, 0x02, 0x12, 0x0d, 0x0a, 0x09, 0x53,
+	0x55, 0x53, 0x50, 0x45, 0x4e, 0x44, 0x45, 0x44, 0x10, 0x03, 0x22, 0x88, 0x01, 0x0a, 0x0c, 0x42,
+	0x75, 0x63, 0x6b, 0x65, 0x74, 0x52, 0x65, 0x73, 0x75, 0x6c, 0x74, 0x12, 0x12, 0x0a, 0x04, 0x6e,
+	0x61, 0x6d, 0x65, 0x18, 0x01, 0x20, 0x01, 0x28, 0x09, 0x52, 0x04, 0x6e, 0x61, 0x6d, 0x65, 0x12,
+	0x36, 0x0a, 0x06, 0x61, 0x63, 0x74, 0x69, 0x6f, 0x6e, 0x18, 0x02, 0x20, 0x01, 0x28, 0x0e, 0x32,
+	0x1e, 0x2e, 0x62, 0x65, 0x65, 0x72, 0x65, 0x6d, 0x6f, 0x74, 0x65, 0x2e, 0x42, 0x75, 0x63, 0x6b,
+	0x65, 0x74, 0x52, 0x65, 0x73, 0x75, 0x6c, 0x74, 0x2e, 0x41, 0x63, 0x74, 0x69, 0x6f, 0x6e, 0x52,
+	0x06, 0x61, 0x63, 0x74, 0x69, 0x6f, 0x6e, 0x22, 0x2c, 0x0a, 0x06, 0x41, 0x63, 0x74, 0x69, 0x6f,
+	0x6e, 0x12, 0x08, 0x0a, 0x04, 0x4e, 0x4f, 0x4e, 0x45, 0x10, 0x00, 0x12, 0x0b, 0x0a, 0x07, 0x43,
+	0x52, 0x45, 0x41, 0x54, 0x45, 0x44, 0x10, 0x01, 0x12, 0x0b, 0x0a, 0x07, 0x41, 0x44, 0x4f, 0x50,
+	0x54, 0x45, 0x44, 0x10, 0x02, 0x22, 0x68, 0x0a, 0x16, 0x41, 0x64, 0x6f, 0x70, 0x74, 0x52, 0x53,
+	0x54, 0x42, 0x75, 0x63, 0x6b, 0x65, 0x74, 0x73, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x12,
+	0x35, 0x0a, 0x08, 0x74, 0x65, 0x6d, 0x70, 0x6c, 0x61, 0x74, 0x65, 0x18, 0x01, 0x20, 0x01, 0x28,
+	0x0b, 0x32, 0x19, 0x2e, 0x66, 0x6c, 0x65, 0x78, 0x2e, 0x52, 0x65, 0x6d, 0x6f, 0x74, 0x65, 0x53,
+	0x74, 0x6f, 0x72, 0x61, 0x67, 0x65, 0x54, 0x61, 0x72, 0x67, 0x65, 0x74, 0x52, 0x08, 0x74, 0x65,
+	0x6d, 0x70, 0x6c, 0x61, 0x74, 0x65, 0x12, 0x17, 0x0a, 0x07, 0x64, 0x72, 0x79, 0x5f, 0x72, 0x75,
+	0x6e, 0x18, 0x02, 0x20, 0x01, 0x28, 0x08, 0x52, 0x06, 0x64, 0x72, 0x79, 0x52, 0x75, 0x6e, 0x22,
+	0xb3, 0x03, 0x0a, 0x17, 0x41, 0x64, 0x6f, 0x70, 0x74, 0x52, 0x53, 0x54, 0x42, 0x75, 0x63, 0x6b,
+	0x65, 0x74, 0x73, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x44, 0x0a, 0x07, 0x61,
+	0x64, 0x6f, 0x70, 0x74, 0x65, 0x64, 0x18, 0x01, 0x20, 0x03, 0x28, 0x0b, 0x32, 0x2a, 0x2e, 0x62,
+	0x65, 0x65, 0x72, 0x65, 0x6d, 0x6f, 0x74, 0x65, 0x2e, 0x41, 0x64, 0x6f, 0x70, 0x74, 0x52, 0x53,
+	0x54, 0x42, 0x75, 0x63, 0x6b, 0x65, 0x74, 0x73, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65,
+	0x2e, 0x41, 0x64, 0x6f, 0x70, 0x74, 0x65, 0x64, 0x52, 0x07, 0x61, 0x64, 0x6f, 0x70, 0x74, 0x65,
+	0x64, 0x12, 0x44, 0x0a, 0x07, 0x73, 0x6b, 0x69, 0x70, 0x70, 0x65, 0x64, 0x18, 0x02, 0x20, 0x03,
+	0x28, 0x0b, 0x32, 0x2a, 0x2e, 0x62, 0x65, 0x65, 0x72, 0x65, 0x6d, 0x6f, 0x74, 0x65, 0x2e, 0x41,
+	0x64, 0x6f, 0x70, 0x74, 0x52, 0x53, 0x54, 0x42, 0x75, 0x63, 0x6b, 0x65, 0x74, 0x73, 0x52, 0x65,
+	0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x2e, 0x53, 0x6b, 0x69, 0x70, 0x70, 0x65, 0x64, 0x52, 0x07,
+	0x73, 0x6b, 0x69, 0x70, 0x70, 0x65, 0x64, 0x12, 0x2c, 0x0a, 0x05, 0x61, 0x70, 0x70, 0x6c, 0x79,
+	0x18, 0x03, 0x20, 0x01, 0x28, 0x0b, 0x32, 0x16, 0x2e, 0x62, 0x65, 0x65, 0x72, 0x65, 0x6d, 0x6f,
+	0x74, 0x65, 0x2e, 0x41, 0x70, 0x70, 0x6c, 0x79, 0x52, 0x65, 0x73, 0x75, 0x6c, 0x74, 0x52, 0x05,
+	0x61, 0x70, 0x70, 0x6c, 0x79, 0x1a, 0x6f, 0x0a, 0x07, 0x41, 0x64, 0x6f, 0x70, 0x74, 0x65, 0x64,
+	0x12, 0x2b, 0x0a, 0x03, 0x72, 0x73, 0x74, 0x18, 0x01, 0x20, 0x01, 0x28, 0x0b, 0x32, 0x19, 0x2e,
+	0x66, 0x6c, 0x65, 0x78, 0x2e, 0x52, 0x65, 0x6d, 0x6f, 0x74, 0x65, 0x53, 0x74, 0x6f, 0x72, 0x61,
+	0x67, 0x65, 0x54, 0x61, 0x72, 0x67, 0x65, 0x74, 0x52, 0x03, 0x72, 0x73, 0x74, 0x12, 0x37, 0x0a,
+	0x09, 0x65, 0x66, 0x66, 0x65, 0x63, 0x74, 0x69, 0x76, 0x65, 0x18, 0x02, 0x20, 0x01, 0x28, 0x0b,
+	0x32, 0x19, 0x2e, 0x66, 0x6c, 0x65, 0x78, 0x2e, 0x52, 0x65, 0x6d, 0x6f, 0x74, 0x65, 0x53, 0x74,
+	0x6f, 0x72, 0x61, 0x67, 0x65, 0x54, 0x61, 0x72, 0x67, 0x65, 0x74, 0x52, 0x09, 0x65, 0x66, 0x66,
+	0x65, 0x63, 0x74, 0x69, 0x76, 0x65, 0x1a, 0x6d, 0x0a, 0x07, 0x53, 0x6b, 0x69, 0x70, 0x70, 0x65,
+	0x64, 0x12, 0x16, 0x0a, 0x06, 0x62, 0x75, 0x63, 0x6b, 0x65, 0x74, 0x18, 0x01, 0x20, 0x01, 0x28,
+	0x09, 0x52, 0x06, 0x62, 0x75, 0x63, 0x6b, 0x65, 0x74, 0x12, 0x21, 0x0a, 0x0c, 0x6c, 0x69, 0x76,
+	0x65, 0x5f, 0x74, 0x61, 0x72, 0x67, 0x65, 0x74, 0x73, 0x18, 0x02, 0x20, 0x03, 0x28, 0x0d, 0x52,
+	0x0b, 0x6c, 0x69, 0x76, 0x65, 0x54, 0x61, 0x72, 0x67, 0x65, 0x74, 0x73, 0x12, 0x27, 0x0a, 0x0f,
+	0x64, 0x65, 0x6c, 0x65, 0x74, 0x65, 0x64, 0x5f, 0x74, 0x61, 0x72, 0x67, 0x65, 0x74, 0x73, 0x18,
+	0x03, 0x20, 0x03, 0x28, 0x0d, 0x52, 0x0e, 0x64, 0x65, 0x6c, 0x65, 0x74, 0x65, 0x64, 0x54, 0x61,
+	0x72, 0x67, 0x65, 0x74, 0x73, 0x22, 0x85, 0x02, 0x0a, 0x0b, 0x41, 0x70, 0x70, 0x6c, 0x79, 0x52,
+	0x65, 0x73, 0x75, 0x6c, 0x74, 0x12, 0x37, 0x0a, 0x05, 0x6e, 0x6f, 0x64, 0x65, 0x73, 0x18, 0x01,
+	0x20, 0x03, 0x28, 0x0b, 0x32, 0x21, 0x2e, 0x62, 0x65, 0x65, 0x72, 0x65, 0x6d, 0x6f, 0x74, 0x65,
+	0x2e, 0x41, 0x70, 0x70, 0x6c, 0x79, 0x52, 0x65, 0x73, 0x75, 0x6c, 0x74, 0x2e, 0x4e, 0x6f, 0x64,
+	0x65, 0x52, 0x65, 0x73, 0x75, 0x6c, 0x74, 0x52, 0x05, 0x6e, 0x6f, 0x64, 0x65, 0x73, 0x1a, 0x79,
+	0x0a, 0x0a, 0x4e, 0x6f, 0x64, 0x65, 0x52, 0x65, 0x73, 0x75, 0x6c, 0x74, 0x12, 0x17, 0x0a, 0x07,
+	0x6e, 0x6f, 0x64, 0x65, 0x5f, 0x69, 0x64, 0x18, 0x01, 0x20, 0x01, 0x28, 0x09, 0x52, 0x06, 0x6e,
+	0x6f, 0x64, 0x65, 0x49, 0x64, 0x12, 0x38, 0x0a, 0x07, 0x6f, 0x75, 0x74, 0x63, 0x6f, 0x6d, 0x65,
+	0x18, 0x02, 0x20, 0x01, 0x28, 0x0e, 0x32, 0x1e, 0x2e, 0x62, 0x65, 0x65, 0x72, 0x65, 0x6d, 0x6f,
+	0x74, 0x65, 0x2e, 0x41, 0x70, 0x70, 0x6c, 0x79, 0x52, 0x65, 0x73, 0x75, 0x6c, 0x74, 0x2e, 0x4f,
+	0x75, 0x74, 0x63, 0x6f, 0x6d, 0x65, 0x52, 0x07, 0x6f, 0x75, 0x74, 0x63, 0x6f, 0x6d, 0x65, 0x12,
+	0x18, 0x0a, 0x07, 0x6d, 0x65, 0x73, 0x73, 0x61, 0x67, 0x65, 0x18, 0x03, 0x20, 0x01, 0x28, 0x09,
+	0x52, 0x07, 0x6d, 0x65, 0x73, 0x73, 0x61, 0x67, 0x65, 0x22, 0x42, 0x0a, 0x07, 0x4f, 0x75, 0x74,
+	0x63, 0x6f, 0x6d, 0x65, 0x12, 0x0f, 0x0a, 0x0b, 0x55, 0x4e, 0x53, 0x50, 0x45, 0x43, 0x49, 0x46,
+	0x49, 0x45, 0x44, 0x10, 0x00, 0x12, 0x0b, 0x0a, 0x07, 0x41, 0x50, 0x50, 0x4c, 0x49, 0x45, 0x44,
+	0x10, 0x01, 0x12, 0x0c, 0x0a, 0x08, 0x52, 0x45, 0x4a, 0x45, 0x43, 0x54, 0x45, 0x44, 0x10, 0x02,
+	0x12, 0x0b, 0x0a, 0x07, 0x4f, 0x46, 0x46, 0x4c, 0x49, 0x4e, 0x45, 0x10, 0x03, 0x22, 0x2c, 0x0a,
+	0x16, 0x47, 0x65, 0x74, 0x53, 0x74, 0x75, 0x62, 0x43, 0x6f, 0x6e, 0x74, 0x65, 0x6e, 0x74, 0x73,
+	0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x12, 0x12, 0x0a, 0x04, 0x70, 0x61, 0x74, 0x68, 0x18,
+	0x01, 0x20, 0x01, 0x28, 0x09, 0x52, 0x04, 0x70, 0x61, 0x74, 0x68, 0x22, 0x5f, 0x0a, 0x17, 0x47,
 	0x65, 0x74, 0x53, 0x74, 0x75, 0x62, 0x43, 0x6f, 0x6e, 0x74, 0x65, 0x6e, 0x74, 0x73, 0x52, 0x65,
-	0x71, 0x75, 0x65, 0x73, 0x74, 0x12, 0x12, 0x0a, 0x04, 0x70, 0x61, 0x74, 0x68, 0x18, 0x01, 0x20,
-	0x01, 0x28, 0x09, 0x52, 0x04, 0x70, 0x61, 0x74, 0x68, 0x22, 0x5f, 0x0a, 0x17, 0x47, 0x65, 0x74,
-	0x53, 0x74, 0x75, 0x62, 0x43, 0x6f, 0x6e, 0x74, 0x65, 0x6e, 0x74, 0x73, 0x52, 0x65, 0x73, 0x70,
-	0x6f, 0x6e, 0x73, 0x65, 0x12, 0x1a, 0x0a, 0x06, 0x72, 0x73, 0x74, 0x5f, 0x69, 0x64, 0x18, 0x01,
-	0x20, 0x01, 0x28, 0x0d, 0x48, 0x00, 0x52, 0x05, 0x72, 0x73, 0x74, 0x49, 0x64, 0x88, 0x01, 0x01,
-	0x12, 0x15, 0x0a, 0x03, 0x75, 0x72, 0x6c, 0x18, 0x02, 0x20, 0x01, 0x28, 0x09, 0x48, 0x01, 0x52,
-	0x03, 0x75, 0x72, 0x6c, 0x88, 0x01, 0x01, 0x42, 0x09, 0x0a, 0x07, 0x5f, 0x72, 0x73, 0x74, 0x5f,
-	0x69, 0x64, 0x42, 0x06, 0x0a, 0x04, 0x5f, 0x75, 0x72, 0x6c, 0x32, 0xf8, 0x04, 0x0a, 0x09, 0x42,
-	0x65, 0x65, 0x52, 0x65, 0x6d, 0x6f, 0x74, 0x65, 0x12, 0x46, 0x0a, 0x09, 0x53, 0x75, 0x62, 0x6d,
-	0x69, 0x74, 0x4a, 0x6f, 0x62, 0x12, 0x1b, 0x2e, 0x62, 0x65, 0x65, 0x72, 0x65, 0x6d, 0x6f, 0x74,
-	0x65, 0x2e, 0x53, 0x75, 0x62, 0x6d, 0x69, 0x74, 0x4a, 0x6f, 0x62, 0x52, 0x65, 0x71, 0x75, 0x65,
-	0x73, 0x74, 0x1a, 0x1c, 0x2e, 0x62, 0x65, 0x65, 0x72, 0x65, 0x6d, 0x6f, 0x74, 0x65, 0x2e, 0x53,
-	0x75, 0x62, 0x6d, 0x69, 0x74, 0x4a, 0x6f, 0x62, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65,
-	0x12, 0x4e, 0x0a, 0x0b, 0x55, 0x70, 0x64, 0x61, 0x74, 0x65, 0x50, 0x61, 0x74, 0x68, 0x73, 0x12,
-	0x1d, 0x2e, 0x62, 0x65, 0x65, 0x72, 0x65, 0x6d, 0x6f, 0x74, 0x65, 0x2e, 0x55, 0x70, 0x64, 0x61,
-	0x74, 0x65, 0x50, 0x61, 0x74, 0x68, 0x73, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x1e,
+	0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x1a, 0x0a, 0x06, 0x72, 0x73, 0x74, 0x5f, 0x69, 0x64,
+	0x18, 0x01, 0x20, 0x01, 0x28, 0x0d, 0x48, 0x00, 0x52, 0x05, 0x72, 0x73, 0x74, 0x49, 0x64, 0x88,
+	0x01, 0x01, 0x12, 0x15, 0x0a, 0x03, 0x75, 0x72, 0x6c, 0x18, 0x02, 0x20, 0x01, 0x28, 0x09, 0x48,
+	0x01, 0x52, 0x03, 0x75, 0x72, 0x6c, 0x88, 0x01, 0x01, 0x42, 0x09, 0x0a, 0x07, 0x5f, 0x72, 0x73,
+	0x74, 0x5f, 0x69, 0x64, 0x42, 0x06, 0x0a, 0x04, 0x5f, 0x75, 0x72, 0x6c, 0x32, 0x9e, 0x0a, 0x0a,
+	0x09, 0x42, 0x65, 0x65, 0x52, 0x65, 0x6d, 0x6f, 0x74, 0x65, 0x12, 0x46, 0x0a, 0x09, 0x53, 0x75,
+	0x62, 0x6d, 0x69, 0x74, 0x4a, 0x6f, 0x62, 0x12, 0x1b, 0x2e, 0x62, 0x65, 0x65, 0x72, 0x65, 0x6d,
+	0x6f, 0x74, 0x65, 0x2e, 0x53, 0x75, 0x62, 0x6d, 0x69, 0x74, 0x4a, 0x6f, 0x62, 0x52, 0x65, 0x71,
+	0x75, 0x65, 0x73, 0x74, 0x1a, 0x1c, 0x2e, 0x62, 0x65, 0x65, 0x72, 0x65, 0x6d, 0x6f, 0x74, 0x65,
+	0x2e, 0x53, 0x75, 0x62, 0x6d, 0x69, 0x74, 0x4a, 0x6f, 0x62, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e,
+	0x73, 0x65, 0x12, 0x4e, 0x0a, 0x0b, 0x55, 0x70, 0x64, 0x61, 0x74, 0x65, 0x50, 0x61, 0x74, 0x68,
+	0x73, 0x12, 0x1d, 0x2e, 0x62, 0x65, 0x65, 0x72, 0x65, 0x6d, 0x6f, 0x74, 0x65, 0x2e, 0x55, 0x70,
+	0x64, 0x61, 0x74, 0x65, 0x50, 0x61, 0x74, 0x68, 0x73, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74,
+	0x1a, 0x1e, 0x2e, 0x62, 0x65, 0x65, 0x72, 0x65, 0x6d, 0x6f, 0x74, 0x65, 0x2e, 0x55, 0x70, 0x64,
+	0x61, 0x74, 0x65, 0x50, 0x61, 0x74, 0x68, 0x73, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65,
+	0x30, 0x01, 0x12, 0x49, 0x0a, 0x0a, 0x55, 0x70, 0x64, 0x61, 0x74, 0x65, 0x4a, 0x6f, 0x62, 0x73,
+	0x12, 0x1c, 0x2e, 0x62, 0x65, 0x65, 0x72, 0x65, 0x6d, 0x6f, 0x74, 0x65, 0x2e, 0x55, 0x70, 0x64,
+	0x61, 0x74, 0x65, 0x4a, 0x6f, 0x62, 0x73, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x1d,
 	0x2e, 0x62, 0x65, 0x65, 0x72, 0x65, 0x6d, 0x6f, 0x74, 0x65, 0x2e, 0x55, 0x70, 0x64, 0x61, 0x74,
-	0x65, 0x50, 0x61, 0x74, 0x68, 0x73, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x30, 0x01,
-	0x12, 0x49, 0x0a, 0x0a, 0x55, 0x70, 0x64, 0x61, 0x74, 0x65, 0x4a, 0x6f, 0x62, 0x73, 0x12, 0x1c,
-	0x2e, 0x62, 0x65, 0x65, 0x72, 0x65, 0x6d, 0x6f, 0x74, 0x65, 0x2e, 0x55, 0x70, 0x64, 0x61, 0x74,
-	0x65, 0x4a, 0x6f, 0x62, 0x73, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x1d, 0x2e, 0x62,
-	0x65, 0x65, 0x72, 0x65, 0x6d, 0x6f, 0x74, 0x65, 0x2e, 0x55, 0x70, 0x64, 0x61, 0x74, 0x65, 0x4a,
-	0x6f, 0x62, 0x73, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x42, 0x0a, 0x07, 0x47,
-	0x65, 0x74, 0x4a, 0x6f, 0x62, 0x73, 0x12, 0x19, 0x2e, 0x62, 0x65, 0x65, 0x72, 0x65, 0x6d, 0x6f,
-	0x74, 0x65, 0x2e, 0x47, 0x65, 0x74, 0x4a, 0x6f, 0x62, 0x73, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73,
-	0x74, 0x1a, 0x1a, 0x2e, 0x62, 0x65, 0x65, 0x72, 0x65, 0x6d, 0x6f, 0x74, 0x65, 0x2e, 0x47, 0x65,
-	0x74, 0x4a, 0x6f, 0x62, 0x73, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x30, 0x01, 0x12,
-	0x49, 0x0a, 0x0a, 0x55, 0x70, 0x64, 0x61, 0x74, 0x65, 0x57, 0x6f, 0x72, 0x6b, 0x12, 0x1c, 0x2e,
+	0x65, 0x4a, 0x6f, 0x62, 0x73, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x42, 0x0a,
+	0x07, 0x47, 0x65, 0x74, 0x4a, 0x6f, 0x62, 0x73, 0x12, 0x19, 0x2e, 0x62, 0x65, 0x65, 0x72, 0x65,
+	0x6d, 0x6f, 0x74, 0x65, 0x2e, 0x47, 0x65, 0x74, 0x4a, 0x6f, 0x62, 0x73, 0x52, 0x65, 0x71, 0x75,
+	0x65, 0x73, 0x74, 0x1a, 0x1a, 0x2e, 0x62, 0x65, 0x65, 0x72, 0x65, 0x6d, 0x6f, 0x74, 0x65, 0x2e,
+	0x47, 0x65, 0x74, 0x4a, 0x6f, 0x62, 0x73, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x30,
+	0x01, 0x12, 0x49, 0x0a, 0x0a, 0x55, 0x70, 0x64, 0x61, 0x74, 0x65, 0x57, 0x6f, 0x72, 0x6b, 0x12,
+	0x1c, 0x2e, 0x62, 0x65, 0x65, 0x72, 0x65, 0x6d, 0x6f, 0x74, 0x65, 0x2e, 0x55, 0x70, 0x64, 0x61,
+	0x74, 0x65, 0x57, 0x6f, 0x72, 0x6b, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x1d, 0x2e,
 	0x62, 0x65, 0x65, 0x72, 0x65, 0x6d, 0x6f, 0x74, 0x65, 0x2e, 0x55, 0x70, 0x64, 0x61, 0x74, 0x65,
-	0x57, 0x6f, 0x72, 0x6b, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x1d, 0x2e, 0x62, 0x65,
-	0x65, 0x72, 0x65, 0x6d, 0x6f, 0x74, 0x65, 0x2e, 0x55, 0x70, 0x64, 0x61, 0x74, 0x65, 0x57, 0x6f,
-	0x72, 0x6b, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x4f, 0x0a, 0x0c, 0x47, 0x65,
-	0x74, 0x52, 0x53, 0x54, 0x43, 0x6f, 0x6e, 0x66, 0x69, 0x67, 0x12, 0x1e, 0x2e, 0x62, 0x65, 0x65,
-	0x72, 0x65, 0x6d, 0x6f, 0x74, 0x65, 0x2e, 0x47, 0x65, 0x74, 0x52, 0x53, 0x54, 0x43, 0x6f, 0x6e,
-	0x66, 0x69, 0x67, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x1f, 0x2e, 0x62, 0x65, 0x65,
-	0x72, 0x65, 0x6d, 0x6f, 0x74, 0x65, 0x2e, 0x47, 0x65, 0x74, 0x52, 0x53, 0x54, 0x43, 0x6f, 0x6e,
-	0x66, 0x69, 0x67, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x58, 0x0a, 0x0f, 0x47,
-	0x65, 0x74, 0x53, 0x74, 0x75, 0x62, 0x43, 0x6f, 0x6e, 0x74, 0x65, 0x6e, 0x74, 0x73, 0x12, 0x21,
-	0x2e, 0x62, 0x65, 0x65, 0x72, 0x65, 0x6d, 0x6f, 0x74, 0x65, 0x2e, 0x47, 0x65, 0x74, 0x53, 0x74,
-	0x75, 0x62, 0x43, 0x6f, 0x6e, 0x74, 0x65, 0x6e, 0x74, 0x73, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73,
-	0x74, 0x1a, 0x22, 0x2e, 0x62, 0x65, 0x65, 0x72, 0x65, 0x6d, 0x6f, 0x74, 0x65, 0x2e, 0x47, 0x65,
-	0x74, 0x53, 0x74, 0x75, 0x62, 0x43, 0x6f, 0x6e, 0x74, 0x65, 0x6e, 0x74, 0x73, 0x52, 0x65, 0x73,
-	0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x4e, 0x0a, 0x0f, 0x47, 0x65, 0x74, 0x43, 0x61, 0x70, 0x61,
-	0x62, 0x69, 0x6c, 0x69, 0x74, 0x69, 0x65, 0x73, 0x12, 0x1c, 0x2e, 0x66, 0x6c, 0x65, 0x78, 0x2e,
+	0x57, 0x6f, 0x72, 0x6b, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x4f, 0x0a, 0x0c,
+	0x47, 0x65, 0x74, 0x52, 0x53, 0x54, 0x43, 0x6f, 0x6e, 0x66, 0x69, 0x67, 0x12, 0x1e, 0x2e, 0x62,
+	0x65, 0x65, 0x72, 0x65, 0x6d, 0x6f, 0x74, 0x65, 0x2e, 0x47, 0x65, 0x74, 0x52, 0x53, 0x54, 0x43,
+	0x6f, 0x6e, 0x66, 0x69, 0x67, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x1f, 0x2e, 0x62,
+	0x65, 0x65, 0x72, 0x65, 0x6d, 0x6f, 0x74, 0x65, 0x2e, 0x47, 0x65, 0x74, 0x52, 0x53, 0x54, 0x43,
+	0x6f, 0x6e, 0x66, 0x69, 0x67, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x58, 0x0a,
+	0x0f, 0x47, 0x65, 0x74, 0x53, 0x74, 0x75, 0x62, 0x43, 0x6f, 0x6e, 0x74, 0x65, 0x6e, 0x74, 0x73,
+	0x12, 0x21, 0x2e, 0x62, 0x65, 0x65, 0x72, 0x65, 0x6d, 0x6f, 0x74, 0x65, 0x2e, 0x47, 0x65, 0x74,
+	0x53, 0x74, 0x75, 0x62, 0x43, 0x6f, 0x6e, 0x74, 0x65, 0x6e, 0x74, 0x73, 0x52, 0x65, 0x71, 0x75,
+	0x65, 0x73, 0x74, 0x1a, 0x22, 0x2e, 0x62, 0x65, 0x65, 0x72, 0x65, 0x6d, 0x6f, 0x74, 0x65, 0x2e,
+	0x47, 0x65, 0x74, 0x53, 0x74, 0x75, 0x62, 0x43, 0x6f, 0x6e, 0x74, 0x65, 0x6e, 0x74, 0x73, 0x52,
+	0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x4e, 0x0a, 0x0f, 0x47, 0x65, 0x74, 0x43, 0x61,
+	0x70, 0x61, 0x62, 0x69, 0x6c, 0x69, 0x74, 0x69, 0x65, 0x73, 0x12, 0x1c, 0x2e, 0x66, 0x6c, 0x65,
+	0x78, 0x2e, 0x47, 0x65, 0x74, 0x43, 0x61, 0x70, 0x61, 0x62, 0x69, 0x6c, 0x69, 0x74, 0x69, 0x65,
+	0x73, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x1d, 0x2e, 0x66, 0x6c, 0x65, 0x78, 0x2e,
 	0x47, 0x65, 0x74, 0x43, 0x61, 0x70, 0x61, 0x62, 0x69, 0x6c, 0x69, 0x74, 0x69, 0x65, 0x73, 0x52,
-	0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x1d, 0x2e, 0x66, 0x6c, 0x65, 0x78, 0x2e, 0x47, 0x65,
-	0x74, 0x43, 0x61, 0x70, 0x61, 0x62, 0x69, 0x6c, 0x69, 0x74, 0x69, 0x65, 0x73, 0x52, 0x65, 0x73,
-	0x70, 0x6f, 0x6e, 0x73, 0x65, 0x42, 0x2c, 0x5a, 0x2a, 0x67, 0x69, 0x74, 0x68, 0x75, 0x62, 0x2e,
-	0x63, 0x6f, 0x6d, 0x2f, 0x74, 0x68, 0x69, 0x6e, 0x6b, 0x70, 0x61, 0x72, 0x71, 0x2f, 0x70, 0x72,
-	0x6f, 0x74, 0x6f, 0x62, 0x75, 0x66, 0x2f, 0x67, 0x6f, 0x2f, 0x62, 0x65, 0x65, 0x72, 0x65, 0x6d,
-	0x6f, 0x74, 0x65, 0x62, 0x06, 0x70, 0x72, 0x6f, 0x74, 0x6f, 0x33,
+	0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x46, 0x0a, 0x09, 0x43, 0x72, 0x65, 0x61, 0x74,
+	0x65, 0x52, 0x53, 0x54, 0x12, 0x1b, 0x2e, 0x62, 0x65, 0x65, 0x72, 0x65, 0x6d, 0x6f, 0x74, 0x65,
+	0x2e, 0x43, 0x72, 0x65, 0x61, 0x74, 0x65, 0x52, 0x53, 0x54, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73,
+	0x74, 0x1a, 0x1c, 0x2e, 0x62, 0x65, 0x65, 0x72, 0x65, 0x6d, 0x6f, 0x74, 0x65, 0x2e, 0x43, 0x72,
+	0x65, 0x61, 0x74, 0x65, 0x52, 0x53, 0x54, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12,
+	0x46, 0x0a, 0x09, 0x55, 0x70, 0x64, 0x61, 0x74, 0x65, 0x52, 0x53, 0x54, 0x12, 0x1b, 0x2e, 0x62,
+	0x65, 0x65, 0x72, 0x65, 0x6d, 0x6f, 0x74, 0x65, 0x2e, 0x55, 0x70, 0x64, 0x61, 0x74, 0x65, 0x52,
+	0x53, 0x54, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x1c, 0x2e, 0x62, 0x65, 0x65, 0x72,
+	0x65, 0x6d, 0x6f, 0x74, 0x65, 0x2e, 0x55, 0x70, 0x64, 0x61, 0x74, 0x65, 0x52, 0x53, 0x54, 0x52,
+	0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x46, 0x0a, 0x09, 0x44, 0x65, 0x6c, 0x65, 0x74,
+	0x65, 0x52, 0x53, 0x54, 0x12, 0x1b, 0x2e, 0x62, 0x65, 0x65, 0x72, 0x65, 0x6d, 0x6f, 0x74, 0x65,
+	0x2e, 0x44, 0x65, 0x6c, 0x65, 0x74, 0x65, 0x52, 0x53, 0x54, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73,
+	0x74, 0x1a, 0x1c, 0x2e, 0x62, 0x65, 0x65, 0x72, 0x65, 0x6d, 0x6f, 0x74, 0x65, 0x2e, 0x44, 0x65,
+	0x6c, 0x65, 0x74, 0x65, 0x52, 0x53, 0x54, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12,
+	0x5b, 0x0a, 0x10, 0x43, 0x72, 0x65, 0x61, 0x74, 0x65, 0x52, 0x53, 0x54, 0x42, 0x61, 0x63, 0x6b,
+	0x65, 0x6e, 0x64, 0x12, 0x22, 0x2e, 0x62, 0x65, 0x65, 0x72, 0x65, 0x6d, 0x6f, 0x74, 0x65, 0x2e,
+	0x43, 0x72, 0x65, 0x61, 0x74, 0x65, 0x52, 0x53, 0x54, 0x42, 0x61, 0x63, 0x6b, 0x65, 0x6e, 0x64,
+	0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x23, 0x2e, 0x62, 0x65, 0x65, 0x72, 0x65, 0x6d,
+	0x6f, 0x74, 0x65, 0x2e, 0x43, 0x72, 0x65, 0x61, 0x74, 0x65, 0x52, 0x53, 0x54, 0x42, 0x61, 0x63,
+	0x6b, 0x65, 0x6e, 0x64, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x5b, 0x0a, 0x10,
+	0x55, 0x70, 0x64, 0x61, 0x74, 0x65, 0x52, 0x53, 0x54, 0x42, 0x61, 0x63, 0x6b, 0x65, 0x6e, 0x64,
+	0x12, 0x22, 0x2e, 0x62, 0x65, 0x65, 0x72, 0x65, 0x6d, 0x6f, 0x74, 0x65, 0x2e, 0x55, 0x70, 0x64,
+	0x61, 0x74, 0x65, 0x52, 0x53, 0x54, 0x42, 0x61, 0x63, 0x6b, 0x65, 0x6e, 0x64, 0x52, 0x65, 0x71,
+	0x75, 0x65, 0x73, 0x74, 0x1a, 0x23, 0x2e, 0x62, 0x65, 0x65, 0x72, 0x65, 0x6d, 0x6f, 0x74, 0x65,
+	0x2e, 0x55, 0x70, 0x64, 0x61, 0x74, 0x65, 0x52, 0x53, 0x54, 0x42, 0x61, 0x63, 0x6b, 0x65, 0x6e,
+	0x64, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x5b, 0x0a, 0x10, 0x44, 0x65, 0x6c,
+	0x65, 0x74, 0x65, 0x52, 0x53, 0x54, 0x42, 0x61, 0x63, 0x6b, 0x65, 0x6e, 0x64, 0x12, 0x22, 0x2e,
+	0x62, 0x65, 0x65, 0x72, 0x65, 0x6d, 0x6f, 0x74, 0x65, 0x2e, 0x44, 0x65, 0x6c, 0x65, 0x74, 0x65,
+	0x52, 0x53, 0x54, 0x42, 0x61, 0x63, 0x6b, 0x65, 0x6e, 0x64, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73,
+	0x74, 0x1a, 0x23, 0x2e, 0x62, 0x65, 0x65, 0x72, 0x65, 0x6d, 0x6f, 0x74, 0x65, 0x2e, 0x44, 0x65,
+	0x6c, 0x65, 0x74, 0x65, 0x52, 0x53, 0x54, 0x42, 0x61, 0x63, 0x6b, 0x65, 0x6e, 0x64, 0x52, 0x65,
+	0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x5b, 0x0a, 0x10, 0x56, 0x65, 0x72, 0x69, 0x66, 0x79,
+	0x52, 0x53, 0x54, 0x42, 0x61, 0x63, 0x6b, 0x65, 0x6e, 0x64, 0x12, 0x22, 0x2e, 0x62, 0x65, 0x65,
+	0x72, 0x65, 0x6d, 0x6f, 0x74, 0x65, 0x2e, 0x56, 0x65, 0x72, 0x69, 0x66, 0x79, 0x52, 0x53, 0x54,
+	0x42, 0x61, 0x63, 0x6b, 0x65, 0x6e, 0x64, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x23,
+	0x2e, 0x62, 0x65, 0x65, 0x72, 0x65, 0x6d, 0x6f, 0x74, 0x65, 0x2e, 0x56, 0x65, 0x72, 0x69, 0x66,
+	0x79, 0x52, 0x53, 0x54, 0x42, 0x61, 0x63, 0x6b, 0x65, 0x6e, 0x64, 0x52, 0x65, 0x73, 0x70, 0x6f,
+	0x6e, 0x73, 0x65, 0x12, 0x58, 0x0a, 0x0f, 0x41, 0x64, 0x6f, 0x70, 0x74, 0x52, 0x53, 0x54, 0x42,
+	0x75, 0x63, 0x6b, 0x65, 0x74, 0x73, 0x12, 0x21, 0x2e, 0x62, 0x65, 0x65, 0x72, 0x65, 0x6d, 0x6f,
+	0x74, 0x65, 0x2e, 0x41, 0x64, 0x6f, 0x70, 0x74, 0x52, 0x53, 0x54, 0x42, 0x75, 0x63, 0x6b, 0x65,
+	0x74, 0x73, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x22, 0x2e, 0x62, 0x65, 0x65, 0x72,
+	0x65, 0x6d, 0x6f, 0x74, 0x65, 0x2e, 0x41, 0x64, 0x6f, 0x70, 0x74, 0x52, 0x53, 0x54, 0x42, 0x75,
+	0x63, 0x6b, 0x65, 0x74, 0x73, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x42, 0x2c, 0x5a,
+	0x2a, 0x67, 0x69, 0x74, 0x68, 0x75, 0x62, 0x2e, 0x63, 0x6f, 0x6d, 0x2f, 0x74, 0x68, 0x69, 0x6e,
+	0x6b, 0x70, 0x61, 0x72, 0x71, 0x2f, 0x70, 0x72, 0x6f, 0x74, 0x6f, 0x62, 0x75, 0x66, 0x2f, 0x67,
+	0x6f, 0x2f, 0x62, 0x65, 0x65, 0x72, 0x65, 0x6d, 0x6f, 0x74, 0x65, 0x62, 0x06, 0x70, 0x72, 0x6f,
+	0x74, 0x6f, 0x33,
 }
 
-var file_beeremote_proto_enumTypes = make([]protoimpl.EnumInfo, 5)
-var file_beeremote_proto_msgTypes = make([]protoimpl.MessageInfo, 22)
+var file_beeremote_proto_enumTypes = make([]protoimpl.EnumInfo, 9)
+var file_beeremote_proto_msgTypes = make([]protoimpl.MessageInfo, 47)
 var file_beeremote_proto_goTypes = []any{
-	(SubmitJobResponse_ResponseStatus)(0),  // 0: beeremote.SubmitJobResponse.ResponseStatus
-	(JobRequest_ReservationAction)(0),      // 1: beeremote.JobRequest.ReservationAction
-	(JobRequest_GenerationStatus_State)(0), // 2: beeremote.JobRequest.GenerationStatus.State
-	(Job_State)(0),                         // 3: beeremote.Job.State
-	(UpdateJobsRequest_NewState)(0),        // 4: beeremote.UpdateJobsRequest.NewState
-	(*SubmitJobRequest)(nil),               // 5: beeremote.SubmitJobRequest
-	(*SubmitJobResponse)(nil),              // 6: beeremote.SubmitJobResponse
-	(*JobRequest)(nil),                     // 7: beeremote.JobRequest
-	(*Job)(nil),                            // 8: beeremote.Job
-	(*JobResult)(nil),                      // 9: beeremote.JobResult
-	(*UpdatePathsRequest)(nil),             // 10: beeremote.UpdatePathsRequest
-	(*UpdatePathsResponse)(nil),            // 11: beeremote.UpdatePathsResponse
-	(*UpdateJobsRequest)(nil),              // 12: beeremote.UpdateJobsRequest
-	(*UpdateJobsResponse)(nil),             // 13: beeremote.UpdateJobsResponse
-	(*GetJobsRequest)(nil),                 // 14: beeremote.GetJobsRequest
-	(*GetJobsResponse)(nil),                // 15: beeremote.GetJobsResponse
-	(*UpdateWorkRequest)(nil),              // 16: beeremote.UpdateWorkRequest
-	(*UpdateWorkResponse)(nil),             // 17: beeremote.UpdateWorkResponse
-	(*GetRSTConfigRequest)(nil),            // 18: beeremote.GetRSTConfigRequest
-	(*GetRSTConfigResponse)(nil),           // 19: beeremote.GetRSTConfigResponse
-	(*GetStubContentsRequest)(nil),         // 20: beeremote.GetStubContentsRequest
-	(*GetStubContentsResponse)(nil),        // 21: beeremote.GetStubContentsResponse
-	(*JobRequest_GenerationStatus)(nil),    // 22: beeremote.JobRequest.GenerationStatus
-	(*Job_Status)(nil),                     // 23: beeremote.Job.Status
-	(*JobResult_WorkResult)(nil),           // 24: beeremote.JobResult.WorkResult
-	nil,                                    // 25: beeremote.UpdateJobsRequest.RemoteTargetsEntry
-	(*GetJobsRequest_QueryIdAndPath)(nil),  // 26: beeremote.GetJobsRequest.QueryIdAndPath
-	(*flex.SyncJob)(nil),                   // 27: flex.SyncJob
-	(*flex.MockJob)(nil),                   // 28: flex.MockJob
-	(*flex.BuilderJob)(nil),                // 29: flex.BuilderJob
-	(flex.RestorePolicy)(0),                // 30: flex.RestorePolicy
-	(*flex.BulkJobRequestInfo)(nil),        // 31: flex.BulkJobRequestInfo
-	(*timestamppb.Timestamp)(nil),          // 32: google.protobuf.Timestamp
-	(*flex.WorkRequest)(nil),               // 33: flex.WorkRequest
-	(*flex.Work)(nil),                      // 34: flex.Work
-	(*flex.RemoteStorageTarget)(nil),       // 35: flex.RemoteStorageTarget
-	(*flex.GetCapabilitiesRequest)(nil),    // 36: flex.GetCapabilitiesRequest
-	(*flex.GetCapabilitiesResponse)(nil),   // 37: flex.GetCapabilitiesResponse
+	(SubmitJobResponse_ResponseStatus)(0),       // 0: beeremote.SubmitJobResponse.ResponseStatus
+	(JobRequest_ReservationAction)(0),           // 1: beeremote.JobRequest.ReservationAction
+	(JobRequest_GenerationStatus_State)(0),      // 2: beeremote.JobRequest.GenerationStatus.State
+	(Job_State)(0),                              // 3: beeremote.Job.State
+	(UpdateJobsRequest_NewState)(0),             // 4: beeremote.UpdateJobsRequest.NewState
+	(VerifyRSTBackendResponse_Outcome)(0),       // 5: beeremote.VerifyRSTBackendResponse.Outcome
+	(BucketChanges_Versioning)(0),               // 6: beeremote.BucketChanges.Versioning
+	(BucketResult_Action)(0),                    // 7: beeremote.BucketResult.Action
+	(ApplyResult_Outcome)(0),                    // 8: beeremote.ApplyResult.Outcome
+	(*SubmitJobRequest)(nil),                    // 9: beeremote.SubmitJobRequest
+	(*SubmitJobResponse)(nil),                   // 10: beeremote.SubmitJobResponse
+	(*JobRequest)(nil),                          // 11: beeremote.JobRequest
+	(*Job)(nil),                                 // 12: beeremote.Job
+	(*JobResult)(nil),                           // 13: beeremote.JobResult
+	(*UpdatePathsRequest)(nil),                  // 14: beeremote.UpdatePathsRequest
+	(*UpdatePathsResponse)(nil),                 // 15: beeremote.UpdatePathsResponse
+	(*UpdateJobsRequest)(nil),                   // 16: beeremote.UpdateJobsRequest
+	(*UpdateJobsResponse)(nil),                  // 17: beeremote.UpdateJobsResponse
+	(*GetJobsRequest)(nil),                      // 18: beeremote.GetJobsRequest
+	(*GetJobsResponse)(nil),                     // 19: beeremote.GetJobsResponse
+	(*UpdateWorkRequest)(nil),                   // 20: beeremote.UpdateWorkRequest
+	(*UpdateWorkResponse)(nil),                  // 21: beeremote.UpdateWorkResponse
+	(*GetRSTConfigRequest)(nil),                 // 22: beeremote.GetRSTConfigRequest
+	(*GetRSTConfigResponse)(nil),                // 23: beeremote.GetRSTConfigResponse
+	(*DeletedRST)(nil),                          // 24: beeremote.DeletedRST
+	(*CreateRSTRequest)(nil),                    // 25: beeremote.CreateRSTRequest
+	(*CreateRSTResponse)(nil),                   // 26: beeremote.CreateRSTResponse
+	(*UpdateRSTRequest)(nil),                    // 27: beeremote.UpdateRSTRequest
+	(*UpdateRSTResponse)(nil),                   // 28: beeremote.UpdateRSTResponse
+	(*DeleteRSTRequest)(nil),                    // 29: beeremote.DeleteRSTRequest
+	(*DeleteRSTResponse)(nil),                   // 30: beeremote.DeleteRSTResponse
+	(*CreateRSTBackendRequest)(nil),             // 31: beeremote.CreateRSTBackendRequest
+	(*CreateRSTBackendResponse)(nil),            // 32: beeremote.CreateRSTBackendResponse
+	(*UpdateRSTBackendRequest)(nil),             // 33: beeremote.UpdateRSTBackendRequest
+	(*UpdateRSTBackendResponse)(nil),            // 34: beeremote.UpdateRSTBackendResponse
+	(*DeleteRSTBackendRequest)(nil),             // 35: beeremote.DeleteRSTBackendRequest
+	(*DeleteRSTBackendResponse)(nil),            // 36: beeremote.DeleteRSTBackendResponse
+	(*VerifyRSTBackendRequest)(nil),             // 37: beeremote.VerifyRSTBackendRequest
+	(*VerifyRSTBackendResponse)(nil),            // 38: beeremote.VerifyRSTBackendResponse
+	(*BucketChanges)(nil),                       // 39: beeremote.BucketChanges
+	(*BucketResult)(nil),                        // 40: beeremote.BucketResult
+	(*AdoptRSTBucketsRequest)(nil),              // 41: beeremote.AdoptRSTBucketsRequest
+	(*AdoptRSTBucketsResponse)(nil),             // 42: beeremote.AdoptRSTBucketsResponse
+	(*ApplyResult)(nil),                         // 43: beeremote.ApplyResult
+	(*GetStubContentsRequest)(nil),              // 44: beeremote.GetStubContentsRequest
+	(*GetStubContentsResponse)(nil),             // 45: beeremote.GetStubContentsResponse
+	(*JobRequest_GenerationStatus)(nil),         // 46: beeremote.JobRequest.GenerationStatus
+	(*Job_Status)(nil),                          // 47: beeremote.Job.Status
+	(*JobResult_WorkResult)(nil),                // 48: beeremote.JobResult.WorkResult
+	nil,                                         // 49: beeremote.UpdateJobsRequest.RemoteTargetsEntry
+	(*GetJobsRequest_QueryIdAndPath)(nil),       // 50: beeremote.GetJobsRequest.QueryIdAndPath
+	(*VerifyRSTBackendResponse_HostResult)(nil), // 51: beeremote.VerifyRSTBackendResponse.HostResult
+	nil,                                     // 52: beeremote.BucketChanges.SetTagsEntry
+	(*AdoptRSTBucketsResponse_Adopted)(nil), // 53: beeremote.AdoptRSTBucketsResponse.Adopted
+	(*AdoptRSTBucketsResponse_Skipped)(nil), // 54: beeremote.AdoptRSTBucketsResponse.Skipped
+	(*ApplyResult_NodeResult)(nil),          // 55: beeremote.ApplyResult.NodeResult
+	(*flex.SyncJob)(nil),                    // 56: flex.SyncJob
+	(*flex.MockJob)(nil),                    // 57: flex.MockJob
+	(*flex.BuilderJob)(nil),                 // 58: flex.BuilderJob
+	(flex.RestorePolicy)(0),                 // 59: flex.RestorePolicy
+	(*flex.BulkJobRequestInfo)(nil),         // 60: flex.BulkJobRequestInfo
+	(*timestamppb.Timestamp)(nil),           // 61: google.protobuf.Timestamp
+	(*flex.WorkRequest)(nil),                // 62: flex.WorkRequest
+	(*flex.Work)(nil),                       // 63: flex.Work
+	(*flex.RemoteStorageTarget)(nil),        // 64: flex.RemoteStorageTarget
+	(*flex.GetCapabilitiesRequest)(nil),     // 65: flex.GetCapabilitiesRequest
+	(*flex.GetCapabilitiesResponse)(nil),    // 66: flex.GetCapabilitiesResponse
 }
 var file_beeremote_proto_depIdxs = []int32{
-	7,  // 0: beeremote.SubmitJobRequest.request:type_name -> beeremote.JobRequest
-	9,  // 1: beeremote.SubmitJobResponse.result:type_name -> beeremote.JobResult
+	11, // 0: beeremote.SubmitJobRequest.request:type_name -> beeremote.JobRequest
+	13, // 1: beeremote.SubmitJobResponse.result:type_name -> beeremote.JobResult
 	0,  // 2: beeremote.SubmitJobResponse.status:type_name -> beeremote.SubmitJobResponse.ResponseStatus
-	27, // 3: beeremote.JobRequest.sync:type_name -> flex.SyncJob
-	28, // 4: beeremote.JobRequest.mock:type_name -> flex.MockJob
-	29, // 5: beeremote.JobRequest.builder:type_name -> flex.BuilderJob
-	22, // 6: beeremote.JobRequest.generation_status:type_name -> beeremote.JobRequest.GenerationStatus
-	30, // 7: beeremote.JobRequest.restore_policy:type_name -> flex.RestorePolicy
-	31, // 8: beeremote.JobRequest.bulk_info:type_name -> flex.BulkJobRequestInfo
+	56, // 3: beeremote.JobRequest.sync:type_name -> flex.SyncJob
+	57, // 4: beeremote.JobRequest.mock:type_name -> flex.MockJob
+	58, // 5: beeremote.JobRequest.builder:type_name -> flex.BuilderJob
+	46, // 6: beeremote.JobRequest.generation_status:type_name -> beeremote.JobRequest.GenerationStatus
+	59, // 7: beeremote.JobRequest.restore_policy:type_name -> flex.RestorePolicy
+	60, // 8: beeremote.JobRequest.bulk_info:type_name -> flex.BulkJobRequestInfo
 	1,  // 9: beeremote.JobRequest.reservation:type_name -> beeremote.JobRequest.ReservationAction
-	7,  // 10: beeremote.Job.request:type_name -> beeremote.JobRequest
-	32, // 11: beeremote.Job.created:type_name -> google.protobuf.Timestamp
-	23, // 12: beeremote.Job.status:type_name -> beeremote.Job.Status
-	32, // 13: beeremote.Job.start_mtime:type_name -> google.protobuf.Timestamp
-	32, // 14: beeremote.Job.stop_mtime:type_name -> google.protobuf.Timestamp
+	11, // 10: beeremote.Job.request:type_name -> beeremote.JobRequest
+	61, // 11: beeremote.Job.created:type_name -> google.protobuf.Timestamp
+	47, // 12: beeremote.Job.status:type_name -> beeremote.Job.Status
+	61, // 13: beeremote.Job.start_mtime:type_name -> google.protobuf.Timestamp
+	61, // 14: beeremote.Job.stop_mtime:type_name -> google.protobuf.Timestamp
 	0,  // 15: beeremote.Job.submit_status:type_name -> beeremote.SubmitJobResponse.ResponseStatus
-	8,  // 16: beeremote.JobResult.job:type_name -> beeremote.Job
-	33, // 17: beeremote.JobResult.work_requests:type_name -> flex.WorkRequest
-	24, // 18: beeremote.JobResult.work_results:type_name -> beeremote.JobResult.WorkResult
-	12, // 19: beeremote.UpdatePathsRequest.requested_update:type_name -> beeremote.UpdateJobsRequest
-	13, // 20: beeremote.UpdatePathsResponse.update_result:type_name -> beeremote.UpdateJobsResponse
-	25, // 21: beeremote.UpdateJobsRequest.remote_targets:type_name -> beeremote.UpdateJobsRequest.RemoteTargetsEntry
+	12, // 16: beeremote.JobResult.job:type_name -> beeremote.Job
+	62, // 17: beeremote.JobResult.work_requests:type_name -> flex.WorkRequest
+	48, // 18: beeremote.JobResult.work_results:type_name -> beeremote.JobResult.WorkResult
+	16, // 19: beeremote.UpdatePathsRequest.requested_update:type_name -> beeremote.UpdateJobsRequest
+	17, // 20: beeremote.UpdatePathsResponse.update_result:type_name -> beeremote.UpdateJobsResponse
+	49, // 21: beeremote.UpdateJobsRequest.remote_targets:type_name -> beeremote.UpdateJobsRequest.RemoteTargetsEntry
 	4,  // 22: beeremote.UpdateJobsRequest.new_state:type_name -> beeremote.UpdateJobsRequest.NewState
-	9,  // 23: beeremote.UpdateJobsResponse.results:type_name -> beeremote.JobResult
-	26, // 24: beeremote.GetJobsRequest.by_job_id_and_path:type_name -> beeremote.GetJobsRequest.QueryIdAndPath
-	9,  // 25: beeremote.GetJobsResponse.results:type_name -> beeremote.JobResult
-	34, // 26: beeremote.UpdateWorkRequest.work:type_name -> flex.Work
-	35, // 27: beeremote.GetRSTConfigResponse.rsts:type_name -> flex.RemoteStorageTarget
-	2,  // 28: beeremote.JobRequest.GenerationStatus.state:type_name -> beeremote.JobRequest.GenerationStatus.State
-	3,  // 29: beeremote.Job.Status.state:type_name -> beeremote.Job.State
-	32, // 30: beeremote.Job.Status.updated:type_name -> google.protobuf.Timestamp
-	34, // 31: beeremote.JobResult.WorkResult.work:type_name -> flex.Work
-	5,  // 32: beeremote.BeeRemote.SubmitJob:input_type -> beeremote.SubmitJobRequest
-	10, // 33: beeremote.BeeRemote.UpdatePaths:input_type -> beeremote.UpdatePathsRequest
-	12, // 34: beeremote.BeeRemote.UpdateJobs:input_type -> beeremote.UpdateJobsRequest
-	14, // 35: beeremote.BeeRemote.GetJobs:input_type -> beeremote.GetJobsRequest
-	16, // 36: beeremote.BeeRemote.UpdateWork:input_type -> beeremote.UpdateWorkRequest
-	18, // 37: beeremote.BeeRemote.GetRSTConfig:input_type -> beeremote.GetRSTConfigRequest
-	20, // 38: beeremote.BeeRemote.GetStubContents:input_type -> beeremote.GetStubContentsRequest
-	36, // 39: beeremote.BeeRemote.GetCapabilities:input_type -> flex.GetCapabilitiesRequest
-	6,  // 40: beeremote.BeeRemote.SubmitJob:output_type -> beeremote.SubmitJobResponse
-	11, // 41: beeremote.BeeRemote.UpdatePaths:output_type -> beeremote.UpdatePathsResponse
-	13, // 42: beeremote.BeeRemote.UpdateJobs:output_type -> beeremote.UpdateJobsResponse
-	15, // 43: beeremote.BeeRemote.GetJobs:output_type -> beeremote.GetJobsResponse
-	17, // 44: beeremote.BeeRemote.UpdateWork:output_type -> beeremote.UpdateWorkResponse
-	19, // 45: beeremote.BeeRemote.GetRSTConfig:output_type -> beeremote.GetRSTConfigResponse
-	21, // 46: beeremote.BeeRemote.GetStubContents:output_type -> beeremote.GetStubContentsResponse
-	37, // 47: beeremote.BeeRemote.GetCapabilities:output_type -> flex.GetCapabilitiesResponse
-	40, // [40:48] is the sub-list for method output_type
-	32, // [32:40] is the sub-list for method input_type
-	32, // [32:32] is the sub-list for extension type_name
-	32, // [32:32] is the sub-list for extension extendee
-	0,  // [0:32] is the sub-list for field type_name
+	13, // 23: beeremote.UpdateJobsResponse.results:type_name -> beeremote.JobResult
+	50, // 24: beeremote.GetJobsRequest.by_job_id_and_path:type_name -> beeremote.GetJobsRequest.QueryIdAndPath
+	13, // 25: beeremote.GetJobsResponse.results:type_name -> beeremote.JobResult
+	63, // 26: beeremote.UpdateWorkRequest.work:type_name -> flex.Work
+	64, // 27: beeremote.GetRSTConfigResponse.rsts:type_name -> flex.RemoteStorageTarget
+	24, // 28: beeremote.GetRSTConfigResponse.deleted:type_name -> beeremote.DeletedRST
+	64, // 29: beeremote.GetRSTConfigResponse.backends:type_name -> flex.RemoteStorageTarget
+	64, // 30: beeremote.GetRSTConfigResponse.definitions:type_name -> flex.RemoteStorageTarget
+	61, // 31: beeremote.DeletedRST.deleted_at:type_name -> google.protobuf.Timestamp
+	64, // 32: beeremote.CreateRSTRequest.rst:type_name -> flex.RemoteStorageTarget
+	39, // 33: beeremote.CreateRSTRequest.bucket:type_name -> beeremote.BucketChanges
+	64, // 34: beeremote.CreateRSTResponse.rst:type_name -> flex.RemoteStorageTarget
+	43, // 35: beeremote.CreateRSTResponse.apply:type_name -> beeremote.ApplyResult
+	64, // 36: beeremote.CreateRSTResponse.effective:type_name -> flex.RemoteStorageTarget
+	40, // 37: beeremote.CreateRSTResponse.bucket:type_name -> beeremote.BucketResult
+	64, // 38: beeremote.UpdateRSTRequest.rst:type_name -> flex.RemoteStorageTarget
+	64, // 39: beeremote.UpdateRSTRequest.expected:type_name -> flex.RemoteStorageTarget
+	43, // 40: beeremote.UpdateRSTResponse.apply:type_name -> beeremote.ApplyResult
+	64, // 41: beeremote.UpdateRSTResponse.effective:type_name -> flex.RemoteStorageTarget
+	43, // 42: beeremote.DeleteRSTResponse.apply:type_name -> beeremote.ApplyResult
+	64, // 43: beeremote.CreateRSTBackendRequest.backend:type_name -> flex.RemoteStorageTarget
+	64, // 44: beeremote.CreateRSTBackendResponse.backend:type_name -> flex.RemoteStorageTarget
+	64, // 45: beeremote.UpdateRSTBackendRequest.backend:type_name -> flex.RemoteStorageTarget
+	64, // 46: beeremote.UpdateRSTBackendRequest.expected:type_name -> flex.RemoteStorageTarget
+	43, // 47: beeremote.UpdateRSTBackendResponse.apply:type_name -> beeremote.ApplyResult
+	51, // 48: beeremote.VerifyRSTBackendResponse.hosts:type_name -> beeremote.VerifyRSTBackendResponse.HostResult
+	6,  // 49: beeremote.BucketChanges.versioning:type_name -> beeremote.BucketChanges.Versioning
+	52, // 50: beeremote.BucketChanges.set_tags:type_name -> beeremote.BucketChanges.SetTagsEntry
+	7,  // 51: beeremote.BucketResult.action:type_name -> beeremote.BucketResult.Action
+	64, // 52: beeremote.AdoptRSTBucketsRequest.template:type_name -> flex.RemoteStorageTarget
+	53, // 53: beeremote.AdoptRSTBucketsResponse.adopted:type_name -> beeremote.AdoptRSTBucketsResponse.Adopted
+	54, // 54: beeremote.AdoptRSTBucketsResponse.skipped:type_name -> beeremote.AdoptRSTBucketsResponse.Skipped
+	43, // 55: beeremote.AdoptRSTBucketsResponse.apply:type_name -> beeremote.ApplyResult
+	55, // 56: beeremote.ApplyResult.nodes:type_name -> beeremote.ApplyResult.NodeResult
+	2,  // 57: beeremote.JobRequest.GenerationStatus.state:type_name -> beeremote.JobRequest.GenerationStatus.State
+	3,  // 58: beeremote.Job.Status.state:type_name -> beeremote.Job.State
+	61, // 59: beeremote.Job.Status.updated:type_name -> google.protobuf.Timestamp
+	63, // 60: beeremote.JobResult.WorkResult.work:type_name -> flex.Work
+	5,  // 61: beeremote.VerifyRSTBackendResponse.HostResult.outcome:type_name -> beeremote.VerifyRSTBackendResponse.Outcome
+	64, // 62: beeremote.AdoptRSTBucketsResponse.Adopted.rst:type_name -> flex.RemoteStorageTarget
+	64, // 63: beeremote.AdoptRSTBucketsResponse.Adopted.effective:type_name -> flex.RemoteStorageTarget
+	8,  // 64: beeremote.ApplyResult.NodeResult.outcome:type_name -> beeremote.ApplyResult.Outcome
+	9,  // 65: beeremote.BeeRemote.SubmitJob:input_type -> beeremote.SubmitJobRequest
+	14, // 66: beeremote.BeeRemote.UpdatePaths:input_type -> beeremote.UpdatePathsRequest
+	16, // 67: beeremote.BeeRemote.UpdateJobs:input_type -> beeremote.UpdateJobsRequest
+	18, // 68: beeremote.BeeRemote.GetJobs:input_type -> beeremote.GetJobsRequest
+	20, // 69: beeremote.BeeRemote.UpdateWork:input_type -> beeremote.UpdateWorkRequest
+	22, // 70: beeremote.BeeRemote.GetRSTConfig:input_type -> beeremote.GetRSTConfigRequest
+	44, // 71: beeremote.BeeRemote.GetStubContents:input_type -> beeremote.GetStubContentsRequest
+	65, // 72: beeremote.BeeRemote.GetCapabilities:input_type -> flex.GetCapabilitiesRequest
+	25, // 73: beeremote.BeeRemote.CreateRST:input_type -> beeremote.CreateRSTRequest
+	27, // 74: beeremote.BeeRemote.UpdateRST:input_type -> beeremote.UpdateRSTRequest
+	29, // 75: beeremote.BeeRemote.DeleteRST:input_type -> beeremote.DeleteRSTRequest
+	31, // 76: beeremote.BeeRemote.CreateRSTBackend:input_type -> beeremote.CreateRSTBackendRequest
+	33, // 77: beeremote.BeeRemote.UpdateRSTBackend:input_type -> beeremote.UpdateRSTBackendRequest
+	35, // 78: beeremote.BeeRemote.DeleteRSTBackend:input_type -> beeremote.DeleteRSTBackendRequest
+	37, // 79: beeremote.BeeRemote.VerifyRSTBackend:input_type -> beeremote.VerifyRSTBackendRequest
+	41, // 80: beeremote.BeeRemote.AdoptRSTBuckets:input_type -> beeremote.AdoptRSTBucketsRequest
+	10, // 81: beeremote.BeeRemote.SubmitJob:output_type -> beeremote.SubmitJobResponse
+	15, // 82: beeremote.BeeRemote.UpdatePaths:output_type -> beeremote.UpdatePathsResponse
+	17, // 83: beeremote.BeeRemote.UpdateJobs:output_type -> beeremote.UpdateJobsResponse
+	19, // 84: beeremote.BeeRemote.GetJobs:output_type -> beeremote.GetJobsResponse
+	21, // 85: beeremote.BeeRemote.UpdateWork:output_type -> beeremote.UpdateWorkResponse
+	23, // 86: beeremote.BeeRemote.GetRSTConfig:output_type -> beeremote.GetRSTConfigResponse
+	45, // 87: beeremote.BeeRemote.GetStubContents:output_type -> beeremote.GetStubContentsResponse
+	66, // 88: beeremote.BeeRemote.GetCapabilities:output_type -> flex.GetCapabilitiesResponse
+	26, // 89: beeremote.BeeRemote.CreateRST:output_type -> beeremote.CreateRSTResponse
+	28, // 90: beeremote.BeeRemote.UpdateRST:output_type -> beeremote.UpdateRSTResponse
+	30, // 91: beeremote.BeeRemote.DeleteRST:output_type -> beeremote.DeleteRSTResponse
+	32, // 92: beeremote.BeeRemote.CreateRSTBackend:output_type -> beeremote.CreateRSTBackendResponse
+	34, // 93: beeremote.BeeRemote.UpdateRSTBackend:output_type -> beeremote.UpdateRSTBackendResponse
+	36, // 94: beeremote.BeeRemote.DeleteRSTBackend:output_type -> beeremote.DeleteRSTBackendResponse
+	38, // 95: beeremote.BeeRemote.VerifyRSTBackend:output_type -> beeremote.VerifyRSTBackendResponse
+	42, // 96: beeremote.BeeRemote.AdoptRSTBuckets:output_type -> beeremote.AdoptRSTBucketsResponse
+	81, // [81:97] is the sub-list for method output_type
+	65, // [65:81] is the sub-list for method input_type
+	65, // [65:65] is the sub-list for extension type_name
+	65, // [65:65] is the sub-list for extension extendee
+	0,  // [0:65] is the sub-list for field type_name
 }
 
 func init() { file_beeremote_proto_init() }
@@ -3326,14 +6498,15 @@ func file_beeremote_proto_init() {
 		(*GetJobsRequest_ByExactPath)(nil),
 		(*GetJobsRequest_ByPathPrefix)(nil),
 	}
-	file_beeremote_proto_msgTypes[16].OneofWrappers = []any{}
+	file_beeremote_proto_msgTypes[20].OneofWrappers = []any{}
+	file_beeremote_proto_msgTypes[36].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: file_beeremote_proto_rawDesc,
-			NumEnums:      5,
-			NumMessages:   22,
+			NumEnums:      9,
+			NumMessages:   47,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

@@ -25,6 +25,34 @@ service BeeRemote {
     rpc GetRSTConfig(GetRSTConfigRequest) returns (GetRSTConfigResponse);
     rpc GetStubContents(GetStubContentsRequest) returns (GetStubContentsResponse);
     rpc GetCapabilities(flex.GetCapabilitiesRequest) returns (flex.GetCapabilitiesResponse);
+    // CreateRST, UpdateRST and DeleteRST manage the remote storage targets BeeRemote serves.
+    // BeeRemote applies each change at once, to itself and to every connected worker node, without
+    // a restart. For a type that can manage buckets, such as S3, CreateRST also creates the
+    // target's bucket in the remote store, or with adopt uses an existing one.
+    // UpdateRST and DeleteRST never change the store: a deleted target's bucket is kept.
+    rpc CreateRST(CreateRSTRequest) returns (CreateRSTResponse);
+    rpc UpdateRST(UpdateRSTRequest) returns (UpdateRSTResponse);
+    rpc DeleteRST(DeleteRSTRequest) returns (DeleteRSTResponse);
+    // CreateRSTBackend, UpdateRSTBackend and DeleteRSTBackend manage backends. A backend is the
+    // named connection to one remote store, such as an S3 endpoint and its credentials. Targets of
+    // the same type name it and inherit every value they leave unset (see
+    // flex.RemoteStorageTarget.backend). Each RST type decides which settings a backend must set,
+    // such as the S3 endpoint and keys, and which it must not set, such as the bucket. Every other
+    // setting is optional, and is a default for the targets that name the backend. A backend is
+    // not a target. It has no ID, is never sent to worker nodes as a target, and no stub or job
+    // names it. A change to a backend applies at once to every target that names it.
+    rpc CreateRSTBackend(CreateRSTBackendRequest) returns (CreateRSTBackendResponse);
+    rpc UpdateRSTBackend(UpdateRSTBackendRequest) returns (UpdateRSTBackendResponse);
+    rpc DeleteRSTBackend(DeleteRSTBackendRequest) returns (DeleteRSTBackendResponse);
+    // VerifyRSTBackend checks that a backend can reach and authenticate to its store, from
+    // BeeRemote and from every worker node. Unlike every other RST RPC, it contacts the store. It
+    // changes nothing.
+    rpc VerifyRSTBackend(VerifyRSTBackendRequest) returns (VerifyRSTBackendResponse);
+    // AdoptRSTBuckets creates one remote storage target for each bucket in a backend's store that
+    // no target uses yet. Each new target names the backend and keeps its objects in one existing
+    // bucket. BeeRemote lists the buckets, but creates, changes and deletes none. It stores every
+    // new target in one change, and applies that change to every connected worker node once.
+    rpc AdoptRSTBuckets(AdoptRSTBucketsRequest) returns (AdoptRSTBucketsResponse);
 }
 
 message SubmitJobRequest {
@@ -279,10 +307,10 @@ message UpdateJobsRequest {
     // The path with the job(s) to update. Ignored when updating multiple paths via
     // UpdatePathsRequest.
     string path = 1;
-    // Optional: Only update a single job for the specified path. If this job ID is not found for
+    // Only update a single job for the specified path. If this job ID is not found for
     // the specified path, the response will be !ok.
     optional string job_id = 2;
-    // Optional: Only update job(s) for the specified remote targets. When also filtering by job ID,
+    // Only update job(s) for the specified remote targets. When also filtering by job ID,
     // if the specified ID is not for any of these remote targets, the response will be !ok.
     map<uint32, bool> remote_targets = 3;
     // Required: The new state to set the job(s) to.
@@ -293,12 +321,15 @@ message UpdateJobsRequest {
         DELETED = 2;
     }
 
-    // Optional: Normally completed jobs are ignored when making updates so some number of completed
+    // Normally completed jobs are ignored when making updates so some number of completed
     // jobs can be automatically retained to determine when a path has been successfully
     // synchronized with an RST. If a user wants to delete a completed job, or perhaps there was
     // some bug and the user wants to go back through the steps to cancel a job to try and
     // cleanup/recover, this can be done through a force update.
     bool force_update = 4;
+    // Why the job(s) are being cancelled. It is appended to the message of each job this
+    // update moves to CANCELLED, so users can see why their job ended. Ignored for other states.
+    optional string reason = 5;
 }
 
 // UpdateJobsResponse returns the result of updating one or more job(s) for a particular path.
@@ -362,10 +393,320 @@ message UpdateWorkResponse {
 }
 
 message GetRSTConfigRequest {
+    // Also return the remote storage targets that were deleted. They are returned in deleted, never
+    // in rsts, and without their configuration.
+    bool include_deleted = 1;
+    // Also return every backend, and every target as stored, with only the values it sets itself.
+    bool include_definitions = 2;
 }
 
 message GetRSTConfigResponse {
+    // The effective configuration of every target: the values it inherits from its backend are
+    // filled in.
     repeated flex.RemoteStorageTarget rsts = 1;
+    // Set only when include_deleted was requested.
+    repeated DeletedRST deleted = 2;
+    // Set only when include_definitions was requested. Every backend as stored.
+    repeated flex.RemoteStorageTarget backends = 3;
+    // Set only when include_definitions was requested. Every target as stored, with only the values
+    // it sets itself. A client that changes a target sends this form, not the effective one, or it
+    // would copy the inherited values into the target.
+    repeated flex.RemoteStorageTarget definitions = 4;
+}
+
+// DeletedRST describes a remote storage target that was deleted. BeeRemote keeps a record of every
+// deleted target, because stubs and file metadata may still name its ID. The ID is never given to
+// another target, and a request that names it is refused with the reason recorded here.
+message DeletedRST {
+    uint32 id = 1;
+    string name = 2;
+    // The RST type, for example "s3" or "xtreemstore".
+    string type = 3;
+    // The reason given when the target was deleted. It may be empty.
+    string reason = 4;
+    google.protobuf.Timestamp deleted_at = 5;
+}
+
+message CreateRSTRequest {
+    // Required: The configuration of the new target. When rst.id is 0, BeeRemote assigns the next
+    // ID that was never used, counting deleted targets. When rst.name is empty, BeeRemote names the
+    // target "rst-<id>-<ULID>". The name only identifies the target in BeeGFS. The bucket setting
+    // is the bucket's real name in the remote store.
+    flex.RemoteStorageTarget rst = 1;
+    // Allow rst.id to be the ID of a deleted target. Without it, BeeRemote refuses that
+    // ID, because stubs, file metadata and jobs may still name it and would then refer to the new
+    // target. With it, the new target replaces the delete record.
+    bool force = 2;
+    // Use the existing bucket the target names, rather than create it. BeeRemote checks
+    // that the bucket exists and can be reached, and refuses the create with NOT_FOUND when it
+    // does not exist. Without adopt, BeeRemote creates the bucket before it stores the target, and
+    // refuses a bucket that already exists with ALREADY_EXISTS. A type that cannot manage buckets
+    // refuses adopt with INVALID_ARGUMENT. To adopt every unused bucket of a backend, use
+    // AdoptRSTBuckets: CreateRST always needs the bucket.
+    bool adopt = 3;
+    // Settings for the bucket BeeRemote creates. Refused with adopt, because adopt never
+    // changes an existing bucket. remove_tags and clear_tags are refused, because a new bucket has
+    // no tags.
+    BucketChanges bucket = 4;
+    // Store the target marked unavailable when its verify fails, instead of refusing it.
+    // A type whose create needs the store is refused anyway.
+    bool allow_unavailable = 5;
+}
+
+message CreateRSTResponse {
+    // The target as BeeRemote stored it, including the assigned ID.
+    flex.RemoteStorageTarget rst = 1;
+    ApplyResult apply = 2;
+    // The number of unfinished jobs of the deleted target whose ID was reused. They are no longer
+    // cancelled, and continue on the new target. Zero unless force reused an ID.
+    int64 reused_unfinished_jobs = 3;
+    // The target with the values it inherits from its backend filled in. Equal to rst for a target
+    // without a backend.
+    flex.RemoteStorageTarget effective = 4;
+    // What BeeRemote did with the target's bucket. Not set for a type that cannot manage buckets.
+    BucketResult bucket = 5;
+    // A note from a verify that passed, or empty.
+    string verify_note = 6;
+    // Why the verify failed, when allow_unavailable stored the target anyway, or empty.
+    string verify_error = 7;
+}
+
+message UpdateRSTRequest {
+    // Required: The full new configuration of the target that rst.id names, as stored: only the
+    // values the target sets itself, not what it inherits from its backend. The type cannot change.
+    flex.RemoteStorageTarget rst = 1;
+    // Required: The stored configuration the caller read before it made its change. BeeRemote refuses the
+    // update with ABORTED when the stored configuration no longer equals this, because someone else
+    // changed the target in between. The caller reads the target again and retries.
+    flex.RemoteStorageTarget expected = 2;
+    // Apply a change to the target's endpoint, bucket, region or partition even while
+    // unfinished jobs use the target. Without it such a change is refused with FAILED_PRECONDITION,
+    // because those jobs may refer to remote paths that the change moves somewhere else.
+    bool force = 3;
+    // Store the change marked unavailable when its verify fails, instead of refusing it.
+    // Marking a target unavailable is never verified.
+    bool allow_unavailable = 4;
+}
+
+message UpdateRSTResponse {
+    ApplyResult apply = 1;
+    // The target with the values it inherits from its backend filled in.
+    flex.RemoteStorageTarget effective = 2;
+    // A note from a verify that passed, or empty.
+    string verify_note = 3;
+    // Why the verify failed, when allow_unavailable stored the change anyway, or empty.
+    string verify_error = 4;
+}
+
+message DeleteRSTRequest {
+    // Required: The ID of the target to delete.
+    uint32 id = 1;
+    // Why the target is deleted. BeeRemote records it, appends it to the message of every
+    // job it cancels because of the delete, and returns it when a new request names the target.
+    optional string reason = 2;
+    // Only count the target's unfinished jobs, and change nothing.
+    bool dry_run = 3;
+}
+
+message DeleteRSTResponse {
+    // The number of unfinished jobs that use the target. BeeRemote does not cancel them during the
+    // delete. Each one is cancelled the next time BeeRemote or a worker node would use the target
+    // for it.
+    int64 unfinished_jobs = 1;
+    // Not set for a dry run.
+    ApplyResult apply = 2;
+}
+
+message CreateRSTBackendRequest {
+    // Required: The new backend. Its name is required and must not belong to another backend. Its
+    // id must be 0. It must not name a backend: a target names a backend, a backend names none. It
+    // must set every setting its type requires of a backend, and none its type forbids.
+    flex.RemoteStorageTarget backend = 1;
+    // Store the backend marked unavailable when its verify fails, instead of refusing it.
+    bool allow_unavailable = 2;
+}
+
+message CreateRSTBackendResponse {
+    // The backend as BeeRemote stored it. A new backend has no targets, so nothing is applied.
+    flex.RemoteStorageTarget backend = 1;
+    // A note from a verify that passed, or empty.
+    string verify_note = 2;
+    // Why the verify failed, when allow_unavailable stored the backend anyway, or empty.
+    string verify_error = 3;
+}
+
+message UpdateRSTBackendRequest {
+    // Required: The current name of the backend to update.
+    string name = 1;
+    // Required: The full new configuration of the backend. A new name renames the backend, and
+    // BeeRemote changes every target that names it in the same update. The type cannot change. The
+    // rules of CreateRSTBackendRequest.backend apply.
+    flex.RemoteStorageTarget backend = 2;
+    // Required: The configuration the caller read before it made its change. BeeRemote refuses the
+    // update with ABORTED when the stored configuration no longer equals this.
+    flex.RemoteStorageTarget expected = 3;
+    // Apply the change even when it moves where a target that names the backend keeps
+    // its objects while unfinished jobs use that target. Without it such a change is refused.
+    bool force = 4;
+    // Store the change marked unavailable when its verify fails, instead of refusing it.
+    // Marking a backend unavailable is never verified.
+    bool allow_unavailable = 5;
+}
+
+message UpdateRSTBackendResponse {
+    ApplyResult apply = 1;
+    // The IDs of the targets whose effective configuration the update changed.
+    repeated uint32 affected_targets = 2;
+    // A note from a verify that passed, or empty.
+    string verify_note = 3;
+    // Why the verify failed, when allow_unavailable stored the change anyway, or empty.
+    string verify_error = 4;
+}
+
+message DeleteRSTBackendRequest {
+    // Required: The name of the backend to delete. BeeRemote refuses the delete with
+    // FAILED_PRECONDITION while any target names the backend, and the message lists those targets.
+    // So a delete never changes a target.
+    string name = 1;
+}
+
+// DeleteRSTBackendResponse is empty. A delete never changes a target, so there is nothing to apply
+// to the worker nodes.
+message DeleteRSTBackendResponse {}
+
+message VerifyRSTBackendRequest {
+    // Required: The name of the stored backend to verify. To check a backend before it is stored,
+    // use the verify field of CreateRSTBackendRequest or UpdateRSTBackendRequest.
+    string name = 1;
+    // Was a backend that is not stored. Create and update now verify their own definition.
+    reserved 2;
+    // How long each host may take, in milliseconds. 0 means BeeRemote's default.
+    uint32 timeout_ms = 3;
+}
+
+message VerifyRSTBackendResponse {
+    // One result for BeeRemote, then one for each worker node.
+    repeated HostResult hosts = 1;
+
+    message HostResult {
+        // "remote" for BeeRemote, or the ID of a worker node.
+        string host = 1;
+        Outcome outcome = 2;
+        // Why the check failed, or a note about a check that passed.
+        string message = 3;
+    }
+
+    enum Outcome {
+        UNSPECIFIED = 0;
+        // The host reached the store, and the store accepted the backend's credentials.
+        OK = 1;
+        // The host could not reach the store, or the store rejected the credentials.
+        FAILED = 2;
+        // The worker node is not connected, so it was not asked.
+        OFFLINE = 3;
+        // The worker node is too old to verify a backend.
+        UNSUPPORTED = 4;
+    }
+}
+
+// BucketChanges is a change to the settings of a bucket in a remote store. A field left at its zero
+// value changes nothing. Each request that carries it says which fields it accepts.
+message BucketChanges {
+    // ENABLED or SUSPENDED changes the bucket's versioning. UNKNOWN leaves it. UNVERSIONED is
+    // refused, because a store cannot turn versioning off once it was enabled.
+    Versioning versioning = 1;
+    // Tags to add, or to change the value of.
+    map<string, string> set_tags = 2;
+    // Keys of the tags to remove. A key that is not set is ignored.
+    repeated string remove_tags = 3;
+    // Remove every tag before set_tags is applied.
+    bool clear_tags = 4;
+
+    enum Versioning {
+        UNKNOWN = 0;
+        // Versioning was never enabled.
+        UNVERSIONED = 1;
+        ENABLED = 2;
+        // Versioning was enabled once and is now suspended. Old versions are kept.
+        SUSPENDED = 3;
+    }
+}
+
+// BucketResult reports what a request did with the bucket of a remote storage target.
+message BucketResult {
+    // The bucket's real name in the remote store.
+    string name = 1;
+    Action action = 2;
+
+    enum Action {
+        // Nothing was done with the bucket.
+        NONE = 0;
+        // BeeRemote created the bucket, and applied any BucketChanges to it.
+        CREATED = 1;
+        // The bucket existed, and BeeRemote checked that it can be reached. Nothing was changed.
+        ADOPTED = 2;
+    }
+}
+
+message AdoptRSTBucketsRequest {
+    // Required: The configuration every new target starts from. It must name a backend whose type
+    // can manage buckets. It must not set an ID, a name or a bucket, because each new target gets
+    // its own: the next free ID, the name "rst-<id>-<ULID>", and one bucket. Every other value it
+    // sets, such as policies, applies to every new target.
+    flex.RemoteStorageTarget template = 1;
+    // Only report which buckets would be adopted and which are skipped. Nothing is
+    // stored.
+    bool dry_run = 2;
+}
+
+message AdoptRSTBucketsResponse {
+    // One entry per adopted bucket, sorted by bucket name. Each has the ID and name the target got,
+    // or would get in a dry run.
+    repeated Adopted adopted = 1;
+    // The buckets that were not adopted, because a target already uses them. Sorted by bucket name.
+    repeated Skipped skipped = 2;
+    // Not set for a dry run.
+    ApplyResult apply = 3;
+
+    message Adopted {
+        // The new target as stored, with only the values it sets itself.
+        flex.RemoteStorageTarget rst = 1;
+        // The new target with the values it inherits from its backend filled in.
+        flex.RemoteStorageTarget effective = 2;
+    }
+
+    message Skipped {
+        // The bucket's real name in the remote store.
+        string bucket = 1;
+        // The live targets whose effective configuration uses the bucket.
+        repeated uint32 live_targets = 2;
+        // The deleted targets that used the bucket. Their stubs may still name it. To bring one
+        // back, create a target with its ID, force and adopt.
+        repeated uint32 deleted_targets = 3;
+    }
+}
+
+// ApplyResult reports how a change to the remote storage targets reached the worker nodes.
+message ApplyResult {
+    repeated NodeResult nodes = 1;
+
+    message NodeResult {
+        string node_id = 1;
+        Outcome outcome = 2;
+        // Why the node rejected the change, or any other detail about the outcome.
+        string message = 3;
+    }
+
+    enum Outcome {
+        UNSPECIFIED = 0;
+        // The node applied the change.
+        APPLIED = 1;
+        // The node refused the change. BeeRemote assigns it no new work and keeps retrying with the
+        // current configuration until the node accepts it.
+        REJECTED = 2;
+        // The node is not connected. It receives the current configuration when it reconnects.
+        OFFLINE = 3;
+    }
 }
 
 message GetStubContentsRequest {
