@@ -48,6 +48,10 @@ service Management {
   rpc GetPendingKeys(GetPendingKeysRequest) returns (GetPendingKeysResponse);
   rpc ApproveKeys(ApproveKeysRequest) returns (ApproveKeysResponse);
   rpc RejectKeys(RejectKeysRequest) returns (RejectKeysResponse);
+  rpc ListIdentities(ListIdentitiesRequest) returns (ListIdentitiesResponse);
+  rpc RevokeIdentity(RevokeIdentityRequest) returns (RevokeIdentityResponse);
+  rpc ListTokens(ListTokensRequest) returns (ListTokensResponse);
+  rpc RevokeTokens(RevokeTokensRequest) returns (RevokeTokensResponse);
 }
 
 // Sets an entity alias.
@@ -669,3 +673,49 @@ message RejectKeysRequest {
   repeated string key_ids = 1;
 }
 message RejectKeysResponse {}
+
+message ListIdentitiesRequest {}
+message ListIdentitiesResponse {
+  message Identity {
+    optional int64 identity_id = 1;
+    optional string name = 2;
+    optional bool admin = 3;
+    optional bool revoked = 4;
+    repeated string key_ids = 5;
+    optional beegfs.EntityIdSet node = 6;
+    optional int64 token_id = 7;
+  }
+
+  repeated Identity identities = 1;
+}
+
+message RevokeIdentityRequest {
+  optional string key_id = 1;
+  optional int64 identity_id = 2;
+  optional beegfs.EntityIdSet node = 3;
+  optional bool unrevoke = 4;
+}
+message RevokeIdentityResponse {
+  optional int64 identity_id = 1;
+}
+
+message ListTokensRequest {}
+message ListTokensResponse {
+  message Token {
+    optional int64 token_id = 1;
+    optional GenerateIdentityTokenRequest.Scope scope = 2;
+    optional bool reusable = 3;
+    optional bool revoked = 4;
+    optional string comment = 5;
+    optional int64 created_at_unix = 6;
+    optional int64 used_at_unix = 7;
+    optional uint32 identities = 8;
+  }
+
+  repeated Token tokens = 1;
+}
+
+message RevokeTokensRequest {
+  repeated int64 token_ids = 1;
+}
+message RevokeTokensResponse {}
