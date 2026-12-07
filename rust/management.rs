@@ -364,7 +364,17 @@ pub struct BuddyGroupOptions {
 }
 /// Nested message and enum types in `BuddyGroupOptions`.
 pub mod buddy_group_options {
-    #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, ::prost::Enumeration)]
+    #[derive(
+        Clone,
+        Copy,
+        Debug,
+        PartialEq,
+        Eq,
+        Hash,
+        PartialOrd,
+        Ord,
+        ::prost::Enumeration
+    )]
     #[repr(i32)]
     pub enum BuddyGroupQuotaAccounting {
         Unspecified = 0,
@@ -725,11 +735,7 @@ pub struct RegisterIdentityRequest {
 pub struct RegisterIdentityResponse {
     #[prost(int64, optional, tag = "1")]
     pub identity_id: ::core::option::Option<i64>,
-    #[prost(
-        enumeration = "register_identity_response::Status",
-        optional,
-        tag = "2"
-    )]
+    #[prost(enumeration = "register_identity_response::Status", optional, tag = "2")]
     pub status: ::core::option::Option<i32>,
     #[prost(string, optional, tag = "3")]
     pub message: ::core::option::Option<::prost::alloc::string::String>,
@@ -738,7 +744,17 @@ pub struct RegisterIdentityResponse {
 }
 /// Nested message and enum types in `RegisterIdentityResponse`.
 pub mod register_identity_response {
-    #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, ::prost::Enumeration)]
+    #[derive(
+        Clone,
+        Copy,
+        Debug,
+        PartialEq,
+        Eq,
+        Hash,
+        PartialOrd,
+        Ord,
+        ::prost::Enumeration
+    )]
     #[repr(i32)]
     pub enum Status {
         Unspecified = 0,
@@ -794,11 +810,7 @@ pub mod get_identities_response {
 }
 #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct GenerateIdentityTokenRequest {
-    #[prost(
-        enumeration = "generate_identity_token_request::Scope",
-        optional,
-        tag = "1"
-    )]
+    #[prost(enumeration = "generate_identity_token_request::Scope", optional, tag = "1")]
     pub scope: ::core::option::Option<i32>,
     #[prost(bool, optional, tag = "2")]
     pub reusable: ::core::option::Option<bool>,
@@ -807,7 +819,17 @@ pub struct GenerateIdentityTokenRequest {
 }
 /// Nested message and enum types in `GenerateIdentityTokenRequest`.
 pub mod generate_identity_token_request {
-    #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, ::prost::Enumeration)]
+    #[derive(
+        Clone,
+        Copy,
+        Debug,
+        PartialEq,
+        Eq,
+        Hash,
+        PartialOrd,
+        Ord,
+        ::prost::Enumeration
+    )]
     #[repr(i32)]
     pub enum Scope {
         Unspecified = 0,
@@ -875,7 +897,15 @@ pub mod get_pending_keys_response {
     /// Nested message and enum types in `PendingKey`.
     pub mod pending_key {
         #[derive(
-            Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, ::prost::Enumeration,
+            Clone,
+            Copy,
+            Debug,
+            PartialEq,
+            Eq,
+            Hash,
+            PartialOrd,
+            Ord,
+            ::prost::Enumeration
         )]
         #[repr(i32)]
         pub enum Category {
@@ -1011,10 +1041,10 @@ pub mod management_client {
         dead_code,
         missing_docs,
         clippy::wildcard_imports,
-        clippy::let_unit_value
+        clippy::let_unit_value,
     )]
-    use tonic::codegen::http::Uri;
     use tonic::codegen::*;
+    use tonic::codegen::http::Uri;
     #[derive(Debug, Clone)]
     pub struct ManagementClient<T> {
         inner: tonic::client::Grpc<T>,
@@ -1058,8 +1088,9 @@ pub mod management_client {
                     <T as tonic::client::GrpcService<tonic::body::Body>>::ResponseBody,
                 >,
             >,
-            <T as tonic::codegen::Service<http::Request<tonic::body::Body>>>::Error:
-                Into<StdError> + std::marker::Send + std::marker::Sync,
+            <T as tonic::codegen::Service<
+                http::Request<tonic::body::Body>,
+            >>::Error: Into<StdError> + std::marker::Send + std::marker::Sync,
         {
             ManagementClient::new(InterceptedService::new(inner, interceptor))
         }
@@ -1097,12 +1128,22 @@ pub mod management_client {
         pub async fn set_alias(
             &mut self,
             request: impl tonic::IntoRequest<super::SetAliasRequest>,
-        ) -> std::result::Result<tonic::Response<super::SetAliasResponse>, tonic::Status> {
-            self.inner.ready().await.map_err(|e| {
-                tonic::Status::unknown(format!("Service was not ready: {}", e.into()))
-            })?;
+        ) -> std::result::Result<
+            tonic::Response<super::SetAliasResponse>,
+            tonic::Status,
+        > {
+            self.inner
+                .ready()
+                .await
+                .map_err(|e| {
+                    tonic::Status::unknown(
+                        format!("Service was not ready: {}", e.into()),
+                    )
+                })?;
             let codec = tonic_prost::ProstCodec::default();
-            let path = http::uri::PathAndQuery::from_static("/management.Management/SetAlias");
+            let path = http::uri::PathAndQuery::from_static(
+                "/management.Management/SetAlias",
+            );
             let mut req = request.into_request();
             req.extensions_mut()
                 .insert(GrpcMethod::new("management.Management", "SetAlias"));
@@ -1112,12 +1153,22 @@ pub mod management_client {
         pub async fn get_nodes(
             &mut self,
             request: impl tonic::IntoRequest<super::GetNodesRequest>,
-        ) -> std::result::Result<tonic::Response<super::GetNodesResponse>, tonic::Status> {
-            self.inner.ready().await.map_err(|e| {
-                tonic::Status::unknown(format!("Service was not ready: {}", e.into()))
-            })?;
+        ) -> std::result::Result<
+            tonic::Response<super::GetNodesResponse>,
+            tonic::Status,
+        > {
+            self.inner
+                .ready()
+                .await
+                .map_err(|e| {
+                    tonic::Status::unknown(
+                        format!("Service was not ready: {}", e.into()),
+                    )
+                })?;
             let codec = tonic_prost::ProstCodec::default();
-            let path = http::uri::PathAndQuery::from_static("/management.Management/GetNodes");
+            let path = http::uri::PathAndQuery::from_static(
+                "/management.Management/GetNodes",
+            );
             let mut req = request.into_request();
             req.extensions_mut()
                 .insert(GrpcMethod::new("management.Management", "GetNodes"));
@@ -1126,13 +1177,22 @@ pub mod management_client {
         pub async fn delete_node(
             &mut self,
             request: impl tonic::IntoRequest<super::DeleteNodeRequest>,
-        ) -> std::result::Result<tonic::Response<super::DeleteNodeResponse>, tonic::Status>
-        {
-            self.inner.ready().await.map_err(|e| {
-                tonic::Status::unknown(format!("Service was not ready: {}", e.into()))
-            })?;
+        ) -> std::result::Result<
+            tonic::Response<super::DeleteNodeResponse>,
+            tonic::Status,
+        > {
+            self.inner
+                .ready()
+                .await
+                .map_err(|e| {
+                    tonic::Status::unknown(
+                        format!("Service was not ready: {}", e.into()),
+                    )
+                })?;
             let codec = tonic_prost::ProstCodec::default();
-            let path = http::uri::PathAndQuery::from_static("/management.Management/DeleteNode");
+            let path = http::uri::PathAndQuery::from_static(
+                "/management.Management/DeleteNode",
+            );
             let mut req = request.into_request();
             req.extensions_mut()
                 .insert(GrpcMethod::new("management.Management", "DeleteNode"));
@@ -1142,13 +1202,22 @@ pub mod management_client {
         pub async fn get_targets(
             &mut self,
             request: impl tonic::IntoRequest<super::GetTargetsRequest>,
-        ) -> std::result::Result<tonic::Response<super::GetTargetsResponse>, tonic::Status>
-        {
-            self.inner.ready().await.map_err(|e| {
-                tonic::Status::unknown(format!("Service was not ready: {}", e.into()))
-            })?;
+        ) -> std::result::Result<
+            tonic::Response<super::GetTargetsResponse>,
+            tonic::Status,
+        > {
+            self.inner
+                .ready()
+                .await
+                .map_err(|e| {
+                    tonic::Status::unknown(
+                        format!("Service was not ready: {}", e.into()),
+                    )
+                })?;
             let codec = tonic_prost::ProstCodec::default();
-            let path = http::uri::PathAndQuery::from_static("/management.Management/GetTargets");
+            let path = http::uri::PathAndQuery::from_static(
+                "/management.Management/GetTargets",
+            );
             let mut req = request.into_request();
             req.extensions_mut()
                 .insert(GrpcMethod::new("management.Management", "GetTargets"));
@@ -1157,13 +1226,22 @@ pub mod management_client {
         pub async fn delete_target(
             &mut self,
             request: impl tonic::IntoRequest<super::DeleteTargetRequest>,
-        ) -> std::result::Result<tonic::Response<super::DeleteTargetResponse>, tonic::Status>
-        {
-            self.inner.ready().await.map_err(|e| {
-                tonic::Status::unknown(format!("Service was not ready: {}", e.into()))
-            })?;
+        ) -> std::result::Result<
+            tonic::Response<super::DeleteTargetResponse>,
+            tonic::Status,
+        > {
+            self.inner
+                .ready()
+                .await
+                .map_err(|e| {
+                    tonic::Status::unknown(
+                        format!("Service was not ready: {}", e.into()),
+                    )
+                })?;
             let codec = tonic_prost::ProstCodec::default();
-            let path = http::uri::PathAndQuery::from_static("/management.Management/DeleteTarget");
+            let path = http::uri::PathAndQuery::from_static(
+                "/management.Management/DeleteTarget",
+            );
             let mut req = request.into_request();
             req.extensions_mut()
                 .insert(GrpcMethod::new("management.Management", "DeleteTarget"));
@@ -1173,14 +1251,22 @@ pub mod management_client {
         pub async fn set_target_state(
             &mut self,
             request: impl tonic::IntoRequest<super::SetTargetStateRequest>,
-        ) -> std::result::Result<tonic::Response<super::SetTargetStateResponse>, tonic::Status>
-        {
-            self.inner.ready().await.map_err(|e| {
-                tonic::Status::unknown(format!("Service was not ready: {}", e.into()))
-            })?;
+        ) -> std::result::Result<
+            tonic::Response<super::SetTargetStateResponse>,
+            tonic::Status,
+        > {
+            self.inner
+                .ready()
+                .await
+                .map_err(|e| {
+                    tonic::Status::unknown(
+                        format!("Service was not ready: {}", e.into()),
+                    )
+                })?;
             let codec = tonic_prost::ProstCodec::default();
-            let path =
-                http::uri::PathAndQuery::from_static("/management.Management/SetTargetState");
+            let path = http::uri::PathAndQuery::from_static(
+                "/management.Management/SetTargetState",
+            );
             let mut req = request.into_request();
             req.extensions_mut()
                 .insert(GrpcMethod::new("management.Management", "SetTargetState"));
@@ -1193,30 +1279,48 @@ pub mod management_client {
             tonic::Response<super::ResetTargetRegistrationTokenResponse>,
             tonic::Status,
         > {
-            self.inner.ready().await.map_err(|e| {
-                tonic::Status::unknown(format!("Service was not ready: {}", e.into()))
-            })?;
+            self.inner
+                .ready()
+                .await
+                .map_err(|e| {
+                    tonic::Status::unknown(
+                        format!("Service was not ready: {}", e.into()),
+                    )
+                })?;
             let codec = tonic_prost::ProstCodec::default();
             let path = http::uri::PathAndQuery::from_static(
                 "/management.Management/ResetTargetRegistrationToken",
             );
             let mut req = request.into_request();
-            req.extensions_mut().insert(GrpcMethod::new(
-                "management.Management",
-                "ResetTargetRegistrationToken",
-            ));
+            req.extensions_mut()
+                .insert(
+                    GrpcMethod::new(
+                        "management.Management",
+                        "ResetTargetRegistrationToken",
+                    ),
+                );
             self.inner.unary(req, path, codec).await
         }
         /// (Storage) pools
         pub async fn get_pools(
             &mut self,
             request: impl tonic::IntoRequest<super::GetPoolsRequest>,
-        ) -> std::result::Result<tonic::Response<super::GetPoolsResponse>, tonic::Status> {
-            self.inner.ready().await.map_err(|e| {
-                tonic::Status::unknown(format!("Service was not ready: {}", e.into()))
-            })?;
+        ) -> std::result::Result<
+            tonic::Response<super::GetPoolsResponse>,
+            tonic::Status,
+        > {
+            self.inner
+                .ready()
+                .await
+                .map_err(|e| {
+                    tonic::Status::unknown(
+                        format!("Service was not ready: {}", e.into()),
+                    )
+                })?;
             let codec = tonic_prost::ProstCodec::default();
-            let path = http::uri::PathAndQuery::from_static("/management.Management/GetPools");
+            let path = http::uri::PathAndQuery::from_static(
+                "/management.Management/GetPools",
+            );
             let mut req = request.into_request();
             req.extensions_mut()
                 .insert(GrpcMethod::new("management.Management", "GetPools"));
@@ -1225,13 +1329,22 @@ pub mod management_client {
         pub async fn create_pool(
             &mut self,
             request: impl tonic::IntoRequest<super::CreatePoolRequest>,
-        ) -> std::result::Result<tonic::Response<super::CreatePoolResponse>, tonic::Status>
-        {
-            self.inner.ready().await.map_err(|e| {
-                tonic::Status::unknown(format!("Service was not ready: {}", e.into()))
-            })?;
+        ) -> std::result::Result<
+            tonic::Response<super::CreatePoolResponse>,
+            tonic::Status,
+        > {
+            self.inner
+                .ready()
+                .await
+                .map_err(|e| {
+                    tonic::Status::unknown(
+                        format!("Service was not ready: {}", e.into()),
+                    )
+                })?;
             let codec = tonic_prost::ProstCodec::default();
-            let path = http::uri::PathAndQuery::from_static("/management.Management/CreatePool");
+            let path = http::uri::PathAndQuery::from_static(
+                "/management.Management/CreatePool",
+            );
             let mut req = request.into_request();
             req.extensions_mut()
                 .insert(GrpcMethod::new("management.Management", "CreatePool"));
@@ -1240,13 +1353,22 @@ pub mod management_client {
         pub async fn assign_pool(
             &mut self,
             request: impl tonic::IntoRequest<super::AssignPoolRequest>,
-        ) -> std::result::Result<tonic::Response<super::AssignPoolResponse>, tonic::Status>
-        {
-            self.inner.ready().await.map_err(|e| {
-                tonic::Status::unknown(format!("Service was not ready: {}", e.into()))
-            })?;
+        ) -> std::result::Result<
+            tonic::Response<super::AssignPoolResponse>,
+            tonic::Status,
+        > {
+            self.inner
+                .ready()
+                .await
+                .map_err(|e| {
+                    tonic::Status::unknown(
+                        format!("Service was not ready: {}", e.into()),
+                    )
+                })?;
             let codec = tonic_prost::ProstCodec::default();
-            let path = http::uri::PathAndQuery::from_static("/management.Management/AssignPool");
+            let path = http::uri::PathAndQuery::from_static(
+                "/management.Management/AssignPool",
+            );
             let mut req = request.into_request();
             req.extensions_mut()
                 .insert(GrpcMethod::new("management.Management", "AssignPool"));
@@ -1255,13 +1377,22 @@ pub mod management_client {
         pub async fn delete_pool(
             &mut self,
             request: impl tonic::IntoRequest<super::DeletePoolRequest>,
-        ) -> std::result::Result<tonic::Response<super::DeletePoolResponse>, tonic::Status>
-        {
-            self.inner.ready().await.map_err(|e| {
-                tonic::Status::unknown(format!("Service was not ready: {}", e.into()))
-            })?;
+        ) -> std::result::Result<
+            tonic::Response<super::DeletePoolResponse>,
+            tonic::Status,
+        > {
+            self.inner
+                .ready()
+                .await
+                .map_err(|e| {
+                    tonic::Status::unknown(
+                        format!("Service was not ready: {}", e.into()),
+                    )
+                })?;
             let codec = tonic_prost::ProstCodec::default();
-            let path = http::uri::PathAndQuery::from_static("/management.Management/DeletePool");
+            let path = http::uri::PathAndQuery::from_static(
+                "/management.Management/DeletePool",
+            );
             let mut req = request.into_request();
             req.extensions_mut()
                 .insert(GrpcMethod::new("management.Management", "DeletePool"));
@@ -1271,14 +1402,22 @@ pub mod management_client {
         pub async fn get_buddy_groups(
             &mut self,
             request: impl tonic::IntoRequest<super::GetBuddyGroupsRequest>,
-        ) -> std::result::Result<tonic::Response<super::GetBuddyGroupsResponse>, tonic::Status>
-        {
-            self.inner.ready().await.map_err(|e| {
-                tonic::Status::unknown(format!("Service was not ready: {}", e.into()))
-            })?;
+        ) -> std::result::Result<
+            tonic::Response<super::GetBuddyGroupsResponse>,
+            tonic::Status,
+        > {
+            self.inner
+                .ready()
+                .await
+                .map_err(|e| {
+                    tonic::Status::unknown(
+                        format!("Service was not ready: {}", e.into()),
+                    )
+                })?;
             let codec = tonic_prost::ProstCodec::default();
-            let path =
-                http::uri::PathAndQuery::from_static("/management.Management/GetBuddyGroups");
+            let path = http::uri::PathAndQuery::from_static(
+                "/management.Management/GetBuddyGroups",
+            );
             let mut req = request.into_request();
             req.extensions_mut()
                 .insert(GrpcMethod::new("management.Management", "GetBuddyGroups"));
@@ -1287,14 +1426,22 @@ pub mod management_client {
         pub async fn create_buddy_group(
             &mut self,
             request: impl tonic::IntoRequest<super::CreateBuddyGroupRequest>,
-        ) -> std::result::Result<tonic::Response<super::CreateBuddyGroupResponse>, tonic::Status>
-        {
-            self.inner.ready().await.map_err(|e| {
-                tonic::Status::unknown(format!("Service was not ready: {}", e.into()))
-            })?;
+        ) -> std::result::Result<
+            tonic::Response<super::CreateBuddyGroupResponse>,
+            tonic::Status,
+        > {
+            self.inner
+                .ready()
+                .await
+                .map_err(|e| {
+                    tonic::Status::unknown(
+                        format!("Service was not ready: {}", e.into()),
+                    )
+                })?;
             let codec = tonic_prost::ProstCodec::default();
-            let path =
-                http::uri::PathAndQuery::from_static("/management.Management/CreateBuddyGroup");
+            let path = http::uri::PathAndQuery::from_static(
+                "/management.Management/CreateBuddyGroup",
+            );
             let mut req = request.into_request();
             req.extensions_mut()
                 .insert(GrpcMethod::new("management.Management", "CreateBuddyGroup"));
@@ -1303,14 +1450,22 @@ pub mod management_client {
         pub async fn modify_buddy_group(
             &mut self,
             request: impl tonic::IntoRequest<super::ModifyBuddyGroupRequest>,
-        ) -> std::result::Result<tonic::Response<super::ModifyBuddyGroupResponse>, tonic::Status>
-        {
-            self.inner.ready().await.map_err(|e| {
-                tonic::Status::unknown(format!("Service was not ready: {}", e.into()))
-            })?;
+        ) -> std::result::Result<
+            tonic::Response<super::ModifyBuddyGroupResponse>,
+            tonic::Status,
+        > {
+            self.inner
+                .ready()
+                .await
+                .map_err(|e| {
+                    tonic::Status::unknown(
+                        format!("Service was not ready: {}", e.into()),
+                    )
+                })?;
             let codec = tonic_prost::ProstCodec::default();
-            let path =
-                http::uri::PathAndQuery::from_static("/management.Management/ModifyBuddyGroup");
+            let path = http::uri::PathAndQuery::from_static(
+                "/management.Management/ModifyBuddyGroup",
+            );
             let mut req = request.into_request();
             req.extensions_mut()
                 .insert(GrpcMethod::new("management.Management", "ModifyBuddyGroup"));
@@ -1319,14 +1474,22 @@ pub mod management_client {
         pub async fn delete_buddy_group(
             &mut self,
             request: impl tonic::IntoRequest<super::DeleteBuddyGroupRequest>,
-        ) -> std::result::Result<tonic::Response<super::DeleteBuddyGroupResponse>, tonic::Status>
-        {
-            self.inner.ready().await.map_err(|e| {
-                tonic::Status::unknown(format!("Service was not ready: {}", e.into()))
-            })?;
+        ) -> std::result::Result<
+            tonic::Response<super::DeleteBuddyGroupResponse>,
+            tonic::Status,
+        > {
+            self.inner
+                .ready()
+                .await
+                .map_err(|e| {
+                    tonic::Status::unknown(
+                        format!("Service was not ready: {}", e.into()),
+                    )
+                })?;
             let codec = tonic_prost::ProstCodec::default();
-            let path =
-                http::uri::PathAndQuery::from_static("/management.Management/DeleteBuddyGroup");
+            let path = http::uri::PathAndQuery::from_static(
+                "/management.Management/DeleteBuddyGroup",
+            );
             let mut req = request.into_request();
             req.extensions_mut()
                 .insert(GrpcMethod::new("management.Management", "DeleteBuddyGroup"));
@@ -1335,14 +1498,22 @@ pub mod management_client {
         pub async fn mirror_root_inode(
             &mut self,
             request: impl tonic::IntoRequest<super::MirrorRootInodeRequest>,
-        ) -> std::result::Result<tonic::Response<super::MirrorRootInodeResponse>, tonic::Status>
-        {
-            self.inner.ready().await.map_err(|e| {
-                tonic::Status::unknown(format!("Service was not ready: {}", e.into()))
-            })?;
+        ) -> std::result::Result<
+            tonic::Response<super::MirrorRootInodeResponse>,
+            tonic::Status,
+        > {
+            self.inner
+                .ready()
+                .await
+                .map_err(|e| {
+                    tonic::Status::unknown(
+                        format!("Service was not ready: {}", e.into()),
+                    )
+                })?;
             let codec = tonic_prost::ProstCodec::default();
-            let path =
-                http::uri::PathAndQuery::from_static("/management.Management/MirrorRootInode");
+            let path = http::uri::PathAndQuery::from_static(
+                "/management.Management/MirrorRootInode",
+            );
             let mut req = request.into_request();
             req.extensions_mut()
                 .insert(GrpcMethod::new("management.Management", "MirrorRootInode"));
@@ -1351,13 +1522,22 @@ pub mod management_client {
         pub async fn start_resync(
             &mut self,
             request: impl tonic::IntoRequest<super::StartResyncRequest>,
-        ) -> std::result::Result<tonic::Response<super::StartResyncResponse>, tonic::Status>
-        {
-            self.inner.ready().await.map_err(|e| {
-                tonic::Status::unknown(format!("Service was not ready: {}", e.into()))
-            })?;
+        ) -> std::result::Result<
+            tonic::Response<super::StartResyncResponse>,
+            tonic::Status,
+        > {
+            self.inner
+                .ready()
+                .await
+                .map_err(|e| {
+                    tonic::Status::unknown(
+                        format!("Service was not ready: {}", e.into()),
+                    )
+                })?;
             let codec = tonic_prost::ProstCodec::default();
-            let path = http::uri::PathAndQuery::from_static("/management.Management/StartResync");
+            let path = http::uri::PathAndQuery::from_static(
+                "/management.Management/StartResync",
+            );
             let mut req = request.into_request();
             req.extensions_mut()
                 .insert(GrpcMethod::new("management.Management", "StartResync"));
@@ -1367,33 +1547,48 @@ pub mod management_client {
         pub async fn set_default_quota_limits(
             &mut self,
             request: impl tonic::IntoRequest<super::SetDefaultQuotaLimitsRequest>,
-        ) -> std::result::Result<tonic::Response<super::SetDefaultQuotaLimitsResponse>, tonic::Status>
-        {
-            self.inner.ready().await.map_err(|e| {
-                tonic::Status::unknown(format!("Service was not ready: {}", e.into()))
-            })?;
+        ) -> std::result::Result<
+            tonic::Response<super::SetDefaultQuotaLimitsResponse>,
+            tonic::Status,
+        > {
+            self.inner
+                .ready()
+                .await
+                .map_err(|e| {
+                    tonic::Status::unknown(
+                        format!("Service was not ready: {}", e.into()),
+                    )
+                })?;
             let codec = tonic_prost::ProstCodec::default();
             let path = http::uri::PathAndQuery::from_static(
                 "/management.Management/SetDefaultQuotaLimits",
             );
             let mut req = request.into_request();
-            req.extensions_mut().insert(GrpcMethod::new(
-                "management.Management",
-                "SetDefaultQuotaLimits",
-            ));
+            req.extensions_mut()
+                .insert(
+                    GrpcMethod::new("management.Management", "SetDefaultQuotaLimits"),
+                );
             self.inner.unary(req, path, codec).await
         }
         pub async fn set_quota_limits(
             &mut self,
             request: impl tonic::IntoRequest<super::SetQuotaLimitsRequest>,
-        ) -> std::result::Result<tonic::Response<super::SetQuotaLimitsResponse>, tonic::Status>
-        {
-            self.inner.ready().await.map_err(|e| {
-                tonic::Status::unknown(format!("Service was not ready: {}", e.into()))
-            })?;
+        ) -> std::result::Result<
+            tonic::Response<super::SetQuotaLimitsResponse>,
+            tonic::Status,
+        > {
+            self.inner
+                .ready()
+                .await
+                .map_err(|e| {
+                    tonic::Status::unknown(
+                        format!("Service was not ready: {}", e.into()),
+                    )
+                })?;
             let codec = tonic_prost::ProstCodec::default();
-            let path =
-                http::uri::PathAndQuery::from_static("/management.Management/SetQuotaLimits");
+            let path = http::uri::PathAndQuery::from_static(
+                "/management.Management/SetQuotaLimits",
+            );
             let mut req = request.into_request();
             req.extensions_mut()
                 .insert(GrpcMethod::new("management.Management", "SetQuotaLimits"));
@@ -1406,12 +1601,18 @@ pub mod management_client {
             tonic::Response<tonic::codec::Streaming<super::GetQuotaLimitsResponse>>,
             tonic::Status,
         > {
-            self.inner.ready().await.map_err(|e| {
-                tonic::Status::unknown(format!("Service was not ready: {}", e.into()))
-            })?;
+            self.inner
+                .ready()
+                .await
+                .map_err(|e| {
+                    tonic::Status::unknown(
+                        format!("Service was not ready: {}", e.into()),
+                    )
+                })?;
             let codec = tonic_prost::ProstCodec::default();
-            let path =
-                http::uri::PathAndQuery::from_static("/management.Management/GetQuotaLimits");
+            let path = http::uri::PathAndQuery::from_static(
+                "/management.Management/GetQuotaLimits",
+            );
             let mut req = request.into_request();
             req.extensions_mut()
                 .insert(GrpcMethod::new("management.Management", "GetQuotaLimits"));
@@ -1424,11 +1625,18 @@ pub mod management_client {
             tonic::Response<tonic::codec::Streaming<super::GetQuotaUsageResponse>>,
             tonic::Status,
         > {
-            self.inner.ready().await.map_err(|e| {
-                tonic::Status::unknown(format!("Service was not ready: {}", e.into()))
-            })?;
+            self.inner
+                .ready()
+                .await
+                .map_err(|e| {
+                    tonic::Status::unknown(
+                        format!("Service was not ready: {}", e.into()),
+                    )
+                })?;
             let codec = tonic_prost::ProstCodec::default();
-            let path = http::uri::PathAndQuery::from_static("/management.Management/GetQuotaUsage");
+            let path = http::uri::PathAndQuery::from_static(
+                "/management.Management/GetQuotaUsage",
+            );
             let mut req = request.into_request();
             req.extensions_mut()
                 .insert(GrpcMethod::new("management.Management", "GetQuotaUsage"));
@@ -1438,13 +1646,22 @@ pub mod management_client {
         pub async fn get_license(
             &mut self,
             request: impl tonic::IntoRequest<super::GetLicenseRequest>,
-        ) -> std::result::Result<tonic::Response<super::GetLicenseResponse>, tonic::Status>
-        {
-            self.inner.ready().await.map_err(|e| {
-                tonic::Status::unknown(format!("Service was not ready: {}", e.into()))
-            })?;
+        ) -> std::result::Result<
+            tonic::Response<super::GetLicenseResponse>,
+            tonic::Status,
+        > {
+            self.inner
+                .ready()
+                .await
+                .map_err(|e| {
+                    tonic::Status::unknown(
+                        format!("Service was not ready: {}", e.into()),
+                    )
+                })?;
             let codec = tonic_prost::ProstCodec::default();
-            let path = http::uri::PathAndQuery::from_static("/management.Management/GetLicense");
+            let path = http::uri::PathAndQuery::from_static(
+                "/management.Management/GetLicense",
+            );
             let mut req = request.into_request();
             req.extensions_mut()
                 .insert(GrpcMethod::new("management.Management", "GetLicense"));
@@ -1453,14 +1670,22 @@ pub mod management_client {
         pub async fn register_identity(
             &mut self,
             request: impl tonic::IntoRequest<super::RegisterIdentityRequest>,
-        ) -> std::result::Result<tonic::Response<super::RegisterIdentityResponse>, tonic::Status>
-        {
-            self.inner.ready().await.map_err(|e| {
-                tonic::Status::unknown(format!("Service was not ready: {}", e.into()))
-            })?;
+        ) -> std::result::Result<
+            tonic::Response<super::RegisterIdentityResponse>,
+            tonic::Status,
+        > {
+            self.inner
+                .ready()
+                .await
+                .map_err(|e| {
+                    tonic::Status::unknown(
+                        format!("Service was not ready: {}", e.into()),
+                    )
+                })?;
             let codec = tonic_prost::ProstCodec::default();
-            let path =
-                http::uri::PathAndQuery::from_static("/management.Management/RegisterIdentity");
+            let path = http::uri::PathAndQuery::from_static(
+                "/management.Management/RegisterIdentity",
+            );
             let mut req = request.into_request();
             req.extensions_mut()
                 .insert(GrpcMethod::new("management.Management", "RegisterIdentity"));
@@ -1469,13 +1694,22 @@ pub mod management_client {
         pub async fn get_identities(
             &mut self,
             request: impl tonic::IntoRequest<super::GetIdentitiesRequest>,
-        ) -> std::result::Result<tonic::Response<super::GetIdentitiesResponse>, tonic::Status>
-        {
-            self.inner.ready().await.map_err(|e| {
-                tonic::Status::unknown(format!("Service was not ready: {}", e.into()))
-            })?;
+        ) -> std::result::Result<
+            tonic::Response<super::GetIdentitiesResponse>,
+            tonic::Status,
+        > {
+            self.inner
+                .ready()
+                .await
+                .map_err(|e| {
+                    tonic::Status::unknown(
+                        format!("Service was not ready: {}", e.into()),
+                    )
+                })?;
             let codec = tonic_prost::ProstCodec::default();
-            let path = http::uri::PathAndQuery::from_static("/management.Management/GetIdentities");
+            let path = http::uri::PathAndQuery::from_static(
+                "/management.Management/GetIdentities",
+            );
             let mut req = request.into_request();
             req.extensions_mut()
                 .insert(GrpcMethod::new("management.Management", "GetIdentities"));
@@ -1484,33 +1718,48 @@ pub mod management_client {
         pub async fn generate_identity_token(
             &mut self,
             request: impl tonic::IntoRequest<super::GenerateIdentityTokenRequest>,
-        ) -> std::result::Result<tonic::Response<super::GenerateIdentityTokenResponse>, tonic::Status>
-        {
-            self.inner.ready().await.map_err(|e| {
-                tonic::Status::unknown(format!("Service was not ready: {}", e.into()))
-            })?;
+        ) -> std::result::Result<
+            tonic::Response<super::GenerateIdentityTokenResponse>,
+            tonic::Status,
+        > {
+            self.inner
+                .ready()
+                .await
+                .map_err(|e| {
+                    tonic::Status::unknown(
+                        format!("Service was not ready: {}", e.into()),
+                    )
+                })?;
             let codec = tonic_prost::ProstCodec::default();
             let path = http::uri::PathAndQuery::from_static(
                 "/management.Management/GenerateIdentityToken",
             );
             let mut req = request.into_request();
-            req.extensions_mut().insert(GrpcMethod::new(
-                "management.Management",
-                "GenerateIdentityToken",
-            ));
+            req.extensions_mut()
+                .insert(
+                    GrpcMethod::new("management.Management", "GenerateIdentityToken"),
+                );
             self.inner.unary(req, path, codec).await
         }
         pub async fn get_pending_keys(
             &mut self,
             request: impl tonic::IntoRequest<super::GetPendingKeysRequest>,
-        ) -> std::result::Result<tonic::Response<super::GetPendingKeysResponse>, tonic::Status>
-        {
-            self.inner.ready().await.map_err(|e| {
-                tonic::Status::unknown(format!("Service was not ready: {}", e.into()))
-            })?;
+        ) -> std::result::Result<
+            tonic::Response<super::GetPendingKeysResponse>,
+            tonic::Status,
+        > {
+            self.inner
+                .ready()
+                .await
+                .map_err(|e| {
+                    tonic::Status::unknown(
+                        format!("Service was not ready: {}", e.into()),
+                    )
+                })?;
             let codec = tonic_prost::ProstCodec::default();
-            let path =
-                http::uri::PathAndQuery::from_static("/management.Management/GetPendingKeys");
+            let path = http::uri::PathAndQuery::from_static(
+                "/management.Management/GetPendingKeys",
+            );
             let mut req = request.into_request();
             req.extensions_mut()
                 .insert(GrpcMethod::new("management.Management", "GetPendingKeys"));
@@ -1519,13 +1768,22 @@ pub mod management_client {
         pub async fn approve_keys(
             &mut self,
             request: impl tonic::IntoRequest<super::ApproveKeysRequest>,
-        ) -> std::result::Result<tonic::Response<super::ApproveKeysResponse>, tonic::Status>
-        {
-            self.inner.ready().await.map_err(|e| {
-                tonic::Status::unknown(format!("Service was not ready: {}", e.into()))
-            })?;
+        ) -> std::result::Result<
+            tonic::Response<super::ApproveKeysResponse>,
+            tonic::Status,
+        > {
+            self.inner
+                .ready()
+                .await
+                .map_err(|e| {
+                    tonic::Status::unknown(
+                        format!("Service was not ready: {}", e.into()),
+                    )
+                })?;
             let codec = tonic_prost::ProstCodec::default();
-            let path = http::uri::PathAndQuery::from_static("/management.Management/ApproveKeys");
+            let path = http::uri::PathAndQuery::from_static(
+                "/management.Management/ApproveKeys",
+            );
             let mut req = request.into_request();
             req.extensions_mut()
                 .insert(GrpcMethod::new("management.Management", "ApproveKeys"));
@@ -1534,13 +1792,22 @@ pub mod management_client {
         pub async fn reject_keys(
             &mut self,
             request: impl tonic::IntoRequest<super::RejectKeysRequest>,
-        ) -> std::result::Result<tonic::Response<super::RejectKeysResponse>, tonic::Status>
-        {
-            self.inner.ready().await.map_err(|e| {
-                tonic::Status::unknown(format!("Service was not ready: {}", e.into()))
-            })?;
+        ) -> std::result::Result<
+            tonic::Response<super::RejectKeysResponse>,
+            tonic::Status,
+        > {
+            self.inner
+                .ready()
+                .await
+                .map_err(|e| {
+                    tonic::Status::unknown(
+                        format!("Service was not ready: {}", e.into()),
+                    )
+                })?;
             let codec = tonic_prost::ProstCodec::default();
-            let path = http::uri::PathAndQuery::from_static("/management.Management/RejectKeys");
+            let path = http::uri::PathAndQuery::from_static(
+                "/management.Management/RejectKeys",
+            );
             let mut req = request.into_request();
             req.extensions_mut()
                 .insert(GrpcMethod::new("management.Management", "RejectKeys"));
@@ -1549,14 +1816,22 @@ pub mod management_client {
         pub async fn list_identities(
             &mut self,
             request: impl tonic::IntoRequest<super::ListIdentitiesRequest>,
-        ) -> std::result::Result<tonic::Response<super::ListIdentitiesResponse>, tonic::Status>
-        {
-            self.inner.ready().await.map_err(|e| {
-                tonic::Status::unknown(format!("Service was not ready: {}", e.into()))
-            })?;
+        ) -> std::result::Result<
+            tonic::Response<super::ListIdentitiesResponse>,
+            tonic::Status,
+        > {
+            self.inner
+                .ready()
+                .await
+                .map_err(|e| {
+                    tonic::Status::unknown(
+                        format!("Service was not ready: {}", e.into()),
+                    )
+                })?;
             let codec = tonic_prost::ProstCodec::default();
-            let path =
-                http::uri::PathAndQuery::from_static("/management.Management/ListIdentities");
+            let path = http::uri::PathAndQuery::from_static(
+                "/management.Management/ListIdentities",
+            );
             let mut req = request.into_request();
             req.extensions_mut()
                 .insert(GrpcMethod::new("management.Management", "ListIdentities"));
@@ -1565,14 +1840,22 @@ pub mod management_client {
         pub async fn revoke_identity(
             &mut self,
             request: impl tonic::IntoRequest<super::RevokeIdentityRequest>,
-        ) -> std::result::Result<tonic::Response<super::RevokeIdentityResponse>, tonic::Status>
-        {
-            self.inner.ready().await.map_err(|e| {
-                tonic::Status::unknown(format!("Service was not ready: {}", e.into()))
-            })?;
+        ) -> std::result::Result<
+            tonic::Response<super::RevokeIdentityResponse>,
+            tonic::Status,
+        > {
+            self.inner
+                .ready()
+                .await
+                .map_err(|e| {
+                    tonic::Status::unknown(
+                        format!("Service was not ready: {}", e.into()),
+                    )
+                })?;
             let codec = tonic_prost::ProstCodec::default();
-            let path =
-                http::uri::PathAndQuery::from_static("/management.Management/RevokeIdentity");
+            let path = http::uri::PathAndQuery::from_static(
+                "/management.Management/RevokeIdentity",
+            );
             let mut req = request.into_request();
             req.extensions_mut()
                 .insert(GrpcMethod::new("management.Management", "RevokeIdentity"));
@@ -1581,13 +1864,22 @@ pub mod management_client {
         pub async fn list_tokens(
             &mut self,
             request: impl tonic::IntoRequest<super::ListTokensRequest>,
-        ) -> std::result::Result<tonic::Response<super::ListTokensResponse>, tonic::Status>
-        {
-            self.inner.ready().await.map_err(|e| {
-                tonic::Status::unknown(format!("Service was not ready: {}", e.into()))
-            })?;
+        ) -> std::result::Result<
+            tonic::Response<super::ListTokensResponse>,
+            tonic::Status,
+        > {
+            self.inner
+                .ready()
+                .await
+                .map_err(|e| {
+                    tonic::Status::unknown(
+                        format!("Service was not ready: {}", e.into()),
+                    )
+                })?;
             let codec = tonic_prost::ProstCodec::default();
-            let path = http::uri::PathAndQuery::from_static("/management.Management/ListTokens");
+            let path = http::uri::PathAndQuery::from_static(
+                "/management.Management/ListTokens",
+            );
             let mut req = request.into_request();
             req.extensions_mut()
                 .insert(GrpcMethod::new("management.Management", "ListTokens"));
@@ -1596,13 +1888,22 @@ pub mod management_client {
         pub async fn revoke_tokens(
             &mut self,
             request: impl tonic::IntoRequest<super::RevokeTokensRequest>,
-        ) -> std::result::Result<tonic::Response<super::RevokeTokensResponse>, tonic::Status>
-        {
-            self.inner.ready().await.map_err(|e| {
-                tonic::Status::unknown(format!("Service was not ready: {}", e.into()))
-            })?;
+        ) -> std::result::Result<
+            tonic::Response<super::RevokeTokensResponse>,
+            tonic::Status,
+        > {
+            self.inner
+                .ready()
+                .await
+                .map_err(|e| {
+                    tonic::Status::unknown(
+                        format!("Service was not ready: {}", e.into()),
+                    )
+                })?;
             let codec = tonic_prost::ProstCodec::default();
-            let path = http::uri::PathAndQuery::from_static("/management.Management/RevokeTokens");
+            let path = http::uri::PathAndQuery::from_static(
+                "/management.Management/RevokeTokens",
+            );
             let mut req = request.into_request();
             req.extensions_mut()
                 .insert(GrpcMethod::new("management.Management", "RevokeTokens"));
@@ -1617,7 +1918,7 @@ pub mod management_server {
         dead_code,
         missing_docs,
         clippy::wildcard_imports,
-        clippy::let_unit_value
+        clippy::let_unit_value,
     )]
     use tonic::codegen::*;
     /// Generated trait containing gRPC methods that should be implemented for use with ManagementServer.
@@ -1626,30 +1927,48 @@ pub mod management_server {
         async fn set_alias(
             &self,
             request: tonic::Request<super::SetAliasRequest>,
-        ) -> std::result::Result<tonic::Response<super::SetAliasResponse>, tonic::Status>;
+        ) -> std::result::Result<
+            tonic::Response<super::SetAliasResponse>,
+            tonic::Status,
+        >;
         /// Nodes
         async fn get_nodes(
             &self,
             request: tonic::Request<super::GetNodesRequest>,
-        ) -> std::result::Result<tonic::Response<super::GetNodesResponse>, tonic::Status>;
+        ) -> std::result::Result<
+            tonic::Response<super::GetNodesResponse>,
+            tonic::Status,
+        >;
         async fn delete_node(
             &self,
             request: tonic::Request<super::DeleteNodeRequest>,
-        ) -> std::result::Result<tonic::Response<super::DeleteNodeResponse>, tonic::Status>;
+        ) -> std::result::Result<
+            tonic::Response<super::DeleteNodeResponse>,
+            tonic::Status,
+        >;
         /// Targets
         async fn get_targets(
             &self,
             request: tonic::Request<super::GetTargetsRequest>,
-        ) -> std::result::Result<tonic::Response<super::GetTargetsResponse>, tonic::Status>;
+        ) -> std::result::Result<
+            tonic::Response<super::GetTargetsResponse>,
+            tonic::Status,
+        >;
         async fn delete_target(
             &self,
             request: tonic::Request<super::DeleteTargetRequest>,
-        ) -> std::result::Result<tonic::Response<super::DeleteTargetResponse>, tonic::Status>;
+        ) -> std::result::Result<
+            tonic::Response<super::DeleteTargetResponse>,
+            tonic::Status,
+        >;
         /// Manually set a target consistency state
         async fn set_target_state(
             &self,
             request: tonic::Request<super::SetTargetStateRequest>,
-        ) -> std::result::Result<tonic::Response<super::SetTargetStateResponse>, tonic::Status>;
+        ) -> std::result::Result<
+            tonic::Response<super::SetTargetStateResponse>,
+            tonic::Status,
+        >;
         async fn reset_target_registration_token(
             &self,
             request: tonic::Request<super::ResetTargetRegistrationTokenRequest>,
@@ -1661,116 +1980,193 @@ pub mod management_server {
         async fn get_pools(
             &self,
             request: tonic::Request<super::GetPoolsRequest>,
-        ) -> std::result::Result<tonic::Response<super::GetPoolsResponse>, tonic::Status>;
+        ) -> std::result::Result<
+            tonic::Response<super::GetPoolsResponse>,
+            tonic::Status,
+        >;
         async fn create_pool(
             &self,
             request: tonic::Request<super::CreatePoolRequest>,
-        ) -> std::result::Result<tonic::Response<super::CreatePoolResponse>, tonic::Status>;
+        ) -> std::result::Result<
+            tonic::Response<super::CreatePoolResponse>,
+            tonic::Status,
+        >;
         async fn assign_pool(
             &self,
             request: tonic::Request<super::AssignPoolRequest>,
-        ) -> std::result::Result<tonic::Response<super::AssignPoolResponse>, tonic::Status>;
+        ) -> std::result::Result<
+            tonic::Response<super::AssignPoolResponse>,
+            tonic::Status,
+        >;
         async fn delete_pool(
             &self,
             request: tonic::Request<super::DeletePoolRequest>,
-        ) -> std::result::Result<tonic::Response<super::DeletePoolResponse>, tonic::Status>;
+        ) -> std::result::Result<
+            tonic::Response<super::DeletePoolResponse>,
+            tonic::Status,
+        >;
         /// Buddy groups
         async fn get_buddy_groups(
             &self,
             request: tonic::Request<super::GetBuddyGroupsRequest>,
-        ) -> std::result::Result<tonic::Response<super::GetBuddyGroupsResponse>, tonic::Status>;
+        ) -> std::result::Result<
+            tonic::Response<super::GetBuddyGroupsResponse>,
+            tonic::Status,
+        >;
         async fn create_buddy_group(
             &self,
             request: tonic::Request<super::CreateBuddyGroupRequest>,
-        ) -> std::result::Result<tonic::Response<super::CreateBuddyGroupResponse>, tonic::Status>;
+        ) -> std::result::Result<
+            tonic::Response<super::CreateBuddyGroupResponse>,
+            tonic::Status,
+        >;
         async fn modify_buddy_group(
             &self,
             request: tonic::Request<super::ModifyBuddyGroupRequest>,
-        ) -> std::result::Result<tonic::Response<super::ModifyBuddyGroupResponse>, tonic::Status>;
+        ) -> std::result::Result<
+            tonic::Response<super::ModifyBuddyGroupResponse>,
+            tonic::Status,
+        >;
         async fn delete_buddy_group(
             &self,
             request: tonic::Request<super::DeleteBuddyGroupRequest>,
-        ) -> std::result::Result<tonic::Response<super::DeleteBuddyGroupResponse>, tonic::Status>;
+        ) -> std::result::Result<
+            tonic::Response<super::DeleteBuddyGroupResponse>,
+            tonic::Status,
+        >;
         async fn mirror_root_inode(
             &self,
             request: tonic::Request<super::MirrorRootInodeRequest>,
-        ) -> std::result::Result<tonic::Response<super::MirrorRootInodeResponse>, tonic::Status>;
+        ) -> std::result::Result<
+            tonic::Response<super::MirrorRootInodeResponse>,
+            tonic::Status,
+        >;
         async fn start_resync(
             &self,
             request: tonic::Request<super::StartResyncRequest>,
-        ) -> std::result::Result<tonic::Response<super::StartResyncResponse>, tonic::Status>;
+        ) -> std::result::Result<
+            tonic::Response<super::StartResyncResponse>,
+            tonic::Status,
+        >;
         /// Quota
         async fn set_default_quota_limits(
             &self,
             request: tonic::Request<super::SetDefaultQuotaLimitsRequest>,
-        ) -> std::result::Result<tonic::Response<super::SetDefaultQuotaLimitsResponse>, tonic::Status>;
+        ) -> std::result::Result<
+            tonic::Response<super::SetDefaultQuotaLimitsResponse>,
+            tonic::Status,
+        >;
         async fn set_quota_limits(
             &self,
             request: tonic::Request<super::SetQuotaLimitsRequest>,
-        ) -> std::result::Result<tonic::Response<super::SetQuotaLimitsResponse>, tonic::Status>;
+        ) -> std::result::Result<
+            tonic::Response<super::SetQuotaLimitsResponse>,
+            tonic::Status,
+        >;
         /// Server streaming response type for the GetQuotaLimits method.
         type GetQuotaLimitsStream: tonic::codegen::tokio_stream::Stream<
                 Item = std::result::Result<super::GetQuotaLimitsResponse, tonic::Status>,
-            > + std::marker::Send
+            >
+            + std::marker::Send
             + 'static;
         async fn get_quota_limits(
             &self,
             request: tonic::Request<super::GetQuotaLimitsRequest>,
-        ) -> std::result::Result<tonic::Response<Self::GetQuotaLimitsStream>, tonic::Status>;
+        ) -> std::result::Result<
+            tonic::Response<Self::GetQuotaLimitsStream>,
+            tonic::Status,
+        >;
         /// Server streaming response type for the GetQuotaUsage method.
         type GetQuotaUsageStream: tonic::codegen::tokio_stream::Stream<
                 Item = std::result::Result<super::GetQuotaUsageResponse, tonic::Status>,
-            > + std::marker::Send
+            >
+            + std::marker::Send
             + 'static;
         async fn get_quota_usage(
             &self,
             request: tonic::Request<super::GetQuotaUsageRequest>,
-        ) -> std::result::Result<tonic::Response<Self::GetQuotaUsageStream>, tonic::Status>;
+        ) -> std::result::Result<
+            tonic::Response<Self::GetQuotaUsageStream>,
+            tonic::Status,
+        >;
         /// Licensing
         async fn get_license(
             &self,
             request: tonic::Request<super::GetLicenseRequest>,
-        ) -> std::result::Result<tonic::Response<super::GetLicenseResponse>, tonic::Status>;
+        ) -> std::result::Result<
+            tonic::Response<super::GetLicenseResponse>,
+            tonic::Status,
+        >;
         async fn register_identity(
             &self,
             request: tonic::Request<super::RegisterIdentityRequest>,
-        ) -> std::result::Result<tonic::Response<super::RegisterIdentityResponse>, tonic::Status>;
+        ) -> std::result::Result<
+            tonic::Response<super::RegisterIdentityResponse>,
+            tonic::Status,
+        >;
         async fn get_identities(
             &self,
             request: tonic::Request<super::GetIdentitiesRequest>,
-        ) -> std::result::Result<tonic::Response<super::GetIdentitiesResponse>, tonic::Status>;
+        ) -> std::result::Result<
+            tonic::Response<super::GetIdentitiesResponse>,
+            tonic::Status,
+        >;
         async fn generate_identity_token(
             &self,
             request: tonic::Request<super::GenerateIdentityTokenRequest>,
-        ) -> std::result::Result<tonic::Response<super::GenerateIdentityTokenResponse>, tonic::Status>;
+        ) -> std::result::Result<
+            tonic::Response<super::GenerateIdentityTokenResponse>,
+            tonic::Status,
+        >;
         async fn get_pending_keys(
             &self,
             request: tonic::Request<super::GetPendingKeysRequest>,
-        ) -> std::result::Result<tonic::Response<super::GetPendingKeysResponse>, tonic::Status>;
+        ) -> std::result::Result<
+            tonic::Response<super::GetPendingKeysResponse>,
+            tonic::Status,
+        >;
         async fn approve_keys(
             &self,
             request: tonic::Request<super::ApproveKeysRequest>,
-        ) -> std::result::Result<tonic::Response<super::ApproveKeysResponse>, tonic::Status>;
+        ) -> std::result::Result<
+            tonic::Response<super::ApproveKeysResponse>,
+            tonic::Status,
+        >;
         async fn reject_keys(
             &self,
             request: tonic::Request<super::RejectKeysRequest>,
-        ) -> std::result::Result<tonic::Response<super::RejectKeysResponse>, tonic::Status>;
+        ) -> std::result::Result<
+            tonic::Response<super::RejectKeysResponse>,
+            tonic::Status,
+        >;
         async fn list_identities(
             &self,
             request: tonic::Request<super::ListIdentitiesRequest>,
-        ) -> std::result::Result<tonic::Response<super::ListIdentitiesResponse>, tonic::Status>;
+        ) -> std::result::Result<
+            tonic::Response<super::ListIdentitiesResponse>,
+            tonic::Status,
+        >;
         async fn revoke_identity(
             &self,
             request: tonic::Request<super::RevokeIdentityRequest>,
-        ) -> std::result::Result<tonic::Response<super::RevokeIdentityResponse>, tonic::Status>;
+        ) -> std::result::Result<
+            tonic::Response<super::RevokeIdentityResponse>,
+            tonic::Status,
+        >;
         async fn list_tokens(
             &self,
             request: tonic::Request<super::ListTokensRequest>,
-        ) -> std::result::Result<tonic::Response<super::ListTokensResponse>, tonic::Status>;
+        ) -> std::result::Result<
+            tonic::Response<super::ListTokensResponse>,
+            tonic::Status,
+        >;
         async fn revoke_tokens(
             &self,
             request: tonic::Request<super::RevokeTokensRequest>,
-        ) -> std::result::Result<tonic::Response<super::RevokeTokensResponse>, tonic::Status>;
+        ) -> std::result::Result<
+            tonic::Response<super::RevokeTokensResponse>,
+            tonic::Status,
+        >;
     }
     #[derive(Debug)]
     pub struct ManagementServer<T> {
@@ -1793,7 +2189,10 @@ pub mod management_server {
                 max_encoding_message_size: None,
             }
         }
-        pub fn with_interceptor<F>(inner: T, interceptor: F) -> InterceptedService<Self, F>
+        pub fn with_interceptor<F>(
+            inner: T,
+            interceptor: F,
+        ) -> InterceptedService<Self, F>
         where
             F: tonic::service::Interceptor,
         {
@@ -1848,16 +2247,23 @@ pub mod management_server {
                 "/management.Management/SetAlias" => {
                     #[allow(non_camel_case_types)]
                     struct SetAliasSvc<T: Management>(pub Arc<T>);
-                    impl<T: Management> tonic::server::UnaryService<super::SetAliasRequest> for SetAliasSvc<T> {
+                    impl<
+                        T: Management,
+                    > tonic::server::UnaryService<super::SetAliasRequest>
+                    for SetAliasSvc<T> {
                         type Response = super::SetAliasResponse;
-                        type Future = BoxFuture<tonic::Response<Self::Response>, tonic::Status>;
+                        type Future = BoxFuture<
+                            tonic::Response<Self::Response>,
+                            tonic::Status,
+                        >;
                         fn call(
                             &mut self,
                             request: tonic::Request<super::SetAliasRequest>,
                         ) -> Self::Future {
                             let inner = Arc::clone(&self.0);
-                            let fut =
-                                async move { <T as Management>::set_alias(&inner, request).await };
+                            let fut = async move {
+                                <T as Management>::set_alias(&inner, request).await
+                            };
                             Box::pin(fut)
                         }
                     }
@@ -1886,16 +2292,23 @@ pub mod management_server {
                 "/management.Management/GetNodes" => {
                     #[allow(non_camel_case_types)]
                     struct GetNodesSvc<T: Management>(pub Arc<T>);
-                    impl<T: Management> tonic::server::UnaryService<super::GetNodesRequest> for GetNodesSvc<T> {
+                    impl<
+                        T: Management,
+                    > tonic::server::UnaryService<super::GetNodesRequest>
+                    for GetNodesSvc<T> {
                         type Response = super::GetNodesResponse;
-                        type Future = BoxFuture<tonic::Response<Self::Response>, tonic::Status>;
+                        type Future = BoxFuture<
+                            tonic::Response<Self::Response>,
+                            tonic::Status,
+                        >;
                         fn call(
                             &mut self,
                             request: tonic::Request<super::GetNodesRequest>,
                         ) -> Self::Future {
                             let inner = Arc::clone(&self.0);
-                            let fut =
-                                async move { <T as Management>::get_nodes(&inner, request).await };
+                            let fut = async move {
+                                <T as Management>::get_nodes(&inner, request).await
+                            };
                             Box::pin(fut)
                         }
                     }
@@ -1924,9 +2337,15 @@ pub mod management_server {
                 "/management.Management/DeleteNode" => {
                     #[allow(non_camel_case_types)]
                     struct DeleteNodeSvc<T: Management>(pub Arc<T>);
-                    impl<T: Management> tonic::server::UnaryService<super::DeleteNodeRequest> for DeleteNodeSvc<T> {
+                    impl<
+                        T: Management,
+                    > tonic::server::UnaryService<super::DeleteNodeRequest>
+                    for DeleteNodeSvc<T> {
                         type Response = super::DeleteNodeResponse;
-                        type Future = BoxFuture<tonic::Response<Self::Response>, tonic::Status>;
+                        type Future = BoxFuture<
+                            tonic::Response<Self::Response>,
+                            tonic::Status,
+                        >;
                         fn call(
                             &mut self,
                             request: tonic::Request<super::DeleteNodeRequest>,
@@ -1963,9 +2382,15 @@ pub mod management_server {
                 "/management.Management/GetTargets" => {
                     #[allow(non_camel_case_types)]
                     struct GetTargetsSvc<T: Management>(pub Arc<T>);
-                    impl<T: Management> tonic::server::UnaryService<super::GetTargetsRequest> for GetTargetsSvc<T> {
+                    impl<
+                        T: Management,
+                    > tonic::server::UnaryService<super::GetTargetsRequest>
+                    for GetTargetsSvc<T> {
                         type Response = super::GetTargetsResponse;
-                        type Future = BoxFuture<tonic::Response<Self::Response>, tonic::Status>;
+                        type Future = BoxFuture<
+                            tonic::Response<Self::Response>,
+                            tonic::Status,
+                        >;
                         fn call(
                             &mut self,
                             request: tonic::Request<super::GetTargetsRequest>,
@@ -2002,9 +2427,15 @@ pub mod management_server {
                 "/management.Management/DeleteTarget" => {
                     #[allow(non_camel_case_types)]
                     struct DeleteTargetSvc<T: Management>(pub Arc<T>);
-                    impl<T: Management> tonic::server::UnaryService<super::DeleteTargetRequest> for DeleteTargetSvc<T> {
+                    impl<
+                        T: Management,
+                    > tonic::server::UnaryService<super::DeleteTargetRequest>
+                    for DeleteTargetSvc<T> {
                         type Response = super::DeleteTargetResponse;
-                        type Future = BoxFuture<tonic::Response<Self::Response>, tonic::Status>;
+                        type Future = BoxFuture<
+                            tonic::Response<Self::Response>,
+                            tonic::Status,
+                        >;
                         fn call(
                             &mut self,
                             request: tonic::Request<super::DeleteTargetRequest>,
@@ -2041,11 +2472,15 @@ pub mod management_server {
                 "/management.Management/SetTargetState" => {
                     #[allow(non_camel_case_types)]
                     struct SetTargetStateSvc<T: Management>(pub Arc<T>);
-                    impl<T: Management> tonic::server::UnaryService<super::SetTargetStateRequest>
-                        for SetTargetStateSvc<T>
-                    {
+                    impl<
+                        T: Management,
+                    > tonic::server::UnaryService<super::SetTargetStateRequest>
+                    for SetTargetStateSvc<T> {
                         type Response = super::SetTargetStateResponse;
-                        type Future = BoxFuture<tonic::Response<Self::Response>, tonic::Status>;
+                        type Future = BoxFuture<
+                            tonic::Response<Self::Response>,
+                            tonic::Status,
+                        >;
                         fn call(
                             &mut self,
                             request: tonic::Request<super::SetTargetStateRequest>,
@@ -2082,19 +2517,28 @@ pub mod management_server {
                 "/management.Management/ResetTargetRegistrationToken" => {
                     #[allow(non_camel_case_types)]
                     struct ResetTargetRegistrationTokenSvc<T: Management>(pub Arc<T>);
-                    impl<T: Management>
-                        tonic::server::UnaryService<super::ResetTargetRegistrationTokenRequest>
-                        for ResetTargetRegistrationTokenSvc<T>
-                    {
+                    impl<
+                        T: Management,
+                    > tonic::server::UnaryService<
+                        super::ResetTargetRegistrationTokenRequest,
+                    > for ResetTargetRegistrationTokenSvc<T> {
                         type Response = super::ResetTargetRegistrationTokenResponse;
-                        type Future = BoxFuture<tonic::Response<Self::Response>, tonic::Status>;
+                        type Future = BoxFuture<
+                            tonic::Response<Self::Response>,
+                            tonic::Status,
+                        >;
                         fn call(
                             &mut self,
-                            request: tonic::Request<super::ResetTargetRegistrationTokenRequest>,
+                            request: tonic::Request<
+                                super::ResetTargetRegistrationTokenRequest,
+                            >,
                         ) -> Self::Future {
                             let inner = Arc::clone(&self.0);
                             let fut = async move {
-                                <T as Management>::reset_target_registration_token(&inner, request)
+                                <T as Management>::reset_target_registration_token(
+                                        &inner,
+                                        request,
+                                    )
                                     .await
                             };
                             Box::pin(fut)
@@ -2125,16 +2569,23 @@ pub mod management_server {
                 "/management.Management/GetPools" => {
                     #[allow(non_camel_case_types)]
                     struct GetPoolsSvc<T: Management>(pub Arc<T>);
-                    impl<T: Management> tonic::server::UnaryService<super::GetPoolsRequest> for GetPoolsSvc<T> {
+                    impl<
+                        T: Management,
+                    > tonic::server::UnaryService<super::GetPoolsRequest>
+                    for GetPoolsSvc<T> {
                         type Response = super::GetPoolsResponse;
-                        type Future = BoxFuture<tonic::Response<Self::Response>, tonic::Status>;
+                        type Future = BoxFuture<
+                            tonic::Response<Self::Response>,
+                            tonic::Status,
+                        >;
                         fn call(
                             &mut self,
                             request: tonic::Request<super::GetPoolsRequest>,
                         ) -> Self::Future {
                             let inner = Arc::clone(&self.0);
-                            let fut =
-                                async move { <T as Management>::get_pools(&inner, request).await };
+                            let fut = async move {
+                                <T as Management>::get_pools(&inner, request).await
+                            };
                             Box::pin(fut)
                         }
                     }
@@ -2163,9 +2614,15 @@ pub mod management_server {
                 "/management.Management/CreatePool" => {
                     #[allow(non_camel_case_types)]
                     struct CreatePoolSvc<T: Management>(pub Arc<T>);
-                    impl<T: Management> tonic::server::UnaryService<super::CreatePoolRequest> for CreatePoolSvc<T> {
+                    impl<
+                        T: Management,
+                    > tonic::server::UnaryService<super::CreatePoolRequest>
+                    for CreatePoolSvc<T> {
                         type Response = super::CreatePoolResponse;
-                        type Future = BoxFuture<tonic::Response<Self::Response>, tonic::Status>;
+                        type Future = BoxFuture<
+                            tonic::Response<Self::Response>,
+                            tonic::Status,
+                        >;
                         fn call(
                             &mut self,
                             request: tonic::Request<super::CreatePoolRequest>,
@@ -2202,9 +2659,15 @@ pub mod management_server {
                 "/management.Management/AssignPool" => {
                     #[allow(non_camel_case_types)]
                     struct AssignPoolSvc<T: Management>(pub Arc<T>);
-                    impl<T: Management> tonic::server::UnaryService<super::AssignPoolRequest> for AssignPoolSvc<T> {
+                    impl<
+                        T: Management,
+                    > tonic::server::UnaryService<super::AssignPoolRequest>
+                    for AssignPoolSvc<T> {
                         type Response = super::AssignPoolResponse;
-                        type Future = BoxFuture<tonic::Response<Self::Response>, tonic::Status>;
+                        type Future = BoxFuture<
+                            tonic::Response<Self::Response>,
+                            tonic::Status,
+                        >;
                         fn call(
                             &mut self,
                             request: tonic::Request<super::AssignPoolRequest>,
@@ -2241,9 +2704,15 @@ pub mod management_server {
                 "/management.Management/DeletePool" => {
                     #[allow(non_camel_case_types)]
                     struct DeletePoolSvc<T: Management>(pub Arc<T>);
-                    impl<T: Management> tonic::server::UnaryService<super::DeletePoolRequest> for DeletePoolSvc<T> {
+                    impl<
+                        T: Management,
+                    > tonic::server::UnaryService<super::DeletePoolRequest>
+                    for DeletePoolSvc<T> {
                         type Response = super::DeletePoolResponse;
-                        type Future = BoxFuture<tonic::Response<Self::Response>, tonic::Status>;
+                        type Future = BoxFuture<
+                            tonic::Response<Self::Response>,
+                            tonic::Status,
+                        >;
                         fn call(
                             &mut self,
                             request: tonic::Request<super::DeletePoolRequest>,
@@ -2280,11 +2749,15 @@ pub mod management_server {
                 "/management.Management/GetBuddyGroups" => {
                     #[allow(non_camel_case_types)]
                     struct GetBuddyGroupsSvc<T: Management>(pub Arc<T>);
-                    impl<T: Management> tonic::server::UnaryService<super::GetBuddyGroupsRequest>
-                        for GetBuddyGroupsSvc<T>
-                    {
+                    impl<
+                        T: Management,
+                    > tonic::server::UnaryService<super::GetBuddyGroupsRequest>
+                    for GetBuddyGroupsSvc<T> {
                         type Response = super::GetBuddyGroupsResponse;
-                        type Future = BoxFuture<tonic::Response<Self::Response>, tonic::Status>;
+                        type Future = BoxFuture<
+                            tonic::Response<Self::Response>,
+                            tonic::Status,
+                        >;
                         fn call(
                             &mut self,
                             request: tonic::Request<super::GetBuddyGroupsRequest>,
@@ -2321,11 +2794,15 @@ pub mod management_server {
                 "/management.Management/CreateBuddyGroup" => {
                     #[allow(non_camel_case_types)]
                     struct CreateBuddyGroupSvc<T: Management>(pub Arc<T>);
-                    impl<T: Management> tonic::server::UnaryService<super::CreateBuddyGroupRequest>
-                        for CreateBuddyGroupSvc<T>
-                    {
+                    impl<
+                        T: Management,
+                    > tonic::server::UnaryService<super::CreateBuddyGroupRequest>
+                    for CreateBuddyGroupSvc<T> {
                         type Response = super::CreateBuddyGroupResponse;
-                        type Future = BoxFuture<tonic::Response<Self::Response>, tonic::Status>;
+                        type Future = BoxFuture<
+                            tonic::Response<Self::Response>,
+                            tonic::Status,
+                        >;
                         fn call(
                             &mut self,
                             request: tonic::Request<super::CreateBuddyGroupRequest>,
@@ -2362,11 +2839,15 @@ pub mod management_server {
                 "/management.Management/ModifyBuddyGroup" => {
                     #[allow(non_camel_case_types)]
                     struct ModifyBuddyGroupSvc<T: Management>(pub Arc<T>);
-                    impl<T: Management> tonic::server::UnaryService<super::ModifyBuddyGroupRequest>
-                        for ModifyBuddyGroupSvc<T>
-                    {
+                    impl<
+                        T: Management,
+                    > tonic::server::UnaryService<super::ModifyBuddyGroupRequest>
+                    for ModifyBuddyGroupSvc<T> {
                         type Response = super::ModifyBuddyGroupResponse;
-                        type Future = BoxFuture<tonic::Response<Self::Response>, tonic::Status>;
+                        type Future = BoxFuture<
+                            tonic::Response<Self::Response>,
+                            tonic::Status,
+                        >;
                         fn call(
                             &mut self,
                             request: tonic::Request<super::ModifyBuddyGroupRequest>,
@@ -2403,11 +2884,15 @@ pub mod management_server {
                 "/management.Management/DeleteBuddyGroup" => {
                     #[allow(non_camel_case_types)]
                     struct DeleteBuddyGroupSvc<T: Management>(pub Arc<T>);
-                    impl<T: Management> tonic::server::UnaryService<super::DeleteBuddyGroupRequest>
-                        for DeleteBuddyGroupSvc<T>
-                    {
+                    impl<
+                        T: Management,
+                    > tonic::server::UnaryService<super::DeleteBuddyGroupRequest>
+                    for DeleteBuddyGroupSvc<T> {
                         type Response = super::DeleteBuddyGroupResponse;
-                        type Future = BoxFuture<tonic::Response<Self::Response>, tonic::Status>;
+                        type Future = BoxFuture<
+                            tonic::Response<Self::Response>,
+                            tonic::Status,
+                        >;
                         fn call(
                             &mut self,
                             request: tonic::Request<super::DeleteBuddyGroupRequest>,
@@ -2444,11 +2929,15 @@ pub mod management_server {
                 "/management.Management/MirrorRootInode" => {
                     #[allow(non_camel_case_types)]
                     struct MirrorRootInodeSvc<T: Management>(pub Arc<T>);
-                    impl<T: Management> tonic::server::UnaryService<super::MirrorRootInodeRequest>
-                        for MirrorRootInodeSvc<T>
-                    {
+                    impl<
+                        T: Management,
+                    > tonic::server::UnaryService<super::MirrorRootInodeRequest>
+                    for MirrorRootInodeSvc<T> {
                         type Response = super::MirrorRootInodeResponse;
-                        type Future = BoxFuture<tonic::Response<Self::Response>, tonic::Status>;
+                        type Future = BoxFuture<
+                            tonic::Response<Self::Response>,
+                            tonic::Status,
+                        >;
                         fn call(
                             &mut self,
                             request: tonic::Request<super::MirrorRootInodeRequest>,
@@ -2485,9 +2974,15 @@ pub mod management_server {
                 "/management.Management/StartResync" => {
                     #[allow(non_camel_case_types)]
                     struct StartResyncSvc<T: Management>(pub Arc<T>);
-                    impl<T: Management> tonic::server::UnaryService<super::StartResyncRequest> for StartResyncSvc<T> {
+                    impl<
+                        T: Management,
+                    > tonic::server::UnaryService<super::StartResyncRequest>
+                    for StartResyncSvc<T> {
                         type Response = super::StartResyncResponse;
-                        type Future = BoxFuture<tonic::Response<Self::Response>, tonic::Status>;
+                        type Future = BoxFuture<
+                            tonic::Response<Self::Response>,
+                            tonic::Status,
+                        >;
                         fn call(
                             &mut self,
                             request: tonic::Request<super::StartResyncRequest>,
@@ -2524,19 +3019,23 @@ pub mod management_server {
                 "/management.Management/SetDefaultQuotaLimits" => {
                     #[allow(non_camel_case_types)]
                     struct SetDefaultQuotaLimitsSvc<T: Management>(pub Arc<T>);
-                    impl<T: Management>
-                        tonic::server::UnaryService<super::SetDefaultQuotaLimitsRequest>
-                        for SetDefaultQuotaLimitsSvc<T>
-                    {
+                    impl<
+                        T: Management,
+                    > tonic::server::UnaryService<super::SetDefaultQuotaLimitsRequest>
+                    for SetDefaultQuotaLimitsSvc<T> {
                         type Response = super::SetDefaultQuotaLimitsResponse;
-                        type Future = BoxFuture<tonic::Response<Self::Response>, tonic::Status>;
+                        type Future = BoxFuture<
+                            tonic::Response<Self::Response>,
+                            tonic::Status,
+                        >;
                         fn call(
                             &mut self,
                             request: tonic::Request<super::SetDefaultQuotaLimitsRequest>,
                         ) -> Self::Future {
                             let inner = Arc::clone(&self.0);
                             let fut = async move {
-                                <T as Management>::set_default_quota_limits(&inner, request).await
+                                <T as Management>::set_default_quota_limits(&inner, request)
+                                    .await
                             };
                             Box::pin(fut)
                         }
@@ -2566,11 +3065,15 @@ pub mod management_server {
                 "/management.Management/SetQuotaLimits" => {
                     #[allow(non_camel_case_types)]
                     struct SetQuotaLimitsSvc<T: Management>(pub Arc<T>);
-                    impl<T: Management> tonic::server::UnaryService<super::SetQuotaLimitsRequest>
-                        for SetQuotaLimitsSvc<T>
-                    {
+                    impl<
+                        T: Management,
+                    > tonic::server::UnaryService<super::SetQuotaLimitsRequest>
+                    for SetQuotaLimitsSvc<T> {
                         type Response = super::SetQuotaLimitsResponse;
-                        type Future = BoxFuture<tonic::Response<Self::Response>, tonic::Status>;
+                        type Future = BoxFuture<
+                            tonic::Response<Self::Response>,
+                            tonic::Status,
+                        >;
                         fn call(
                             &mut self,
                             request: tonic::Request<super::SetQuotaLimitsRequest>,
@@ -2607,14 +3110,16 @@ pub mod management_server {
                 "/management.Management/GetQuotaLimits" => {
                     #[allow(non_camel_case_types)]
                     struct GetQuotaLimitsSvc<T: Management>(pub Arc<T>);
-                    impl<T: Management>
-                        tonic::server::ServerStreamingService<super::GetQuotaLimitsRequest>
-                        for GetQuotaLimitsSvc<T>
-                    {
+                    impl<
+                        T: Management,
+                    > tonic::server::ServerStreamingService<super::GetQuotaLimitsRequest>
+                    for GetQuotaLimitsSvc<T> {
                         type Response = super::GetQuotaLimitsResponse;
                         type ResponseStream = T::GetQuotaLimitsStream;
-                        type Future =
-                            BoxFuture<tonic::Response<Self::ResponseStream>, tonic::Status>;
+                        type Future = BoxFuture<
+                            tonic::Response<Self::ResponseStream>,
+                            tonic::Status,
+                        >;
                         fn call(
                             &mut self,
                             request: tonic::Request<super::GetQuotaLimitsRequest>,
@@ -2651,14 +3156,16 @@ pub mod management_server {
                 "/management.Management/GetQuotaUsage" => {
                     #[allow(non_camel_case_types)]
                     struct GetQuotaUsageSvc<T: Management>(pub Arc<T>);
-                    impl<T: Management>
-                        tonic::server::ServerStreamingService<super::GetQuotaUsageRequest>
-                        for GetQuotaUsageSvc<T>
-                    {
+                    impl<
+                        T: Management,
+                    > tonic::server::ServerStreamingService<super::GetQuotaUsageRequest>
+                    for GetQuotaUsageSvc<T> {
                         type Response = super::GetQuotaUsageResponse;
                         type ResponseStream = T::GetQuotaUsageStream;
-                        type Future =
-                            BoxFuture<tonic::Response<Self::ResponseStream>, tonic::Status>;
+                        type Future = BoxFuture<
+                            tonic::Response<Self::ResponseStream>,
+                            tonic::Status,
+                        >;
                         fn call(
                             &mut self,
                             request: tonic::Request<super::GetQuotaUsageRequest>,
@@ -2695,9 +3202,15 @@ pub mod management_server {
                 "/management.Management/GetLicense" => {
                     #[allow(non_camel_case_types)]
                     struct GetLicenseSvc<T: Management>(pub Arc<T>);
-                    impl<T: Management> tonic::server::UnaryService<super::GetLicenseRequest> for GetLicenseSvc<T> {
+                    impl<
+                        T: Management,
+                    > tonic::server::UnaryService<super::GetLicenseRequest>
+                    for GetLicenseSvc<T> {
                         type Response = super::GetLicenseResponse;
-                        type Future = BoxFuture<tonic::Response<Self::Response>, tonic::Status>;
+                        type Future = BoxFuture<
+                            tonic::Response<Self::Response>,
+                            tonic::Status,
+                        >;
                         fn call(
                             &mut self,
                             request: tonic::Request<super::GetLicenseRequest>,
@@ -2734,11 +3247,15 @@ pub mod management_server {
                 "/management.Management/RegisterIdentity" => {
                     #[allow(non_camel_case_types)]
                     struct RegisterIdentitySvc<T: Management>(pub Arc<T>);
-                    impl<T: Management> tonic::server::UnaryService<super::RegisterIdentityRequest>
-                        for RegisterIdentitySvc<T>
-                    {
+                    impl<
+                        T: Management,
+                    > tonic::server::UnaryService<super::RegisterIdentityRequest>
+                    for RegisterIdentitySvc<T> {
                         type Response = super::RegisterIdentityResponse;
-                        type Future = BoxFuture<tonic::Response<Self::Response>, tonic::Status>;
+                        type Future = BoxFuture<
+                            tonic::Response<Self::Response>,
+                            tonic::Status,
+                        >;
                         fn call(
                             &mut self,
                             request: tonic::Request<super::RegisterIdentityRequest>,
@@ -2775,11 +3292,15 @@ pub mod management_server {
                 "/management.Management/GetIdentities" => {
                     #[allow(non_camel_case_types)]
                     struct GetIdentitiesSvc<T: Management>(pub Arc<T>);
-                    impl<T: Management> tonic::server::UnaryService<super::GetIdentitiesRequest>
-                        for GetIdentitiesSvc<T>
-                    {
+                    impl<
+                        T: Management,
+                    > tonic::server::UnaryService<super::GetIdentitiesRequest>
+                    for GetIdentitiesSvc<T> {
                         type Response = super::GetIdentitiesResponse;
-                        type Future = BoxFuture<tonic::Response<Self::Response>, tonic::Status>;
+                        type Future = BoxFuture<
+                            tonic::Response<Self::Response>,
+                            tonic::Status,
+                        >;
                         fn call(
                             &mut self,
                             request: tonic::Request<super::GetIdentitiesRequest>,
@@ -2816,19 +3337,23 @@ pub mod management_server {
                 "/management.Management/GenerateIdentityToken" => {
                     #[allow(non_camel_case_types)]
                     struct GenerateIdentityTokenSvc<T: Management>(pub Arc<T>);
-                    impl<T: Management>
-                        tonic::server::UnaryService<super::GenerateIdentityTokenRequest>
-                        for GenerateIdentityTokenSvc<T>
-                    {
+                    impl<
+                        T: Management,
+                    > tonic::server::UnaryService<super::GenerateIdentityTokenRequest>
+                    for GenerateIdentityTokenSvc<T> {
                         type Response = super::GenerateIdentityTokenResponse;
-                        type Future = BoxFuture<tonic::Response<Self::Response>, tonic::Status>;
+                        type Future = BoxFuture<
+                            tonic::Response<Self::Response>,
+                            tonic::Status,
+                        >;
                         fn call(
                             &mut self,
                             request: tonic::Request<super::GenerateIdentityTokenRequest>,
                         ) -> Self::Future {
                             let inner = Arc::clone(&self.0);
                             let fut = async move {
-                                <T as Management>::generate_identity_token(&inner, request).await
+                                <T as Management>::generate_identity_token(&inner, request)
+                                    .await
                             };
                             Box::pin(fut)
                         }
@@ -2858,11 +3383,15 @@ pub mod management_server {
                 "/management.Management/GetPendingKeys" => {
                     #[allow(non_camel_case_types)]
                     struct GetPendingKeysSvc<T: Management>(pub Arc<T>);
-                    impl<T: Management> tonic::server::UnaryService<super::GetPendingKeysRequest>
-                        for GetPendingKeysSvc<T>
-                    {
+                    impl<
+                        T: Management,
+                    > tonic::server::UnaryService<super::GetPendingKeysRequest>
+                    for GetPendingKeysSvc<T> {
                         type Response = super::GetPendingKeysResponse;
-                        type Future = BoxFuture<tonic::Response<Self::Response>, tonic::Status>;
+                        type Future = BoxFuture<
+                            tonic::Response<Self::Response>,
+                            tonic::Status,
+                        >;
                         fn call(
                             &mut self,
                             request: tonic::Request<super::GetPendingKeysRequest>,
@@ -2899,9 +3428,15 @@ pub mod management_server {
                 "/management.Management/ApproveKeys" => {
                     #[allow(non_camel_case_types)]
                     struct ApproveKeysSvc<T: Management>(pub Arc<T>);
-                    impl<T: Management> tonic::server::UnaryService<super::ApproveKeysRequest> for ApproveKeysSvc<T> {
+                    impl<
+                        T: Management,
+                    > tonic::server::UnaryService<super::ApproveKeysRequest>
+                    for ApproveKeysSvc<T> {
                         type Response = super::ApproveKeysResponse;
-                        type Future = BoxFuture<tonic::Response<Self::Response>, tonic::Status>;
+                        type Future = BoxFuture<
+                            tonic::Response<Self::Response>,
+                            tonic::Status,
+                        >;
                         fn call(
                             &mut self,
                             request: tonic::Request<super::ApproveKeysRequest>,
@@ -2938,9 +3473,15 @@ pub mod management_server {
                 "/management.Management/RejectKeys" => {
                     #[allow(non_camel_case_types)]
                     struct RejectKeysSvc<T: Management>(pub Arc<T>);
-                    impl<T: Management> tonic::server::UnaryService<super::RejectKeysRequest> for RejectKeysSvc<T> {
+                    impl<
+                        T: Management,
+                    > tonic::server::UnaryService<super::RejectKeysRequest>
+                    for RejectKeysSvc<T> {
                         type Response = super::RejectKeysResponse;
-                        type Future = BoxFuture<tonic::Response<Self::Response>, tonic::Status>;
+                        type Future = BoxFuture<
+                            tonic::Response<Self::Response>,
+                            tonic::Status,
+                        >;
                         fn call(
                             &mut self,
                             request: tonic::Request<super::RejectKeysRequest>,
@@ -2977,11 +3518,15 @@ pub mod management_server {
                 "/management.Management/ListIdentities" => {
                     #[allow(non_camel_case_types)]
                     struct ListIdentitiesSvc<T: Management>(pub Arc<T>);
-                    impl<T: Management> tonic::server::UnaryService<super::ListIdentitiesRequest>
-                        for ListIdentitiesSvc<T>
-                    {
+                    impl<
+                        T: Management,
+                    > tonic::server::UnaryService<super::ListIdentitiesRequest>
+                    for ListIdentitiesSvc<T> {
                         type Response = super::ListIdentitiesResponse;
-                        type Future = BoxFuture<tonic::Response<Self::Response>, tonic::Status>;
+                        type Future = BoxFuture<
+                            tonic::Response<Self::Response>,
+                            tonic::Status,
+                        >;
                         fn call(
                             &mut self,
                             request: tonic::Request<super::ListIdentitiesRequest>,
@@ -3018,11 +3563,15 @@ pub mod management_server {
                 "/management.Management/RevokeIdentity" => {
                     #[allow(non_camel_case_types)]
                     struct RevokeIdentitySvc<T: Management>(pub Arc<T>);
-                    impl<T: Management> tonic::server::UnaryService<super::RevokeIdentityRequest>
-                        for RevokeIdentitySvc<T>
-                    {
+                    impl<
+                        T: Management,
+                    > tonic::server::UnaryService<super::RevokeIdentityRequest>
+                    for RevokeIdentitySvc<T> {
                         type Response = super::RevokeIdentityResponse;
-                        type Future = BoxFuture<tonic::Response<Self::Response>, tonic::Status>;
+                        type Future = BoxFuture<
+                            tonic::Response<Self::Response>,
+                            tonic::Status,
+                        >;
                         fn call(
                             &mut self,
                             request: tonic::Request<super::RevokeIdentityRequest>,
@@ -3059,9 +3608,15 @@ pub mod management_server {
                 "/management.Management/ListTokens" => {
                     #[allow(non_camel_case_types)]
                     struct ListTokensSvc<T: Management>(pub Arc<T>);
-                    impl<T: Management> tonic::server::UnaryService<super::ListTokensRequest> for ListTokensSvc<T> {
+                    impl<
+                        T: Management,
+                    > tonic::server::UnaryService<super::ListTokensRequest>
+                    for ListTokensSvc<T> {
                         type Response = super::ListTokensResponse;
-                        type Future = BoxFuture<tonic::Response<Self::Response>, tonic::Status>;
+                        type Future = BoxFuture<
+                            tonic::Response<Self::Response>,
+                            tonic::Status,
+                        >;
                         fn call(
                             &mut self,
                             request: tonic::Request<super::ListTokensRequest>,
@@ -3098,9 +3653,15 @@ pub mod management_server {
                 "/management.Management/RevokeTokens" => {
                     #[allow(non_camel_case_types)]
                     struct RevokeTokensSvc<T: Management>(pub Arc<T>);
-                    impl<T: Management> tonic::server::UnaryService<super::RevokeTokensRequest> for RevokeTokensSvc<T> {
+                    impl<
+                        T: Management,
+                    > tonic::server::UnaryService<super::RevokeTokensRequest>
+                    for RevokeTokensSvc<T> {
                         type Response = super::RevokeTokensResponse;
-                        type Future = BoxFuture<tonic::Response<Self::Response>, tonic::Status>;
+                        type Future = BoxFuture<
+                            tonic::Response<Self::Response>,
+                            tonic::Status,
+                        >;
                         fn call(
                             &mut self,
                             request: tonic::Request<super::RevokeTokensRequest>,
@@ -3134,19 +3695,25 @@ pub mod management_server {
                     };
                     Box::pin(fut)
                 }
-                _ => Box::pin(async move {
-                    let mut response = http::Response::new(tonic::body::Body::default());
-                    let headers = response.headers_mut();
-                    headers.insert(
-                        tonic::Status::GRPC_STATUS,
-                        (tonic::Code::Unimplemented as i32).into(),
-                    );
-                    headers.insert(
-                        http::header::CONTENT_TYPE,
-                        tonic::metadata::GRPC_CONTENT_TYPE,
-                    );
-                    Ok(response)
-                }),
+                _ => {
+                    Box::pin(async move {
+                        let mut response = http::Response::new(
+                            tonic::body::Body::default(),
+                        );
+                        let headers = response.headers_mut();
+                        headers
+                            .insert(
+                                tonic::Status::GRPC_STATUS,
+                                (tonic::Code::Unimplemented as i32).into(),
+                            );
+                        headers
+                            .insert(
+                                http::header::CONTENT_TYPE,
+                                tonic::metadata::GRPC_CONTENT_TYPE,
+                            );
+                        Ok(response)
+                    })
+                }
             }
         }
     }

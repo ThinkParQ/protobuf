@@ -20,7 +20,17 @@ pub struct HeartbeatResponse {
 }
 /// Nested message and enum types in `HeartbeatResponse`.
 pub mod heartbeat_response {
-    #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, ::prost::Enumeration)]
+    #[derive(
+        Clone,
+        Copy,
+        Debug,
+        PartialEq,
+        Eq,
+        Hash,
+        PartialOrd,
+        Ord,
+        ::prost::Enumeration
+    )]
     #[repr(i32)]
     pub enum State {
         /// Unlike elsewhere in this file, UNSPECIFIED is expected rather than a bug: it means the
@@ -83,7 +93,17 @@ pub struct SubmitWorkResponse {
 }
 /// Nested message and enum types in `SubmitWorkResponse`.
 pub mod submit_work_response {
-    #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, ::prost::Enumeration)]
+    #[derive(
+        Clone,
+        Copy,
+        Debug,
+        PartialEq,
+        Eq,
+        Hash,
+        PartialOrd,
+        Ord,
+        ::prost::Enumeration
+    )]
     #[repr(i32)]
     pub enum ResponseStatus {
         /// Unlike elsewhere in this file the zero value carries meaning rather than indicating a
@@ -128,7 +148,17 @@ pub struct UpdateWorkRequest {
 }
 /// Nested message and enum types in `UpdateWorkRequest`.
 pub mod update_work_request {
-    #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, ::prost::Enumeration)]
+    #[derive(
+        Clone,
+        Copy,
+        Debug,
+        PartialEq,
+        Eq,
+        Hash,
+        PartialOrd,
+        Ord,
+        ::prost::Enumeration
+    )]
     #[repr(i32)]
     pub enum NewState {
         /// This state has no semantic value and the state should never be UNSPECIFIED unless there
@@ -175,7 +205,17 @@ pub struct BulkUpdateWorkRequest {
 pub mod bulk_update_work_request {
     /// TODO: <https://github.com/ThinkParQ/bee-sync/issues/5>
     /// Allow bulk updates to work requests
-    #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, ::prost::Enumeration)]
+    #[derive(
+        Clone,
+        Copy,
+        Debug,
+        PartialEq,
+        Eq,
+        Hash,
+        PartialOrd,
+        Ord,
+        ::prost::Enumeration
+    )]
     #[repr(i32)]
     pub enum NewState {
         /// This state has no semantic value and the state should never be UNSPECIFIED unless there
@@ -273,8 +313,10 @@ pub struct JobRequestCfg {
     #[prost(bool, optional, tag = "10")]
     pub update: ::core::option::Option<bool>,
     #[prost(map = "string, string", tag = "13")]
-    pub metadata:
-        ::std::collections::HashMap<::prost::alloc::string::String, ::prost::alloc::string::String>,
+    pub metadata: ::std::collections::HashMap<
+        ::prost::alloc::string::String,
+        ::prost::alloc::string::String,
+    >,
     #[prost(string, optional, tag = "14")]
     pub tagging: ::core::option::Option<::prost::alloc::string::String>,
     #[prost(int32, optional, tag = "11")]
@@ -452,8 +494,10 @@ pub struct SyncJob {
     #[prost(bool, optional, tag = "7")]
     pub update: ::core::option::Option<bool>,
     #[prost(map = "string, string", tag = "9")]
-    pub metadata:
-        ::std::collections::HashMap<::prost::alloc::string::String, ::prost::alloc::string::String>,
+    pub metadata: ::std::collections::HashMap<
+        ::prost::alloc::string::String,
+        ::prost::alloc::string::String,
+    >,
     #[prost(string, optional, tag = "10")]
     pub tagging: ::core::option::Option<::prost::alloc::string::String>,
     #[prost(string, optional, tag = "12")]
@@ -463,7 +507,17 @@ pub struct SyncJob {
 }
 /// Nested message and enum types in `SyncJob`.
 pub mod sync_job {
-    #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, ::prost::Enumeration)]
+    #[derive(
+        Clone,
+        Copy,
+        Debug,
+        PartialEq,
+        Eq,
+        Hash,
+        PartialOrd,
+        Ord,
+        ::prost::Enumeration
+    )]
     #[repr(i32)]
     pub enum Operation {
         Unspecified = 0,
@@ -561,7 +615,17 @@ pub mod work {
         #[prost(bool, optional, tag = "7")]
         pub started: ::core::option::Option<bool>,
     }
-    #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, ::prost::Enumeration)]
+    #[derive(
+        Clone,
+        Copy,
+        Debug,
+        PartialEq,
+        Eq,
+        Hash,
+        PartialOrd,
+        Ord,
+        ::prost::Enumeration
+    )]
     #[repr(i32)]
     pub enum State {
         /// This state has no semantic value and the state should never be UNSPECIFIED unless there
@@ -673,7 +737,17 @@ pub struct UpdateConfigResponse {
 }
 /// Nested message and enum types in `UpdateConfigResponse`.
 pub mod update_config_response {
-    #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, ::prost::Enumeration)]
+    #[derive(
+        Clone,
+        Copy,
+        Debug,
+        PartialEq,
+        Eq,
+        Hash,
+        PartialOrd,
+        Ord,
+        ::prost::Enumeration
+    )]
     #[repr(i32)]
     pub enum Result {
         /// Should not be used. Exists only as the default if there is a programming error.
@@ -891,7 +965,15 @@ pub mod remote_storage_target {
         /// Nested message and enum types in `BulkOperation`.
         pub mod bulk_operation {
             #[derive(
-                Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, ::prost::Enumeration,
+                Clone,
+                Copy,
+                Debug,
+                PartialEq,
+                Eq,
+                Hash,
+                PartialOrd,
+                Ord,
+                ::prost::Enumeration
             )]
             #[repr(i32)]
             pub enum Operation {
@@ -969,7 +1051,10 @@ pub struct GetCapabilitiesResponse {
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct Feature {
     #[prost(map = "string, message", tag = "1")]
-    pub sub_feature: ::std::collections::HashMap<::prost::alloc::string::String, Feature>,
+    pub sub_feature: ::std::collections::HashMap<
+        ::prost::alloc::string::String,
+        Feature,
+    >,
 }
 #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct BuildInfo {
@@ -1027,10 +1112,10 @@ pub mod worker_node_client {
         dead_code,
         missing_docs,
         clippy::wildcard_imports,
-        clippy::let_unit_value
+        clippy::let_unit_value,
     )]
-    use tonic::codegen::http::Uri;
     use tonic::codegen::*;
+    use tonic::codegen::http::Uri;
     /// A WorkerNode is able to handle one or more types of work requests.
     #[derive(Debug, Clone)]
     pub struct WorkerNodeClient<T> {
@@ -1075,8 +1160,9 @@ pub mod worker_node_client {
                     <T as tonic::client::GrpcService<tonic::body::Body>>::ResponseBody,
                 >,
             >,
-            <T as tonic::codegen::Service<http::Request<tonic::body::Body>>>::Error:
-                Into<StdError> + std::marker::Send + std::marker::Sync,
+            <T as tonic::codegen::Service<
+                http::Request<tonic::body::Body>,
+            >>::Error: Into<StdError> + std::marker::Send + std::marker::Sync,
         {
             WorkerNodeClient::new(InterceptedService::new(inner, interceptor))
         }
@@ -1114,13 +1200,22 @@ pub mod worker_node_client {
         pub async fn update_config(
             &mut self,
             request: impl tonic::IntoRequest<super::UpdateConfigRequest>,
-        ) -> std::result::Result<tonic::Response<super::UpdateConfigResponse>, tonic::Status>
-        {
-            self.inner.ready().await.map_err(|e| {
-                tonic::Status::unknown(format!("Service was not ready: {}", e.into()))
-            })?;
+        ) -> std::result::Result<
+            tonic::Response<super::UpdateConfigResponse>,
+            tonic::Status,
+        > {
+            self.inner
+                .ready()
+                .await
+                .map_err(|e| {
+                    tonic::Status::unknown(
+                        format!("Service was not ready: {}", e.into()),
+                    )
+                })?;
             let codec = tonic_prost::ProstCodec::default();
-            let path = http::uri::PathAndQuery::from_static("/flex.WorkerNode/UpdateConfig");
+            let path = http::uri::PathAndQuery::from_static(
+                "/flex.WorkerNode/UpdateConfig",
+            );
             let mut req = request.into_request();
             req.extensions_mut()
                 .insert(GrpcMethod::new("flex.WorkerNode", "UpdateConfig"));
@@ -1129,27 +1224,45 @@ pub mod worker_node_client {
         pub async fn heartbeat(
             &mut self,
             request: impl tonic::IntoRequest<super::HeartbeatRequest>,
-        ) -> std::result::Result<tonic::Response<super::HeartbeatResponse>, tonic::Status> {
-            self.inner.ready().await.map_err(|e| {
-                tonic::Status::unknown(format!("Service was not ready: {}", e.into()))
-            })?;
+        ) -> std::result::Result<
+            tonic::Response<super::HeartbeatResponse>,
+            tonic::Status,
+        > {
+            self.inner
+                .ready()
+                .await
+                .map_err(|e| {
+                    tonic::Status::unknown(
+                        format!("Service was not ready: {}", e.into()),
+                    )
+                })?;
             let codec = tonic_prost::ProstCodec::default();
-            let path = http::uri::PathAndQuery::from_static("/flex.WorkerNode/Heartbeat");
+            let path = http::uri::PathAndQuery::from_static(
+                "/flex.WorkerNode/Heartbeat",
+            );
             let mut req = request.into_request();
-            req.extensions_mut()
-                .insert(GrpcMethod::new("flex.WorkerNode", "Heartbeat"));
+            req.extensions_mut().insert(GrpcMethod::new("flex.WorkerNode", "Heartbeat"));
             self.inner.unary(req, path, codec).await
         }
         pub async fn submit_work(
             &mut self,
             request: impl tonic::IntoRequest<super::SubmitWorkRequest>,
-        ) -> std::result::Result<tonic::Response<super::SubmitWorkResponse>, tonic::Status>
-        {
-            self.inner.ready().await.map_err(|e| {
-                tonic::Status::unknown(format!("Service was not ready: {}", e.into()))
-            })?;
+        ) -> std::result::Result<
+            tonic::Response<super::SubmitWorkResponse>,
+            tonic::Status,
+        > {
+            self.inner
+                .ready()
+                .await
+                .map_err(|e| {
+                    tonic::Status::unknown(
+                        format!("Service was not ready: {}", e.into()),
+                    )
+                })?;
             let codec = tonic_prost::ProstCodec::default();
-            let path = http::uri::PathAndQuery::from_static("/flex.WorkerNode/SubmitWork");
+            let path = http::uri::PathAndQuery::from_static(
+                "/flex.WorkerNode/SubmitWork",
+            );
             let mut req = request.into_request();
             req.extensions_mut()
                 .insert(GrpcMethod::new("flex.WorkerNode", "SubmitWork"));
@@ -1160,13 +1273,22 @@ pub mod worker_node_client {
         pub async fn update_work(
             &mut self,
             request: impl tonic::IntoRequest<super::UpdateWorkRequest>,
-        ) -> std::result::Result<tonic::Response<super::UpdateWorkResponse>, tonic::Status>
-        {
-            self.inner.ready().await.map_err(|e| {
-                tonic::Status::unknown(format!("Service was not ready: {}", e.into()))
-            })?;
+        ) -> std::result::Result<
+            tonic::Response<super::UpdateWorkResponse>,
+            tonic::Status,
+        > {
+            self.inner
+                .ready()
+                .await
+                .map_err(|e| {
+                    tonic::Status::unknown(
+                        format!("Service was not ready: {}", e.into()),
+                    )
+                })?;
             let codec = tonic_prost::ProstCodec::default();
-            let path = http::uri::PathAndQuery::from_static("/flex.WorkerNode/UpdateWork");
+            let path = http::uri::PathAndQuery::from_static(
+                "/flex.WorkerNode/UpdateWork",
+            );
             let mut req = request.into_request();
             req.extensions_mut()
                 .insert(GrpcMethod::new("flex.WorkerNode", "UpdateWork"));
@@ -1178,13 +1300,22 @@ pub mod worker_node_client {
         pub async fn bulk_update_work(
             &mut self,
             request: impl tonic::IntoRequest<super::BulkUpdateWorkRequest>,
-        ) -> std::result::Result<tonic::Response<super::BulkUpdateWorkResponse>, tonic::Status>
-        {
-            self.inner.ready().await.map_err(|e| {
-                tonic::Status::unknown(format!("Service was not ready: {}", e.into()))
-            })?;
+        ) -> std::result::Result<
+            tonic::Response<super::BulkUpdateWorkResponse>,
+            tonic::Status,
+        > {
+            self.inner
+                .ready()
+                .await
+                .map_err(|e| {
+                    tonic::Status::unknown(
+                        format!("Service was not ready: {}", e.into()),
+                    )
+                })?;
             let codec = tonic_prost::ProstCodec::default();
-            let path = http::uri::PathAndQuery::from_static("/flex.WorkerNode/BulkUpdateWork");
+            let path = http::uri::PathAndQuery::from_static(
+                "/flex.WorkerNode/BulkUpdateWork",
+            );
             let mut req = request.into_request();
             req.extensions_mut()
                 .insert(GrpcMethod::new("flex.WorkerNode", "BulkUpdateWork"));
@@ -1193,13 +1324,22 @@ pub mod worker_node_client {
         pub async fn get_capabilities(
             &mut self,
             request: impl tonic::IntoRequest<super::GetCapabilitiesRequest>,
-        ) -> std::result::Result<tonic::Response<super::GetCapabilitiesResponse>, tonic::Status>
-        {
-            self.inner.ready().await.map_err(|e| {
-                tonic::Status::unknown(format!("Service was not ready: {}", e.into()))
-            })?;
+        ) -> std::result::Result<
+            tonic::Response<super::GetCapabilitiesResponse>,
+            tonic::Status,
+        > {
+            self.inner
+                .ready()
+                .await
+                .map_err(|e| {
+                    tonic::Status::unknown(
+                        format!("Service was not ready: {}", e.into()),
+                    )
+                })?;
             let codec = tonic_prost::ProstCodec::default();
-            let path = http::uri::PathAndQuery::from_static("/flex.WorkerNode/GetCapabilities");
+            let path = http::uri::PathAndQuery::from_static(
+                "/flex.WorkerNode/GetCapabilities",
+            );
             let mut req = request.into_request();
             req.extensions_mut()
                 .insert(GrpcMethod::new("flex.WorkerNode", "GetCapabilities"));
@@ -1214,7 +1354,7 @@ pub mod worker_node_server {
         dead_code,
         missing_docs,
         clippy::wildcard_imports,
-        clippy::let_unit_value
+        clippy::let_unit_value,
     )]
     use tonic::codegen::*;
     /// Generated trait containing gRPC methods that should be implemented for use with WorkerNodeServer.
@@ -1223,32 +1363,50 @@ pub mod worker_node_server {
         async fn update_config(
             &self,
             request: tonic::Request<super::UpdateConfigRequest>,
-        ) -> std::result::Result<tonic::Response<super::UpdateConfigResponse>, tonic::Status>;
+        ) -> std::result::Result<
+            tonic::Response<super::UpdateConfigResponse>,
+            tonic::Status,
+        >;
         async fn heartbeat(
             &self,
             request: tonic::Request<super::HeartbeatRequest>,
-        ) -> std::result::Result<tonic::Response<super::HeartbeatResponse>, tonic::Status>;
+        ) -> std::result::Result<
+            tonic::Response<super::HeartbeatResponse>,
+            tonic::Status,
+        >;
         async fn submit_work(
             &self,
             request: tonic::Request<super::SubmitWorkRequest>,
-        ) -> std::result::Result<tonic::Response<super::SubmitWorkResponse>, tonic::Status>;
+        ) -> std::result::Result<
+            tonic::Response<super::SubmitWorkResponse>,
+            tonic::Status,
+        >;
         /// UpdateWork is used to change the state of existing work, such as cancelling work at a users
         /// request.
         async fn update_work(
             &self,
             request: tonic::Request<super::UpdateWorkRequest>,
-        ) -> std::result::Result<tonic::Response<super::UpdateWorkResponse>, tonic::Status>;
+        ) -> std::result::Result<
+            tonic::Response<super::UpdateWorkResponse>,
+            tonic::Status,
+        >;
         /// Used to change the state of all WRs assigned to a particular node. This is typically only
         /// used when initially connecting to a node, or if we want to drain the WRs assigned to a node
         /// if it is being removed.
         async fn bulk_update_work(
             &self,
             request: tonic::Request<super::BulkUpdateWorkRequest>,
-        ) -> std::result::Result<tonic::Response<super::BulkUpdateWorkResponse>, tonic::Status>;
+        ) -> std::result::Result<
+            tonic::Response<super::BulkUpdateWorkResponse>,
+            tonic::Status,
+        >;
         async fn get_capabilities(
             &self,
             request: tonic::Request<super::GetCapabilitiesRequest>,
-        ) -> std::result::Result<tonic::Response<super::GetCapabilitiesResponse>, tonic::Status>;
+        ) -> std::result::Result<
+            tonic::Response<super::GetCapabilitiesResponse>,
+            tonic::Status,
+        >;
     }
     /// A WorkerNode is able to handle one or more types of work requests.
     #[derive(Debug)]
@@ -1272,7 +1430,10 @@ pub mod worker_node_server {
                 max_encoding_message_size: None,
             }
         }
-        pub fn with_interceptor<F>(inner: T, interceptor: F) -> InterceptedService<Self, F>
+        pub fn with_interceptor<F>(
+            inner: T,
+            interceptor: F,
+        ) -> InterceptedService<Self, F>
         where
             F: tonic::service::Interceptor,
         {
@@ -1327,9 +1488,15 @@ pub mod worker_node_server {
                 "/flex.WorkerNode/UpdateConfig" => {
                     #[allow(non_camel_case_types)]
                     struct UpdateConfigSvc<T: WorkerNode>(pub Arc<T>);
-                    impl<T: WorkerNode> tonic::server::UnaryService<super::UpdateConfigRequest> for UpdateConfigSvc<T> {
+                    impl<
+                        T: WorkerNode,
+                    > tonic::server::UnaryService<super::UpdateConfigRequest>
+                    for UpdateConfigSvc<T> {
                         type Response = super::UpdateConfigResponse;
-                        type Future = BoxFuture<tonic::Response<Self::Response>, tonic::Status>;
+                        type Future = BoxFuture<
+                            tonic::Response<Self::Response>,
+                            tonic::Status,
+                        >;
                         fn call(
                             &mut self,
                             request: tonic::Request<super::UpdateConfigRequest>,
@@ -1366,16 +1533,23 @@ pub mod worker_node_server {
                 "/flex.WorkerNode/Heartbeat" => {
                     #[allow(non_camel_case_types)]
                     struct HeartbeatSvc<T: WorkerNode>(pub Arc<T>);
-                    impl<T: WorkerNode> tonic::server::UnaryService<super::HeartbeatRequest> for HeartbeatSvc<T> {
+                    impl<
+                        T: WorkerNode,
+                    > tonic::server::UnaryService<super::HeartbeatRequest>
+                    for HeartbeatSvc<T> {
                         type Response = super::HeartbeatResponse;
-                        type Future = BoxFuture<tonic::Response<Self::Response>, tonic::Status>;
+                        type Future = BoxFuture<
+                            tonic::Response<Self::Response>,
+                            tonic::Status,
+                        >;
                         fn call(
                             &mut self,
                             request: tonic::Request<super::HeartbeatRequest>,
                         ) -> Self::Future {
                             let inner = Arc::clone(&self.0);
-                            let fut =
-                                async move { <T as WorkerNode>::heartbeat(&inner, request).await };
+                            let fut = async move {
+                                <T as WorkerNode>::heartbeat(&inner, request).await
+                            };
                             Box::pin(fut)
                         }
                     }
@@ -1404,9 +1578,15 @@ pub mod worker_node_server {
                 "/flex.WorkerNode/SubmitWork" => {
                     #[allow(non_camel_case_types)]
                     struct SubmitWorkSvc<T: WorkerNode>(pub Arc<T>);
-                    impl<T: WorkerNode> tonic::server::UnaryService<super::SubmitWorkRequest> for SubmitWorkSvc<T> {
+                    impl<
+                        T: WorkerNode,
+                    > tonic::server::UnaryService<super::SubmitWorkRequest>
+                    for SubmitWorkSvc<T> {
                         type Response = super::SubmitWorkResponse;
-                        type Future = BoxFuture<tonic::Response<Self::Response>, tonic::Status>;
+                        type Future = BoxFuture<
+                            tonic::Response<Self::Response>,
+                            tonic::Status,
+                        >;
                         fn call(
                             &mut self,
                             request: tonic::Request<super::SubmitWorkRequest>,
@@ -1443,9 +1623,15 @@ pub mod worker_node_server {
                 "/flex.WorkerNode/UpdateWork" => {
                     #[allow(non_camel_case_types)]
                     struct UpdateWorkSvc<T: WorkerNode>(pub Arc<T>);
-                    impl<T: WorkerNode> tonic::server::UnaryService<super::UpdateWorkRequest> for UpdateWorkSvc<T> {
+                    impl<
+                        T: WorkerNode,
+                    > tonic::server::UnaryService<super::UpdateWorkRequest>
+                    for UpdateWorkSvc<T> {
                         type Response = super::UpdateWorkResponse;
-                        type Future = BoxFuture<tonic::Response<Self::Response>, tonic::Status>;
+                        type Future = BoxFuture<
+                            tonic::Response<Self::Response>,
+                            tonic::Status,
+                        >;
                         fn call(
                             &mut self,
                             request: tonic::Request<super::UpdateWorkRequest>,
@@ -1482,11 +1668,15 @@ pub mod worker_node_server {
                 "/flex.WorkerNode/BulkUpdateWork" => {
                     #[allow(non_camel_case_types)]
                     struct BulkUpdateWorkSvc<T: WorkerNode>(pub Arc<T>);
-                    impl<T: WorkerNode> tonic::server::UnaryService<super::BulkUpdateWorkRequest>
-                        for BulkUpdateWorkSvc<T>
-                    {
+                    impl<
+                        T: WorkerNode,
+                    > tonic::server::UnaryService<super::BulkUpdateWorkRequest>
+                    for BulkUpdateWorkSvc<T> {
                         type Response = super::BulkUpdateWorkResponse;
-                        type Future = BoxFuture<tonic::Response<Self::Response>, tonic::Status>;
+                        type Future = BoxFuture<
+                            tonic::Response<Self::Response>,
+                            tonic::Status,
+                        >;
                         fn call(
                             &mut self,
                             request: tonic::Request<super::BulkUpdateWorkRequest>,
@@ -1523,11 +1713,15 @@ pub mod worker_node_server {
                 "/flex.WorkerNode/GetCapabilities" => {
                     #[allow(non_camel_case_types)]
                     struct GetCapabilitiesSvc<T: WorkerNode>(pub Arc<T>);
-                    impl<T: WorkerNode> tonic::server::UnaryService<super::GetCapabilitiesRequest>
-                        for GetCapabilitiesSvc<T>
-                    {
+                    impl<
+                        T: WorkerNode,
+                    > tonic::server::UnaryService<super::GetCapabilitiesRequest>
+                    for GetCapabilitiesSvc<T> {
                         type Response = super::GetCapabilitiesResponse;
-                        type Future = BoxFuture<tonic::Response<Self::Response>, tonic::Status>;
+                        type Future = BoxFuture<
+                            tonic::Response<Self::Response>,
+                            tonic::Status,
+                        >;
                         fn call(
                             &mut self,
                             request: tonic::Request<super::GetCapabilitiesRequest>,
@@ -1561,19 +1755,25 @@ pub mod worker_node_server {
                     };
                     Box::pin(fut)
                 }
-                _ => Box::pin(async move {
-                    let mut response = http::Response::new(tonic::body::Body::default());
-                    let headers = response.headers_mut();
-                    headers.insert(
-                        tonic::Status::GRPC_STATUS,
-                        (tonic::Code::Unimplemented as i32).into(),
-                    );
-                    headers.insert(
-                        http::header::CONTENT_TYPE,
-                        tonic::metadata::GRPC_CONTENT_TYPE,
-                    );
-                    Ok(response)
-                }),
+                _ => {
+                    Box::pin(async move {
+                        let mut response = http::Response::new(
+                            tonic::body::Body::default(),
+                        );
+                        let headers = response.headers_mut();
+                        headers
+                            .insert(
+                                tonic::Status::GRPC_STATUS,
+                                (tonic::Code::Unimplemented as i32).into(),
+                            );
+                        headers
+                            .insert(
+                                http::header::CONTENT_TYPE,
+                                tonic::metadata::GRPC_CONTENT_TYPE,
+                            );
+                        Ok(response)
+                    })
+                }
             }
         }
     }
