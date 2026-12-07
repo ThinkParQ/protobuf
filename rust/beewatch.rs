@@ -50,17 +50,7 @@ pub struct V1Event {
 }
 /// Nested message and enum types in `V1Event`.
 pub mod v1_event {
-    #[derive(
-        Clone,
-        Copy,
-        Debug,
-        PartialEq,
-        Eq,
-        Hash,
-        PartialOrd,
-        Ord,
-        ::prost::Enumeration
-    )]
+    #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, ::prost::Enumeration)]
     #[repr(i32)]
     pub enum Type {
         Flush = 0,
@@ -144,17 +134,7 @@ pub struct V2Event {
 }
 /// Nested message and enum types in `V2Event`.
 pub mod v2_event {
-    #[derive(
-        Clone,
-        Copy,
-        Debug,
-        PartialEq,
-        Eq,
-        Hash,
-        PartialOrd,
-        Ord,
-        ::prost::Enumeration
-    )]
+    #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, ::prost::Enumeration)]
     #[repr(i32)]
     pub enum Type {
         Invalid = 0,
@@ -281,10 +261,10 @@ pub mod subscriber_client {
         dead_code,
         missing_docs,
         clippy::wildcard_imports,
-        clippy::let_unit_value,
+        clippy::let_unit_value
     )]
-    use tonic::codegen::*;
     use tonic::codegen::http::Uri;
+    use tonic::codegen::*;
     #[derive(Debug, Clone)]
     pub struct SubscriberClient<T> {
         inner: tonic::client::Grpc<T>,
@@ -328,9 +308,8 @@ pub mod subscriber_client {
                     <T as tonic::client::GrpcService<tonic::body::Body>>::ResponseBody,
                 >,
             >,
-            <T as tonic::codegen::Service<
-                http::Request<tonic::body::Body>,
-            >>::Error: Into<StdError> + std::marker::Send + std::marker::Sync,
+            <T as tonic::codegen::Service<http::Request<tonic::body::Body>>>::Error:
+                Into<StdError> + std::marker::Send + std::marker::Sync,
         {
             SubscriberClient::new(InterceptedService::new(inner, interceptor))
         }
@@ -372,18 +351,11 @@ pub mod subscriber_client {
             tonic::Response<tonic::codec::Streaming<super::Response>>,
             tonic::Status,
         > {
-            self.inner
-                .ready()
-                .await
-                .map_err(|e| {
-                    tonic::Status::unknown(
-                        format!("Service was not ready: {}", e.into()),
-                    )
-                })?;
+            self.inner.ready().await.map_err(|e| {
+                tonic::Status::unknown(format!("Service was not ready: {}", e.into()))
+            })?;
             let codec = tonic_prost::ProstCodec::default();
-            let path = http::uri::PathAndQuery::from_static(
-                "/beewatch.Subscriber/ReceiveEvents",
-            );
+            let path = http::uri::PathAndQuery::from_static("/beewatch.Subscriber/ReceiveEvents");
             let mut req = request.into_streaming_request();
             req.extensions_mut()
                 .insert(GrpcMethod::new("beewatch.Subscriber", "ReceiveEvents"));
@@ -398,7 +370,7 @@ pub mod subscriber_server {
         dead_code,
         missing_docs,
         clippy::wildcard_imports,
-        clippy::let_unit_value,
+        clippy::let_unit_value
     )]
     use tonic::codegen::*;
     /// Generated trait containing gRPC methods that should be implemented for use with SubscriberServer.
@@ -407,16 +379,12 @@ pub mod subscriber_server {
         /// Server streaming response type for the ReceiveEvents method.
         type ReceiveEventsStream: tonic::codegen::tokio_stream::Stream<
                 Item = std::result::Result<super::Response, tonic::Status>,
-            >
-            + std::marker::Send
+            > + std::marker::Send
             + 'static;
         async fn receive_events(
             &self,
             request: tonic::Request<tonic::Streaming<super::Event>>,
-        ) -> std::result::Result<
-            tonic::Response<Self::ReceiveEventsStream>,
-            tonic::Status,
-        >;
+        ) -> std::result::Result<tonic::Response<Self::ReceiveEventsStream>, tonic::Status>;
     }
     #[derive(Debug)]
     pub struct SubscriberServer<T> {
@@ -439,10 +407,7 @@ pub mod subscriber_server {
                 max_encoding_message_size: None,
             }
         }
-        pub fn with_interceptor<F>(
-            inner: T,
-            interceptor: F,
-        ) -> InterceptedService<Self, F>
+        pub fn with_interceptor<F>(inner: T, interceptor: F) -> InterceptedService<Self, F>
         where
             F: tonic::service::Interceptor,
         {
@@ -497,14 +462,11 @@ pub mod subscriber_server {
                 "/beewatch.Subscriber/ReceiveEvents" => {
                     #[allow(non_camel_case_types)]
                     struct ReceiveEventsSvc<T: Subscriber>(pub Arc<T>);
-                    impl<T: Subscriber> tonic::server::StreamingService<super::Event>
-                    for ReceiveEventsSvc<T> {
+                    impl<T: Subscriber> tonic::server::StreamingService<super::Event> for ReceiveEventsSvc<T> {
                         type Response = super::Response;
                         type ResponseStream = T::ReceiveEventsStream;
-                        type Future = BoxFuture<
-                            tonic::Response<Self::ResponseStream>,
-                            tonic::Status,
-                        >;
+                        type Future =
+                            BoxFuture<tonic::Response<Self::ResponseStream>, tonic::Status>;
                         fn call(
                             &mut self,
                             request: tonic::Request<tonic::Streaming<super::Event>>,
@@ -538,25 +500,19 @@ pub mod subscriber_server {
                     };
                     Box::pin(fut)
                 }
-                _ => {
-                    Box::pin(async move {
-                        let mut response = http::Response::new(
-                            tonic::body::Body::default(),
-                        );
-                        let headers = response.headers_mut();
-                        headers
-                            .insert(
-                                tonic::Status::GRPC_STATUS,
-                                (tonic::Code::Unimplemented as i32).into(),
-                            );
-                        headers
-                            .insert(
-                                http::header::CONTENT_TYPE,
-                                tonic::metadata::GRPC_CONTENT_TYPE,
-                            );
-                        Ok(response)
-                    })
-                }
+                _ => Box::pin(async move {
+                    let mut response = http::Response::new(tonic::body::Body::default());
+                    let headers = response.headers_mut();
+                    headers.insert(
+                        tonic::Status::GRPC_STATUS,
+                        (tonic::Code::Unimplemented as i32).into(),
+                    );
+                    headers.insert(
+                        http::header::CONTENT_TYPE,
+                        tonic::metadata::GRPC_CONTENT_TYPE,
+                    );
+                    Ok(response)
+                }),
             }
         }
     }
