@@ -196,7 +196,8 @@ message Job {
         // still recorded. Only the cancel decides how the job ends: CANCELLED, or COMPLETED or
         // OFFLOADED if its work requests finished first. Jobs in this state are active, so new jobs
         // for this RST+path combo are refused until the cancel ends. If BeeRemote restarts during
-        // the cancel, it resumes the cancel at startup.
+        // the cancel, the job stays CANCELLING until its work requests report their end, or until
+        // it is cancelled again.
         CANCELLING = 12;
         // TODO: https://github.com/ThinkParQ/bee-remote/issues/16
         // A user manually requested the job be paused.
