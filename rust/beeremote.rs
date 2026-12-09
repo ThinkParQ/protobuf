@@ -366,6 +366,21 @@ pub mod job {
         Scheduled = 3,
         /// When any work requests for this job are in progress.
         Running = 4,
+        /// A cancel owns the job and is stopping its work requests on the worker nodes. BeeRemote
+        /// does not hold the path's lock while it waits for the nodes, so reports from the nodes are
+        /// still recorded. Only the cancel decides how the job ends:
+        ///
+        /// * CANCELLED, once its work stopped and the RST abort ran.
+        /// * COMPLETED or OFFLOADED, if its work requests finished first.
+        /// * UNKNOWN, if a cancel that is not forced cannot confirm that every work request
+        ///   stopped. Cancel the job again.
+        /// * FAILED, if the abort or the finish fails, or the job's lock cannot be released.
+        ///   Cancel the job again.
+        ///   Jobs in this state are active, so new jobs for this RST+path combo are refused until the
+        ///   cancel ends. If BeeRemote restarts during the cancel, the job stays CANCELLING until its
+        ///   work requests report their end, and then ends by the same rules. Otherwise it stays
+        ///   CANCELLING until it is cancelled again.
+        Cancelling = 12,
         /// TODO: <https://github.com/ThinkParQ/bee-remote/issues/16>
         /// A user manually requested the job be paused.
         /// PAUSED = 5;
@@ -415,6 +430,7 @@ pub mod job {
                 Self::Reserved => "RESERVED",
                 Self::Scheduled => "SCHEDULED",
                 Self::Running => "RUNNING",
+                Self::Cancelling => "CANCELLING",
                 Self::Error => "ERROR",
                 Self::Failed => "FAILED",
                 Self::Cancelled => "CANCELLED",
@@ -431,6 +447,7 @@ pub mod job {
                 "RESERVED" => Some(Self::Reserved),
                 "SCHEDULED" => Some(Self::Scheduled),
                 "RUNNING" => Some(Self::Running),
+                "CANCELLING" => Some(Self::Cancelling),
                 "ERROR" => Some(Self::Error),
                 "FAILED" => Some(Self::Failed),
                 "CANCELLED" => Some(Self::Cancelled),
