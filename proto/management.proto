@@ -52,6 +52,9 @@ service Management {
   rpc RevokeIdentity(RevokeIdentityRequest) returns (RevokeIdentityResponse);
   rpc ListTokens(ListTokensRequest) returns (ListTokensResponse);
   rpc RevokeTokens(RevokeTokensRequest) returns (RevokeTokensResponse);
+
+  rpc GetConfig(GetConfigRequest) returns (GetConfigResponse);
+  rpc SetConfig(SetConfigRequest) returns (SetConfigResponse);
 }
 
 // Sets an entity alias.
@@ -719,3 +722,22 @@ message RevokeTokensRequest {
   repeated int64 token_ids = 1;
 }
 message RevokeTokensResponse {}
+
+message ConfigEntry {
+  optional string key = 1;
+  optional string value = 2;
+}
+
+message GetConfigRequest {
+  repeated string keys = 1;
+}
+message GetConfigResponse {
+  repeated ConfigEntry entries = 1;
+}
+
+message SetConfigRequest {
+  repeated ConfigEntry entries = 1;
+}
+message SetConfigResponse {
+  repeated ConfigEntry entries = 1;
+}
