@@ -26,7 +26,7 @@ message HeartbeatRequest {
 
 message HeartbeatResponse {
     // Deprecated: superseded by state. Still populated for remote nodes predating state.
-    bool is_ready = 1;
+    bool is_ready = 1 [deprecated = true];
     NodeStats node_stats = 2;
     State state = 3;
     enum State {
@@ -378,10 +378,14 @@ message Work {
         // the ETag in that it is an application layer integrity check of the part's content.
         string checksum_sha256 = 5;
         bool completed = 6;
-        optional bool started = 7;
+        // Deprecated: no longer set or read. Use Work.may_have_written instead.
+        optional bool started = 7 [deprecated = true];
     }
     // Indicates whether the work is a job builder task.
     bool job_builder = 6;
+    // Indicates a request has likely written data and is only updated by remote when the job is set
+    // to the RUNNING state.
+    bool may_have_written = 7;
 }
 
 // We use a common configuration update request/response types for all worker

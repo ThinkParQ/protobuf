@@ -7,6 +7,7 @@ pub struct HeartbeatRequest {
 #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct HeartbeatResponse {
     /// Deprecated: superseded by state. Still populated for remote nodes predating state.
+    #[deprecated]
     #[prost(bool, tag = "1")]
     pub is_ready: bool,
     #[prost(message, optional, tag = "2")]
@@ -577,6 +578,10 @@ pub struct Work {
     /// Indicates whether the work is a job builder task.
     #[prost(bool, tag = "6")]
     pub job_builder: bool,
+    /// Indicates a request has likely written data and is only updated by remote when the job is set
+    /// to the RUNNING state.
+    #[prost(bool, tag = "7")]
+    pub may_have_written: bool,
 }
 /// Nested message and enum types in `Work`.
 pub mod work {
@@ -612,6 +617,8 @@ pub mod work {
         pub checksum_sha256: ::prost::alloc::string::String,
         #[prost(bool, tag = "6")]
         pub completed: bool,
+        /// Deprecated: no longer set or read. Use Work.may_have_written instead.
+        #[deprecated]
         #[prost(bool, optional, tag = "7")]
         pub started: ::core::option::Option<bool>,
     }
